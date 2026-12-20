@@ -4,6 +4,9 @@ import { env } from './env.js';
 export const corsOptions: CorsOptions = {
   origin: (origin, callback) => {
     const allowedOrigins = env.CLIENT_URL.split(',').map((o) => o.trim());
+    if (process.env.RENDER_EXTERNAL_URL) {
+      allowedOrigins.push(process.env.RENDER_EXTERNAL_URL.trim());
+    }
     const isLocalDevOrigin =
       env.NODE_ENV !== 'production' &&
       Boolean(origin && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin));

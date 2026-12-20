@@ -59,7 +59,7 @@ export function createApp() {
     next();
   });
 
-  app.use(cors(corsOptions));
+  app.use('/api', cors(corsOptions));
   app.use(express.json({ limit: '64kb' }));
   app.use('/api', apiRateLimiter);
 
