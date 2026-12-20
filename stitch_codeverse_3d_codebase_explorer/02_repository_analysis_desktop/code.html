@@ -1,0 +1,459 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analyzing orbit-labs/commerce-platform — CodeVerse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#080A12',
+        'surface-secondary': '#0D111B',
+        'surface-container': '#131927',
+        'surface-container-high': '#191B24',
+        'outline': '#242B3B',
+        'outline-variant': '#2E3039',
+        'on-surface': '#F4F4FC',
+        'on-surface-secondary': '#9299AC',
+        'muted-text': '#636B80',
+        'primary': '#8B5CF6',
+        'on-primary': '#17003C',
+        'primary-hover': '#6D3BD7',
+        'on-primary-hover': '#FFFFFF',
+        'primary-container': '#23005C',
+        'on-primary-container': '#E9DDFF',
+        'secondary': '#4CD7F6',
+        'on-secondary': '#001F26',
+        'secondary-container': '#003640',
+        'on-secondary-container': '#D8F6FF',
+        'success': '#36D399',
+        'on-success': '#002114',
+        'success-container': '#003825',
+        'on-success-container': '#BEFFDC',
+        'warning': '#FBBF24',
+        'on-warning': '#261A00',
+        'warning-container': '#402D00',
+        'on-warning-container': '#FFEFD4',
+        'error': '#EF4444',
+        'on-error': '#410004',
+        'error-container': '#68000A',
+        'on-error-container': '#FFDAD7',
+        'node-module': '#8B5CF6',
+        'node-component': '#4CD7F6',
+        'node-backend': '#3B82F6',
+        'node-database': '#36D399',
+        'node-route': '#FBBF24',
+        'node-utility': '#9299AC',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-xs': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-enter': '240ms',
+        'panel-exit': '160ms',
+        'camera-focus': '420ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-enter': '0ms',
+        'panel-exit': '0ms',
+        'camera-focus': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'panel-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'panel-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'camera-focus': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Compact Top Navigation -->
+  <header class="border-b border-outline bg-surface-secondary/90 backdrop-blur-md px-gutter-lg md:px-page-margin py-gutter-md">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+      <a href="../landing-desktop/LandingPage.html" class="inline-flex items-center gap-gutter-sm">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="12" stroke="#242B3B" stroke-width="1.2"></circle>
+          <path d="M14 5L21.5 10.5L18.5 20H9.5L6.5 10.5L14 5Z" stroke="#8B5CF6" stroke-width="1.4" stroke-linejoin="round"></path>
+          <circle cx="14" cy="14" r="2.6" fill="#4CD7F6"></circle>
+        </svg>
+        <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">CodeVerse</span>
+      </a>
+
+      <!-- State Preview Switcher (for inspecting Scanning, Complete, and Error states) -->
+      <div role="tablist" aria-label="Analysis state preview" class="inline-flex items-center p-gutter-xs rounded bg-surface-container border border-outline gap-gutter-xs">
+        <button id="state-btn-scanning" role="tab" aria-selected="true" class="px-gutter-md py-1 rounded-sm bg-primary text-on-primary font-label text-label-md font-semibold cursor-pointer">Scanning</button>
+        <button id="state-btn-complete" role="tab" aria-selected="false" class="px-gutter-md py-1 rounded-sm text-on-surface-secondary hover:text-on-surface font-label text-label-md cursor-pointer">Complete</button>
+        <button id="state-btn-error" role="tab" aria-selected="false" class="px-gutter-md py-1 rounded-sm text-on-surface-secondary hover:text-on-surface font-label text-label-md cursor-pointer">Error</button>
+      </div>
+
+      <a href="../landing-desktop/LandingPage.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-secondary hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span>Change Repository</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Centered Analysis Workspace -->
+  <main class="flex-1 flex flex-col items-center justify-center px-gutter-lg md:px-page-margin py-gutter-2xl">
+    <div class="w-full max-w-4xl flex flex-col gap-gutter-xl">
+
+      <!-- Repository Header Card -->
+      <section class="bg-surface-secondary border border-outline rounded-lg p-gutter-xl flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-lg">
+          <div class="w-12 h-12 rounded-lg bg-surface-container border border-outline flex items-center justify-center shrink-0">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="text-on-surface" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-secondary">orbit-labs /</span>
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">commerce-platform</h1>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container border border-outline font-mono text-mono-xs text-secondary">Public</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-lg font-mono text-mono-xs text-on-surface-secondary">
+              <span class="inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">call_split</span>
+                <span>branch: main</span>
+              </span>
+              <span class="inline-flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-node-backend" aria-hidden="true"></span>
+                <span>TypeScript</span>
+              </span>
+              <span class="text-on-surface-secondary">Illustrative demonstration data</span>
+            </div>
+          </div>
+        </div>
+        <span id="repo-status-badge" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container border border-secondary/30 font-mono text-mono-xs shrink-0">
+          <span class="w-2 h-2 rounded-full bg-secondary" aria-hidden="true"></span>
+          <span>Scanning AST</span>
+        </span>
+      </section>
+
+      <!-- STATE 1: SCANNING / ANALYSIS IN PROGRESS -->
+      <section id="panel-scanning" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+        <!-- Left: Animated 3D Scanning Sphere + Live Metrics -->
+        <div class="lg:col-span-5 bg-surface-container border border-outline rounded-lg p-gutter-xl flex flex-col items-center justify-between gap-gutter-lg">
+          <div class="w-full flex items-center justify-between">
+            <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-secondary uppercase tracking-wider">Spatial Indexer</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-secondary tabular-nums">74%</span>
+          </div>
+
+          <div class="relative w-56 h-56 flex items-center justify-center">
+            <canvas id="scan-sphere-canvas" width="224" height="224" aria-label="3D repository scanning visualization"></canvas>
+            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+              <span class="font-display text-headline-lg text-on-surface tabular-nums">74%</span>
+              <span class="font-mono text-mono-xs text-secondary">Stage 05 / 06</span>
+            </div>
+          </div>
+
+          <!-- Refined segmented progress bar -->
+          <div class="w-full flex flex-col gap-gutter-sm">
+            <div class="w-full h-1.5 rounded-full bg-surface-secondary overflow-hidden border border-outline">
+              <div class="h-full w-[74%] bg-gradient-to-r from-primary to-secondary rounded-full"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-sm border-t border-outline text-center">
+              <div>
+                <div class="font-mono text-title-md text-on-surface tabular-nums">148</div>
+                <div class="font-label text-label-sm text-on-surface-secondary">Files</div>
+              </div>
+              <div>
+                <div class="font-mono text-title-md text-secondary tabular-nums">312</div>
+                <div class="font-label text-label-sm text-on-surface-secondary">Edges</div>
+              </div>
+              <div>
+                <div class="font-mono text-title-md text-on-primary-container tabular-nums">3</div>
+                <div class="font-label text-label-sm text-on-surface-secondary">Languages</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: 6 Analysis Stages + Language Breakdown -->
+        <div class="lg:col-span-7 bg-surface-container border border-outline rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Building Architecture Graph</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Mapping module clusters and resolving cross-file TypeScript imports.</p>
+          </div>
+
+          <ol class="flex flex-col gap-gutter-sm">
+            <li class="flex items-center justify-between px-gutter-md py-gutter-sm rounded bg-surface-secondary border border-outline">
+              <div class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">check_circle</span>
+                <span class="font-mono text-mono-sm text-on-surface">01 — Fetching repository metadata</span>
+              </div>
+              <span class="font-mono text-mono-xs text-success">Done</span>
+            </li>
+            <li class="flex items-center justify-between px-gutter-md py-gutter-sm rounded bg-surface-secondary border border-outline">
+              <div class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">check_circle</span>
+                <span class="font-mono text-mono-sm text-on-surface">02 — Scanning file structure</span>
+              </div>
+              <span class="font-mono text-mono-xs text-success">148 files</span>
+            </li>
+            <li class="flex items-center justify-between px-gutter-md py-gutter-sm rounded bg-surface-secondary border border-outline">
+              <div class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">check_circle</span>
+                <span class="font-mono text-mono-sm text-on-surface">03 — Parsing source code</span>
+              </div>
+              <span class="font-mono text-mono-xs text-success">AST ready</span>
+            </li>
+            <li class="flex items-center justify-between px-gutter-md py-gutter-sm rounded bg-surface-secondary border border-outline">
+              <div class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">check_circle</span>
+                <span class="font-mono text-mono-sm text-on-surface">04 — Resolving dependencies</span>
+              </div>
+              <span class="font-mono text-mono-xs text-success">312 edges</span>
+            </li>
+            <li class="flex items-center justify-between px-gutter-md py-gutter-sm rounded bg-primary-container/50 border border-primary">
+              <div class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">sync</span>
+                <span class="font-mono text-mono-sm text-on-surface font-medium">05 — Building architecture graph</span>
+              </div>
+              <span class="font-mono text-mono-xs text-secondary">In progress</span>
+            </li>
+            <li class="flex items-center justify-between px-gutter-md py-gutter-sm rounded bg-surface-secondary border border-outline">
+              <div class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-on-surface-secondary text-title-md" aria-hidden="true">radio_button_unchecked</span>
+                <span class="font-mono text-mono-sm text-on-surface-secondary">06 — Generating AI insights</span>
+              </div>
+              <span class="font-mono text-mono-xs text-on-surface-secondary">Queued</span>
+            </li>
+          </ol>
+
+          <!-- Detected Languages -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline">
+            <span class="font-label text-label-md text-on-surface-secondary">Detected Languages</span>
+            <div class="flex items-center gap-gutter-lg font-mono text-mono-xs tabular-nums">
+              <span class="inline-flex items-center gap-1.5 text-on-surface"><span class="w-2 h-2 rounded-full bg-node-backend"></span>TypeScript 78%</span>
+              <span class="inline-flex items-center gap-1.5 text-on-surface"><span class="w-2 h-2 rounded-full bg-node-component"></span>TSX 16%</span>
+              <span class="inline-flex items-center gap-1.5 text-on-surface"><span class="w-2 h-2 rounded-full bg-node-database"></span>SQL 6%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATE 2: COMPLETION STATE -->
+      <section id="panel-complete" hidden class="bg-surface-container border border-outline rounded-lg p-gutter-2xl flex flex-col gap-gutter-xl">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-xs text-success uppercase tracking-wider">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified</span>
+              <span>Analysis Complete</span>
+            </span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Your Code Universe is ready.</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">
+              All 6 architectural clusters and 312 dependency connections have been indexed for 3D exploration.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="../explorer-desktop/CodeUniverseExplorer.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-primary text-on-primary hover:bg-primary-hover hover:text-on-primary-hover font-label text-label-lg font-semibold transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Enter Code Universe</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">deployed_code</span>
+            </a>
+            <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded bg-surface-secondary border border-outline hover:border-secondary text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">View Repository Details</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-gutter-md pt-gutter-lg border-t border-outline">
+          <div class="bg-surface-secondary border border-outline rounded p-gutter-md">
+            <div class="font-mono text-headline-md text-on-surface tabular-nums">148</div>
+            <div class="font-label text-label-sm text-on-surface-secondary">Total Files</div>
+          </div>
+          <div class="bg-surface-secondary border border-outline rounded p-gutter-md">
+            <div class="font-mono text-headline-md text-on-surface tabular-nums">24</div>
+            <div class="font-label text-label-sm text-on-surface-secondary">Directories</div>
+          </div>
+          <div class="bg-surface-secondary border border-outline rounded p-gutter-md">
+            <div class="font-mono text-headline-md text-primary tabular-nums">6</div>
+            <div class="font-label text-label-sm text-on-surface-secondary">Detected Modules</div>
+          </div>
+          <div class="bg-surface-secondary border border-outline rounded p-gutter-md">
+            <div class="font-mono text-headline-md text-secondary tabular-nums">312</div>
+            <div class="font-label text-label-sm text-on-surface-secondary">Dependencies</div>
+          </div>
+          <div class="bg-surface-secondary border border-outline rounded p-gutter-md col-span-2 sm:col-span-1">
+            <div class="font-mono text-headline-sm text-on-surface">TypeScript</div>
+            <div class="font-label text-label-sm text-on-surface-secondary">Primary Language</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATE 3: ERROR / RETRY STATE -->
+      <section id="panel-error" hidden class="bg-surface-container border border-error/50 rounded-lg p-gutter-2xl flex flex-col gap-gutter-lg">
+        <div class="flex items-start gap-gutter-lg">
+          <div class="w-10 h-10 rounded-lg bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined" aria-hidden="true">error</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Unable to Index Repository</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">
+              The repository could not be accessed. Verify that it is a public GitHub repository containing JavaScript or TypeScript source files.
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm border-t border-outline">
+          <button id="retry-btn" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover hover:text-on-primary-hover font-label text-label-lg font-semibold cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+            <span>Retry Analysis</span>
+          </button>
+          <a href="../landing-desktop/LandingPage.html" class="inline-flex items-center px-gutter-lg py-gutter-sm rounded bg-surface-secondary border border-outline text-on-surface font-label text-label-lg hover:border-secondary">
+            Try Another URL
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    // Animated 3D Scanning Sphere
+    (function () {
+      const canvas = document.getElementById('scan-sphere-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let t = 0;
+
+      const pts = Array.from({ length: 42 }, (_, i) => {
+        const phi = Math.acos(1 - 2 * (i + 0.5) / 42);
+        const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+        return {
+          x: Math.sin(phi) * Math.cos(theta),
+          y: Math.sin(phi) * Math.sin(theta),
+          z: Math.cos(phi),
+          color: i % 3 === 0 ? '#8B5CF6' : i % 3 === 1 ? '#4CD7F6' : '#36D399'
+        };
+      });
+
+      function render() {
+        ctx.clearRect(0, 0, 224, 224);
+        t += 0.015;
+        const R = 82;
+        const proj = pts.map(p => {
+          const rx = p.x * Math.cos(t) - p.z * Math.sin(t);
+          const rz = p.x * Math.sin(t) + p.z * Math.cos(t);
+          const scale = 280 / (280 + rz * R);
+          return { sx: 112 + rx * R * scale, sy: 112 + p.y * R * scale, scale, color: p.color };
+        });
+
+        ctx.strokeStyle = 'rgba(76, 215, 246, 0.18)';
+        ctx.lineWidth = 1;
+        for (let i = 0; i < proj.length; i += 2) {
+          const next = proj[(i + 5) % proj.length];
+          ctx.beginPath();
+          ctx.moveTo(proj[i].sx, proj[i].sy);
+          ctx.lineTo(next.sx, next.sy);
+          ctx.stroke();
+        }
+
+        proj.forEach(p => {
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, 2.6 * p.scale, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+        });
+        requestAnimationFrame(render);
+      }
+      render();
+    })();
+
+    // State Switcher
+    (function () {
+      const states = ['scanning', 'complete', 'error'];
+      const badge = document.getElementById('repo-status-badge');
+
+      function setState(active) {
+        states.forEach(s => {
+          const btn = document.getElementById('state-btn-' + s);
+          const panel = document.getElementById('panel-' + s);
+          const isMatch = s === active;
+          panel.hidden = !isMatch;
+          btn.setAttribute('aria-selected', String(isMatch));
+          btn.className = isMatch
+            ? 'px-gutter-md py-1 rounded-sm bg-primary text-on-primary font-label text-label-md font-semibold cursor-pointer'
+            : 'px-gutter-md py-1 rounded-sm text-on-surface-secondary hover:text-on-surface font-label text-label-md cursor-pointer';
+        });
+        if (active === 'scanning') {
+          badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container border border-secondary/30 font-mono text-mono-xs shrink-0';
+          badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-secondary" aria-hidden="true"></span><span>Scanning AST</span>';
+        } else if (active === 'complete') {
+          badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container border border-success/30 font-mono text-mono-xs shrink-0';
+          badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span><span>Universe Ready</span>';
+        } else {
+          badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-error-container text-on-error-container border border-error/40 font-mono text-mono-xs shrink-0';
+          badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-error" aria-hidden="true"></span><span>Scan Failed</span>';
+        }
+      }
+
+      states.forEach(s => {
+        document.getElementById('state-btn-' + s).addEventListener('click', () => setState(s));
+      });
+      document.getElementById('retry-btn').addEventListener('click', () => setState('scanning'));
+    })();
+  </script>
+
+
+</body></html>

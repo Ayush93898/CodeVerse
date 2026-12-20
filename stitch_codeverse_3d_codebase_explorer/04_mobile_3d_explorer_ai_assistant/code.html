@@ -1,0 +1,328 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>orbit-labs/commerce-platform — Mobile 3D Explorer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#080A12',
+        'surface-secondary': '#0D111B',
+        'surface-container': '#131927',
+        'surface-container-high': '#191B24',
+        'outline': '#242B3B',
+        'outline-variant': '#2E3039',
+        'on-surface': '#F4F4FC',
+        'on-surface-secondary': '#9299AC',
+        'muted-text': '#636B80',
+        'primary': '#8B5CF6',
+        'on-primary': '#17003C',
+        'primary-hover': '#6D3BD7',
+        'on-primary-hover': '#FFFFFF',
+        'primary-container': '#23005C',
+        'on-primary-container': '#E9DDFF',
+        'secondary': '#4CD7F6',
+        'on-secondary': '#001F26',
+        'secondary-container': '#003640',
+        'on-secondary-container': '#D8F6FF',
+        'success': '#36D399',
+        'on-success': '#002114',
+        'success-container': '#003825',
+        'on-success-container': '#BEFFDC',
+        'warning': '#FBBF24',
+        'on-warning': '#261A00',
+        'warning-container': '#402D00',
+        'on-warning-container': '#FFEFD4',
+        'error': '#EF4444',
+        'on-error': '#410004',
+        'error-container': '#68000A',
+        'on-error-container': '#FFDAD7',
+        'node-module': '#8B5CF6',
+        'node-component': '#4CD7F6',
+        'node-backend': '#3B82F6',
+        'node-database': '#36D399',
+        'node-route': '#FBBF24',
+        'node-utility': '#9299AC',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-xs': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-enter': '240ms',
+        'panel-exit': '160ms',
+        'camera-focus': '420ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-enter': '0ms',
+        'panel-exit': '0ms',
+        'camera-focus': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'panel-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'panel-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'camera-focus': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px] flex flex-col overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Compact Mobile Top Navigation -->
+  <header class="h-14 border-b border-outline bg-surface-secondary/95 backdrop-blur-md px-gutter-lg flex items-center justify-between gap-gutter-sm z-30 shrink-0">
+    <div class="flex items-center gap-gutter-sm min-w-0">
+      <a href="../landing-mobile/MobileLanding.html" aria-label="Back to CodeVerse home" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container border border-outline text-on-surface-secondary shrink-0">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex flex-col min-w-0">
+        <span class="font-mono text-mono-sm text-on-surface truncate">orbit-labs/commerce-platform</span>
+        <span class="font-mono text-mono-xs text-success">main · 148 files</span>
+      </div>
+    </div>
+    <button id="mobile-reset-btn" type="button" aria-label="Reset 3D camera" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container border border-outline text-on-surface-secondary shrink-0">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">center_focus_strong</span>
+    </button>
+  </header>
+
+  <!-- Full-Screen 3D Universe + Floating Search & Filter Pills -->
+  <main class="relative flex-1 min-h-[700px] bg-surface overflow-hidden flex flex-col">
+    <canvas id="mobile-3d-canvas" class="w-full h-full flex-1"></canvas>
+
+    <!-- Floating Search & Filter Controls -->
+    <div class="absolute top-gutter-md left-gutter-md right-gutter-md flex flex-col gap-gutter-sm z-20">
+      <div class="relative flex items-center">
+        <span class="material-symbols-outlined absolute left-gutter-md text-muted-text text-title-md pointer-events-none" aria-hidden="true">search</span>
+        <input type="search" placeholder="Search files or modules..." class="w-full rounded-full bg-surface-secondary/90 backdrop-blur-md border border-outline pl-10 pr-gutter-lg py-gutter-sm font-body text-body-sm text-on-surface placeholder:text-on-surface-secondary focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+      </div>
+      <div class="flex items-center gap-gutter-xs overflow-x-auto pb-1">
+        <span class="px-gutter-md py-1 rounded-full bg-primary-container text-on-primary-container border border-primary/40 font-label text-label-sm whitespace-nowrap">All Nodes</span>
+        <span class="px-gutter-md py-1 rounded-full bg-surface-secondary/90 text-on-surface-secondary border border-outline font-label text-label-sm whitespace-nowrap">Components</span>
+        <span class="px-gutter-md py-1 rounded-full bg-surface-secondary/90 text-on-surface-secondary border border-outline font-label text-label-sm whitespace-nowrap">Routes</span>
+        <span class="px-gutter-md py-1 rounded-full bg-surface-secondary/90 text-on-surface-secondary border border-outline font-label text-label-sm whitespace-nowrap">Services</span>
+        <span class="px-gutter-md py-1 rounded-full bg-surface-secondary/90 text-on-surface-secondary border border-outline font-label text-label-sm whitespace-nowrap">Models</span>
+      </div>
+    </div>
+
+    <!-- Draggable-Style Node Inspector Bottom Sheet -->
+    <section id="mobile-bottom-sheet" aria-label="Selected file inspector" class="absolute bottom-16 left-0 right-0 bg-surface-secondary border-t border-outline rounded-t-xl p-gutter-lg flex flex-col gap-gutter-md z-20">
+      <!-- Drag Handle -->
+      <div class="w-10 h-1 rounded-full bg-outline mx-auto" aria-hidden="true"></div>
+
+      <div class="flex items-start justify-between gap-gutter-sm">
+        <div class="min-w-0">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-node-module shrink-0"></span>
+            <h2 class="font-mono text-title-lg text-on-surface truncate">auth.service.ts</h2>
+          </div>
+          <p class="font-mono text-mono-xs text-on-surface-secondary truncate">src/services/auth.service.ts · 184 LOC</p>
+        </div>
+        <button id="mobile-open-ai-btn" type="button" class="inline-flex items-center gap-1 px-gutter-md py-1.5 rounded bg-primary text-on-primary font-label text-label-md font-semibold shrink-0 cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+          <span>Ask AI</span>
+        </button>
+      </div>
+
+      <p class="font-body text-body-sm text-on-surface-secondary text-pretty">
+        Handles authentication business logic, validates credentials against user.model.ts, and generates JWT tokens.
+      </p>
+
+      <div class="flex items-center gap-gutter-xs overflow-x-auto font-mono text-mono-xs">
+        <span class="px-gutter-sm py-1 rounded bg-surface-container border border-outline text-secondary whitespace-nowrap">loginUser()</span>
+        <span class="px-gutter-sm py-1 rounded bg-surface-container border border-outline text-secondary whitespace-nowrap">verifyCredentials()</span>
+        <span class="px-gutter-sm py-1 rounded bg-surface-container border border-outline text-secondary whitespace-nowrap">generateToken()</span>
+      </div>
+    </section>
+
+    <!-- Full-Height AI Assistant Drawer (toggled via Bottom Nav or Ask AI) -->
+    <section id="mobile-ai-drawer" hidden aria-label="CodeVerse AI Assistant" class="fixed inset-0 bg-surface z-50 flex flex-col">
+      <header class="h-14 border-b border-outline bg-surface-secondary px-gutter-lg flex items-center justify-between">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-primary" aria-hidden="true">auto_awesome</span>
+          <div>
+            <h2 class="font-headline text-title-md text-on-surface">CodeVerse AI</h2>
+            <p class="font-body text-label-sm text-on-surface-secondary">Your AI-powered codebase guide.</p>
+          </div>
+        </div>
+        <button id="mobile-close-ai-btn" type="button" aria-label="Close AI Assistant" class="w-10 h-10 rounded bg-surface-container border border-outline flex items-center justify-center text-on-surface cursor-pointer">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="self-end max-w-[85%] rounded-lg bg-primary-container border border-primary/40 px-gutter-md py-gutter-sm">
+          <p class="font-body text-body-sm text-on-primary-container">Explain how authentication works in this project.</p>
+        </div>
+
+        <div class="self-start max-w-[95%] rounded-lg bg-surface-container border border-outline p-gutter-md flex flex-col gap-gutter-sm">
+          <p class="font-body text-body-sm text-on-surface text-pretty">
+            Authentication begins in <span class="font-mono text-secondary">auth.routes.ts</span>, which forwards the login request to <span class="font-mono text-node-backend">auth.controller.ts</span>. The controller delegates credential verification to <span class="font-mono text-primary">auth.service.ts</span>.
+          </p>
+          <div class="flex flex-wrap gap-gutter-xs">
+            <span class="px-gutter-sm py-1 rounded bg-surface-secondary border border-outline font-mono text-mono-xs text-node-route">auth.routes.ts</span>
+            <span class="px-gutter-sm py-1 rounded bg-surface-secondary border border-outline font-mono text-mono-xs text-node-backend">auth.controller.ts</span>
+            <span class="px-gutter-sm py-1 rounded bg-surface-secondary border border-outline font-mono text-mono-xs text-primary">auth.service.ts</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs pt-gutter-sm">
+          <span class="font-mono text-mono-xs text-muted-text uppercase tracking-wider">Suggested</span>
+          <button type="button" class="text-left px-gutter-md py-gutter-md rounded bg-surface-secondary border border-outline font-body text-body-sm text-on-surface">Explain the request lifecycle.</button>
+          <button type="button" class="text-left px-gutter-md py-gutter-md rounded bg-surface-secondary border border-outline font-body text-body-sm text-on-surface">Where are API routes defined?</button>
+        </div>
+      </div>
+
+      <form class="p-gutter-md border-t border-outline bg-surface-secondary flex items-center gap-gutter-sm">
+        <label for="mobile-ai-input" class="sr-only">Ask CodeVerse AI</label>
+        <input id="mobile-ai-input" type="text" placeholder="Ask about this repository..." class="flex-1 rounded bg-surface border border-outline px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface placeholder:text-on-surface-secondary focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <button type="submit" aria-label="Send" class="w-11 h-11 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined" aria-hidden="true">send</span>
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Touch-Friendly Bottom Navigation Bar -->
+  <nav aria-label="Mobile explorer navigation" class="h-16 border-t border-outline bg-surface-secondary px-gutter-md flex items-center justify-around z-30 shrink-0">
+    <button id="nav-universe" type="button" class="flex flex-col items-center justify-center gap-0.5 text-secondary min-w-[64px] py-1 cursor-pointer">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">deployed_code</span>
+      <span class="font-label text-label-sm">Universe</span>
+    </button>
+    <button id="nav-inspector" type="button" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-secondary min-w-[64px] py-1 cursor-pointer">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">info</span>
+      <span class="font-label text-label-sm">Inspector</span>
+    </button>
+    <button id="nav-ai" type="button" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-secondary min-w-[64px] py-1 cursor-pointer">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+      <span class="font-label text-label-sm">AI Guide</span>
+    </button>
+  </nav>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('mobile-3d-canvas');
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0, angle = 0;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = canvas.clientWidth; h = canvas.clientHeight;
+        canvas.width = w * dpr; canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const nodes = [
+        { name: 'commerce-platform', x: 0, y: -40, z: 0, r: 12, color: '#8B5CF6' },
+        { name: 'LoginForm.tsx', x: -105, y: -80, z: 45, r: 8, color: '#4CD7F6' },
+        { name: 'auth.routes.ts', x: -65, y: 20, z: 65, r: 8, color: '#FBBF24' },
+        { name: 'auth.controller.ts', x: 75, y: -85, z: 35, r: 8, color: '#3B82F6' },
+        { name: 'auth.service.ts', x: 55, y: -15, z: -20, r: 10, color: '#8B5CF6', selected: true },
+        { name: 'user.model.ts', x: 105, y: 45, z: 40, r: 8, color: '#36D399' }
+      ];
+
+      function render() {
+        ctx.clearRect(0, 0, w, h);
+        angle += 0.004;
+        const proj = nodes.map(n => {
+          const rx = n.x * Math.cos(angle) - n.z * Math.sin(angle);
+          const rz = n.x * Math.sin(angle) + n.z * Math.cos(angle);
+          const scale = 360 / (360 + rz + 160);
+          return { ...n, sx: w / 2 + rx * scale, sy: h * 0.42 + n.y * scale, scale };
+        });
+
+        ctx.strokeStyle = 'rgba(139, 92, 246, 0.45)';
+        ctx.lineWidth = 1.2;
+        for (let i = 1; i < proj.length; i++) {
+          ctx.beginPath(); ctx.moveTo(proj[0].sx, proj[0].sy); ctx.lineTo(proj[i].sx, proj[i].sy); ctx.stroke();
+        }
+
+        proj.forEach(p => {
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, p.r * p.scale, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+          if (p.selected) {
+            ctx.lineWidth = 2; ctx.strokeStyle = '#F4F4FC'; ctx.stroke();
+          }
+          ctx.font = '500 10px "JetBrains Mono", monospace';
+          ctx.fillStyle = p.selected ? '#F4F4FC' : '#9299AC';
+          ctx.textAlign = 'center';
+          ctx.fillText(p.name, p.sx, p.sy + p.r * p.scale + 12);
+        });
+        requestAnimationFrame(render);
+      }
+      render();
+
+      const sheet = document.getElementById('mobile-bottom-sheet');
+      const drawer = document.getElementById('mobile-ai-drawer');
+      document.getElementById('mobile-open-ai-btn').addEventListener('click', () => { drawer.hidden = false; });
+      document.getElementById('nav-ai').addEventListener('click', () => { drawer.hidden = false; });
+      document.getElementById('mobile-close-ai-btn').addEventListener('click', () => { drawer.hidden = true; });
+      document.getElementById('nav-inspector').addEventListener('click', () => { sheet.hidden = !sheet.hidden; });
+      document.getElementById('nav-universe').addEventListener('click', () => { drawer.hidden = true; sheet.hidden = false; });
+    })();
+  </script>
+
+
+</body></html>

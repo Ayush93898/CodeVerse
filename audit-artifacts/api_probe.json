@@ -1,0 +1,227 @@
+﻿{
+    "https://github.com/Ayush93898/json-jungle":  {
+                                                      "statistics":  {
+                                                                         "totalFiles":  63,
+                                                                         "analyzedFiles":  48,
+                                                                         "skippedFiles":  10,
+                                                                         "directories":  25,
+                                                                         "dependencies":  159,
+                                                                         "detectedLanguages":  [
+                                                                                                   "TypeScript",
+                                                                                                   "TSX",
+                                                                                                   "JavaScript"
+                                                                                               ],
+                                                                         "languageBreakdown":  [
+                                                                                                   {
+                                                                                                       "name":  "TypeScript",
+                                                                                                       "count":  24,
+                                                                                                       "percentage":  50
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "name":  "TSX",
+                                                                                                       "count":  21,
+                                                                                                       "percentage":  44
+                                                                                                   },
+                                                                                                   {
+                                                                                                       "name":  "JavaScript",
+                                                                                                       "count":  3,
+                                                                                                       "percentage":  6
+                                                                                                   }
+                                                                                               ],
+                                                                         "clusterCounts":  {
+                                                                                               "frontend":  40,
+                                                                                               "backend":  6,
+                                                                                               "database":  1,
+                                                                                               "utilities":  1
+                                                                                           },
+                                                                         "isPartial":  false
+                                                                     },
+                                                      "flows":  [
+                                                                    {
+                                                                        "id":  "flow:file:server/src/app.ts",
+                                                                        "title":  "app.ts request chain",
+                                                                        "routeBadge":  "USE /api/ai",
+                                                                        "confidence":  "high",
+                                                                        "stepCount":  3
+                                                                    },
+                                                                    {
+                                                                        "id":  "flow:file:server/src/routes/aiRoutes.ts",
+                                                                        "title":  "aiRoutes.ts request chain",
+                                                                        "routeBadge":  "aiRoutes.ts",
+                                                                        "confidence":  "medium",
+                                                                        "stepCount":  2
+                                                                    },
+                                                                    {
+                                                                        "id":  "flow:file:client/src/components/explorer/canopy/CanopyNodeCard.tsx",
+                                                                        "title":  "CanopyNodeCard.tsx dependency flow",
+                                                                        "routeBadge":  null,
+                                                                        "confidence":  "medium",
+                                                                        "stepCount":  5
+                                                                    },
+                                                                    {
+                                                                        "id":  "flow:file:client/src/App.tsx",
+                                                                        "title":  "App.tsx dependency flow",
+                                                                        "routeBadge":  null,
+                                                                        "confidence":  "medium",
+                                                                        "stepCount":  5
+                                                                    },
+                                                                    {
+                                                                        "id":  "flow:file:client/src/components/explorer/canopy/CanopyView.tsx",
+                                                                        "title":  "CanopyView.tsx dependency flow",
+                                                                        "routeBadge":  null,
+                                                                        "confidence":  "medium",
+                                                                        "stepCount":  5
+                                                                    }
+                                                                ],
+                                                      "edgeTypes":  [
+                                                                        {
+                                                                            "count":  73,
+                                                                            "type":  "CONTAINS"
+                                                                        },
+                                                                        {
+                                                                            "count":  100,
+                                                                            "type":  "IMPORTS"
+                                                                        },
+                                                                        {
+                                                                            "count":  57,
+                                                                            "type":  "CALLS"
+                                                                        },
+                                                                        {
+                                                                            "count":  1,
+                                                                            "type":  "DYNAMIC_IMPORTS"
+                                                                        },
+                                                                        {
+                                                                            "count":  1,
+                                                                            "type":  "ROUTE_USES"
+                                                                        }
+                                                                    ],
+                                                      "edgeCount":  232,
+                                                      "nodeCount":  74,
+                                                      "analysisId":  "2af0aeb6-c4da-40f7-a557-eee4a98ba070",
+                                                      "flowCount":  5,
+                                                      "repository":  {
+                                                                         "owner":  "Ayush93898",
+                                                                         "name":  "json-jungle",
+                                                                         "branch":  "main",
+                                                                         "commitSha":  "77d334b55aba49859789cc9d71bd6038f7b9e045",
+                                                                         "language":  "TypeScript",
+                                                                         "stars":  0,
+                                                                         "isDemo":  false
+                                                                     },
+                                                      "status":  "completed"
+                                                  },
+    "https://github.com/pmndrs/zustand":  {
+                                              "statistics":  {
+                                                                 "totalFiles":  101,
+                                                                 "analyzedFiles":  49,
+                                                                 "skippedFiles":  47,
+                                                                 "directories":  15,
+                                                                 "dependencies":  39,
+                                                                 "detectedLanguages":  [
+                                                                                           "TypeScript",
+                                                                                           "TSX",
+                                                                                           "JSX",
+                                                                                           "JavaScript"
+                                                                                       ],
+                                                                 "languageBreakdown":  [
+                                                                                           {
+                                                                                               "name":  "TypeScript",
+                                                                                               "count":  20,
+                                                                                               "percentage":  41
+                                                                                           },
+                                                                                           {
+                                                                                               "name":  "TSX",
+                                                                                               "count":  13,
+                                                                                               "percentage":  27
+                                                                                           },
+                                                                                           {
+                                                                                               "name":  "JSX",
+                                                                                               "count":  8,
+                                                                                               "percentage":  16
+                                                                                           },
+                                                                                           {
+                                                                                               "name":  "JavaScript",
+                                                                                               "count":  8,
+                                                                                               "percentage":  16
+                                                                                           }
+                                                                                       ],
+                                                                 "clusterCounts":  {
+                                                                                       "frontend":  11,
+                                                                                       "backend":  8,
+                                                                                       "database":  0,
+                                                                                       "utilities":  30
+                                                                                   },
+                                                                 "isPartial":  false
+                                                             },
+                                              "flows":  [
+                                                            {
+                                                                "id":  "flow:file:examples/demo/src/components/CopyButton.jsx",
+                                                                "title":  "CopyButton.jsx dependency flow",
+                                                                "routeBadge":  null,
+                                                                "confidence":  "medium",
+                                                                "stepCount":  2
+                                                            },
+                                                            {
+                                                                "id":  "flow:file:examples/demo/src/App.jsx",
+                                                                "title":  "App.jsx dependency flow",
+                                                                "routeBadge":  null,
+                                                                "confidence":  "medium",
+                                                                "stepCount":  4
+                                                            },
+                                                            {
+                                                                "id":  "flow:file:examples/demo/src/components/CodePreview.jsx",
+                                                                "title":  "CodePreview.jsx dependency flow",
+                                                                "routeBadge":  null,
+                                                                "confidence":  "medium",
+                                                                "stepCount":  3
+                                                            },
+                                                            {
+                                                                "id":  "flow:file:examples/demo/src/components/Scene.jsx",
+                                                                "title":  "Scene.jsx dependency flow",
+                                                                "routeBadge":  null,
+                                                                "confidence":  "medium",
+                                                                "stepCount":  2
+                                                            },
+                                                            {
+                                                                "id":  "flow:file:examples/demo/src/main.jsx",
+                                                                "title":  "main.jsx dependency flow",
+                                                                "routeBadge":  null,
+                                                                "confidence":  "medium",
+                                                                "stepCount":  5
+                                                            }
+                                                        ],
+                                              "edgeTypes":  [
+                                                                {
+                                                                    "count":  64,
+                                                                    "type":  "CONTAINS"
+                                                                },
+                                                                {
+                                                                    "count":  24,
+                                                                    "type":  "IMPORTS"
+                                                                },
+                                                                {
+                                                                    "count":  5,
+                                                                    "type":  "CALLS"
+                                                                },
+                                                                {
+                                                                    "count":  10,
+                                                                    "type":  "RE_EXPORTS"
+                                                                }
+                                                            ],
+                                              "edgeCount":  103,
+                                              "nodeCount":  65,
+                                              "analysisId":  "1b93fca7-4af1-4974-9a08-1a212c52e899",
+                                              "flowCount":  5,
+                                              "repository":  {
+                                                                 "owner":  "pmndrs",
+                                                                 "name":  "zustand",
+                                                                 "branch":  "main",
+                                                                 "commitSha":  "e76346b36c1e29e4de747996748fda3b22cda6d9",
+                                                                 "language":  "TypeScript",
+                                                                 "description":  "🐻 Bear necessities for state management in React",
+                                                                 "stars":  59139,
+                                                                 "isDemo":  false
+                                                             },
+                                              "status":  "completed"
+                                          }
+}

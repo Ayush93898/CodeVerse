@@ -1,0 +1,31 @@
+:root {
+  /* Base surfaces */
+  --cv-bg: #080A12;
+  --cv-bg-elevated: #0D111B;
+  --cv-surface: #131927;
+  --cv-surface-elevated: #192132;
+  --cv-border: #242B3B;
+  --cv-border-muted: #1B2230;
+
+  /* Typography */
+  --cv-text-primary: #F4F4FC;
+  --cv-text-secondary: #A0A6B8;
+  --cv-text-muted: #697287;
+
+  /* Brand accents */
+  --cv-violet: #8B5CF6;
+  --cv-cyan: #4CD7F6;
+
+  /* Semantic graph colors */
+  --cv-node-root: #8B5CF6;
+  --cv-node-frontend: #4CD7F6;
+  --cv-node-backend: #3B82F6;
+  --cv-node-model: #36D399;
+  --cv-node-route: #FBBF24;
+  --cv-node-utility: #9299AC;
+
+  /* Glassmorphism */
+  --cv-glass-bg: rgba(13, 17, 27, 0.74);
+  --cv-glass-bg-elevated: rgba(19, 25, 39, 0.82);
+  --cv-glass-border: rgba(36, 43, 59, 0.85);
+}

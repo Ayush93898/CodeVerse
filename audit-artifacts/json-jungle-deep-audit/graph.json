@@ -1,0 +1,3743 @@
+{
+  "repository": {
+    "owner": "Ayush93898",
+    "name": "json-jungle",
+    "branch": "main",
+    "commitSha": "77d334b55aba49859789cc9d71bd6038f7b9e045",
+    "language": "TypeScript",
+    "stars": 0,
+    "isDemo": false
+  },
+  "nodes": [
+    {
+      "id": "root",
+      "label": "json-jungle",
+      "path": "Ayush93898/json-jungle",
+      "kind": "root",
+      "fileType": "repo",
+      "classification": "root",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "loc": 7655,
+      "symbols": [],
+      "description": "Root repository for Ayush93898/json-jungle",
+      "cluster": "root"
+    },
+    {
+      "id": "dir:client",
+      "label": "client",
+      "path": "client",
+      "kind": "directory",
+      "fileType": "directory",
+      "classification": "directory",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "loc": 0,
+      "symbols": [],
+      "cluster": "utilities"
+    },
+    {
+      "id": "dir:client/src",
+      "label": "src",
+      "path": "client/src",
+      "kind": "directory",
+      "fileType": "directory",
+      "classification": "directory",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "loc": 0,
+      "symbols": [],
+      "cluster": "frontend"
+    },
+    {
+      "id": "dir:client/src/components",
+      "label": "components",
+      "path": "client/src/components",
+      "kind": "directory",
+      "fileType": "directory",
+      "classification": "directory",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "loc": 0,
+      "symbols": [],
+      "cluster": "frontend"
+    },
+    {
+      "id": "dir:client/src/components/explorer",
+      "label": "explorer",
+      "path": "client/src/components/explorer",
+      "kind": "directory",
+      "fileType": "directory",
+      "classification": "directory",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "loc": 0,
+      "symbols": [],
+      "cluster": "frontend"
+    },
+    {
+      "id": "dir:client/src/components/explorer/canopy",
+      "label": "canopy",
+      "path": "client/src/components/explorer/canopy",
+      "kind": "directory",
+      "fileType": "directory",
+      "classification": "directory",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "loc": 0,
+      "symbols": [],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/components/explorer/canopy/CanopyView.tsx",
+      "label": "CanopyView.tsx",
+      "path": "client/src/components/explorer/canopy/CanopyView.tsx",
+      "kind": "file",
+      "fileType": "tsx",
+      "classification": "component",
+      "importsCount": 7,
+      "exportsCount": 1,
+      "loc": 185,
+      "symbols": [
+        "CanopyCanvasInner()",
+        "CanopyView()"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/components/explorer/canopy/CanopyNodeCard.tsx",
+      "label": "CanopyNodeCard.tsx",
+      "path": "client/src/components/explorer/canopy/CanopyNodeCard.tsx",
+      "kind": "file",
+      "fileType": "tsx",
+      "classification": "component",
+      "importsCount": 6,
+      "exportsCount": 1,
+      "loc": 130,
+      "symbols": [
+        "CanopyNodeCardInner()"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "dir:client/src/components/entry",
+      "label": "entry",
+      "path": "client/src/components/entry",
+      "kind": "directory",
+      "fileType": "directory",
+      "classification": "directory",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "loc": 0,
+      "symbols": [],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/components/entry/EntryScreen.tsx",
+      "label": "EntryScreen.tsx",
+      "path": "client/src/components/entry/EntryScreen.tsx",
+      "kind": "file",
+      "fileType": "tsx",
+      "classification": "component",
+      "importsCount": 8,
+      "exportsCount": 1,
+      "loc": 686,
+      "symbols": [
+        "EntryScreen()"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/App.tsx",
+      "label": "App.tsx",
+      "path": "client/src/App.tsx",
+      "kind": "file",
+      "fileType": "tsx",
+      "classification": "component",
+      "importsCount": 9,
+      "exportsCount": 2,
+      "loc": 44,
+      "symbols": [
+        "App()"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "dir:client/src/components/explorer/orbit",
+      "label": "orbit",
+      "path": "client/src/components/explorer/orbit",
+      "kind": "directory",
+      "fileType": "directory",
+      "classification": "directory",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "loc": 0,
+      "symbols": [],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/components/explorer/orbit/OrbitErrorBoundary.tsx",
+      "label": "OrbitErrorBoundary.tsx",
+      "path": "client/src/components/explorer/orbit/OrbitErrorBoundary.tsx",
+      "kind": "file",
+      "fileType": "tsx",
+      "classification": "component",
+      "importsCount": 3,
+      "exportsCount": 3,
+      "loc": 91,
+      "symbols": [
+        "isWebGLAvailable()",
+        "OrbitWebGLFallback()",
+        "OrbitErrorBoundary"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/postcss.config.js",
+      "label": "postcss.config.js",
+      "path": "client/postcss.config.js",
+      "kind": "file",
+      "fileType": "js",
+      "classification": "configuration",
+      "importsCount": 0,
+      "exportsCount": 1,
+      "loc": 7,
+      "symbols": [
+        "default"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/components/explorer/orbit/OrbitNodeMesh.tsx",
+      "label": "OrbitNodeMesh.tsx",
+      "path": "client/src/components/explorer/orbit/OrbitNodeMesh.tsx",
+      "kind": "file",
+      "fileType": "tsx",
+      "classification": "component",
+      "importsCount": 6,
+      "exportsCount": 1,
+      "loc": 184,
+      "symbols": [
+        "OrbitNodeMeshInner()"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/components/explorer/orbit/OrbitBranches.tsx",
+      "label": "OrbitBranches.tsx",
+      "path": "client/src/components/explorer/orbit/OrbitBranches.tsx",
+      "kind": "file",
+      "fileType": "tsx",
+      "classification": "component",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "loc": 58,
+      "symbols": [
+        "BranchLineInner()",
+        "OrbitBranches()"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/components/explorer/orbit/OrbitParticles.tsx",
+      "label": "OrbitParticles.tsx",
+      "path": "client/src/components/explorer/orbit/OrbitParticles.tsx",
+      "kind": "file",
+      "fileType": "tsx",
+      "classification": "component",
+      "importsCount": 3,
+      "exportsCount": 1,
+      "loc": 74,
+      "symbols": [
+        "OrbitParticles()"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "dir:client/src/components/explorer/tree",
+      "label": "tree",
+      "path": "client/src/components/explorer/tree",
+      "kind": "directory",
+      "fileType": "directory",
+      "classification": "directory",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "loc": 0,
+      "symbols": [],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/components/explorer/tree/TreeView.tsx",
+      "label": "TreeView.tsx",
+      "path": "client/src/components/explorer/tree/TreeView.tsx",
+      "kind": "file",
+      "fileType": "tsx",
+      "classification": "component",
+      "importsCount": 7,
+      "exportsCount": 1,
+      "loc": 281,
+      "symbols": [
+        "highlightMatch()",
+        "TreeView()"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/components/explorer/orbit/OrbitView.tsx",
+      "label": "OrbitView.tsx",
+      "path": "client/src/components/explorer/orbit/OrbitView.tsx",
+      "kind": "file",
+      "fileType": "tsx",
+      "classification": "component",
+      "importsCount": 7,
+      "exportsCount": 1,
+      "loc": 191,
+      "symbols": [
+        "OrbitView()"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/components/explorer/orbit/OrbitScene.tsx",
+      "label": "OrbitScene.tsx",
+      "path": "client/src/components/explorer/orbit/OrbitScene.tsx",
+      "kind": "file",
+      "fileType": "tsx",
+      "classification": "component",
+      "importsCount": 9,
+      "exportsCount": 1,
+      "loc": 151,
+      "symbols": [
+        "OrbitScene()"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "dir:client/src/components/import",
+      "label": "import",
+      "path": "client/src/components/import",
+      "kind": "directory",
+      "fileType": "directory",
+      "classification": "directory",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "loc": 0,
+      "symbols": [],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/components/import/ImportModal.tsx",
+      "label": "ImportModal.tsx",
+      "path": "client/src/components/import/ImportModal.tsx",
+      "kind": "file",
+      "fileType": "tsx",
+      "classification": "component",
+      "importsCount": 6,
+      "exportsCount": 1,
+      "loc": 307,
+      "symbols": [
+        "ImportModal()"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "dir:client/src/components/inspector",
+      "label": "inspector",
+      "path": "client/src/components/inspector",
+      "kind": "directory",
+      "fileType": "directory",
+      "classification": "directory",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "loc": 0,
+      "symbols": [],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/components/inspector/NodeInspector.tsx",
+      "label": "NodeInspector.tsx",
+      "path": "client/src/components/inspector/NodeInspector.tsx",
+      "kind": "file",
+      "fileType": "tsx",
+      "classification": "component",
+      "importsCount": 8,
+      "exportsCount": 1,
+      "loc": 579,
+      "symbols": [
+        "NodeInspector()"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "dir:client/src/components/explorer/raw",
+      "label": "raw",
+      "path": "client/src/components/explorer/raw",
+      "kind": "directory",
+      "fileType": "directory",
+      "classification": "directory",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "loc": 0,
+      "symbols": [],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/components/explorer/raw/RawView.tsx",
+      "label": "RawView.tsx",
+      "path": "client/src/components/explorer/raw/RawView.tsx",
+      "kind": "file",
+      "fileType": "tsx",
+      "classification": "component",
+      "importsCount": 5,
+      "exportsCount": 1,
+      "loc": 221,
+      "symbols": [
+        "renderWithQueryHighlight()",
+        "RawView()"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/components/import/ErrorStateModal.tsx",
+      "label": "ErrorStateModal.tsx",
+      "path": "client/src/components/import/ErrorStateModal.tsx",
+      "kind": "file",
+      "fileType": "tsx",
+      "classification": "component",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "loc": 162,
+      "symbols": [
+        "ErrorStateModal()"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "dir:client/src/components/ui",
+      "label": "ui",
+      "path": "client/src/components/ui",
+      "kind": "directory",
+      "fileType": "directory",
+      "classification": "directory",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "loc": 0,
+      "symbols": [],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/components/ui/BrandLogo.tsx",
+      "label": "BrandLogo.tsx",
+      "path": "client/src/components/ui/BrandLogo.tsx",
+      "kind": "file",
+      "fileType": "tsx",
+      "classification": "component",
+      "importsCount": 1,
+      "exportsCount": 1,
+      "loc": 42,
+      "symbols": [
+        "BrandLogo()"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "dir:client/src/features",
+      "label": "features",
+      "path": "client/src/features",
+      "kind": "directory",
+      "fileType": "directory",
+      "classification": "directory",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "loc": 0,
+      "symbols": [],
+      "cluster": "frontend"
+    },
+    {
+      "id": "dir:client/src/features/ai",
+      "label": "ai",
+      "path": "client/src/features/ai",
+      "kind": "directory",
+      "fileType": "directory",
+      "classification": "directory",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "loc": 0,
+      "symbols": [],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/features/ai/aiClient.ts",
+      "label": "aiClient.ts",
+      "path": "client/src/features/ai/aiClient.ts",
+      "kind": "file",
+      "fileType": "ts",
+      "classification": "unknown",
+      "importsCount": 1,
+      "exportsCount": 10,
+      "loc": 151,
+      "symbols": [
+        "trimContextValue()",
+        "fetchAiStatus()",
+        "postAiEndpoint()",
+        "requestFieldExplanation()",
+        "requestAiTypeScript()",
+        "requestSuspiciousAnalysis()"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/components/ui/ShortcutsModal.tsx",
+      "label": "ShortcutsModal.tsx",
+      "path": "client/src/components/ui/ShortcutsModal.tsx",
+      "kind": "file",
+      "fileType": "tsx",
+      "classification": "component",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "loc": 89,
+      "symbols": [
+        "ShortcutsModal()"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "dir:client/src/components/layout",
+      "label": "layout",
+      "path": "client/src/components/layout",
+      "kind": "directory",
+      "fileType": "directory",
+      "classification": "directory",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "loc": 0,
+      "symbols": [],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/components/layout/ExplorerWorkspace.tsx",
+      "label": "ExplorerWorkspace.tsx",
+      "path": "client/src/components/layout/ExplorerWorkspace.tsx",
+      "kind": "file",
+      "fileType": "tsx",
+      "classification": "component",
+      "importsCount": 15,
+      "exportsCount": 1,
+      "loc": 726,
+      "symbols": [
+        "ExplorerWorkspace()"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/components/ui/TypeBadge.tsx",
+      "label": "TypeBadge.tsx",
+      "path": "client/src/components/ui/TypeBadge.tsx",
+      "kind": "file",
+      "fileType": "tsx",
+      "classification": "component",
+      "importsCount": 2,
+      "exportsCount": 3,
+      "loc": 74,
+      "symbols": [
+        "TypeBadge()"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/components/ui/Toast.tsx",
+      "label": "Toast.tsx",
+      "path": "client/src/components/ui/Toast.tsx",
+      "kind": "file",
+      "fileType": "tsx",
+      "classification": "component",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "loc": 49,
+      "symbols": [
+        "Toast()"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "dir:client/src/features/document",
+      "label": "document",
+      "path": "client/src/features/document",
+      "kind": "directory",
+      "fileType": "directory",
+      "classification": "directory",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "loc": 0,
+      "symbols": [],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/features/document/engine.test.ts",
+      "label": "engine.test.ts",
+      "path": "client/src/features/document/engine.test.ts",
+      "kind": "file",
+      "fileType": "ts",
+      "classification": "test",
+      "importsCount": 8,
+      "exportsCount": 0,
+      "loc": 199,
+      "symbols": [],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/features/document/canopyLayout.ts",
+      "label": "canopyLayout.ts",
+      "path": "client/src/features/document/canopyLayout.ts",
+      "kind": "file",
+      "fileType": "ts",
+      "classification": "unknown",
+      "importsCount": 4,
+      "exportsCount": 5,
+      "loc": 186,
+      "symbols": [
+        "estimateNodeSize()",
+        "buildPreview()",
+        "buildCanopyGraph()"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/features/document/jsonSyntax.test.ts",
+      "label": "jsonSyntax.test.ts",
+      "path": "client/src/features/document/jsonSyntax.test.ts",
+      "kind": "file",
+      "fileType": "ts",
+      "classification": "test",
+      "importsCount": 2,
+      "exportsCount": 0,
+      "loc": 30,
+      "symbols": [],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/features/document/engine.ts",
+      "label": "engine.ts",
+      "path": "client/src/features/document/engine.ts",
+      "kind": "file",
+      "fileType": "ts",
+      "classification": "unknown",
+      "importsCount": 3,
+      "exportsCount": 8,
+      "loc": 334,
+      "symbols": [
+        "getJsonType()",
+        "formatBytes()",
+        "formatPrimitiveValue()",
+        "getContainerInlinePreview()",
+        "formatWithLineRanges()",
+        "buildDocumentModel()",
+        "getInitialExpandedIds()",
+        "getAllExpandableIds()"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/features/document/parser.ts",
+      "label": "parser.ts",
+      "path": "client/src/features/document/parser.ts",
+      "kind": "file",
+      "fileType": "ts",
+      "classification": "unknown",
+      "importsCount": 1,
+      "exportsCount": 2,
+      "loc": 241,
+      "symbols": [
+        "offsetToLineColumn()",
+        "lineColumnToOffset()",
+        "stripTrailingCommas()",
+        "extractLocationFromError()",
+        "findTrailingCommaOffset()",
+        "buildContextLines()",
+        "inferHint()",
+        "parseJsonWithDetails()"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/features/document/pathUtils.ts",
+      "label": "pathUtils.ts",
+      "path": "client/src/features/document/pathUtils.ts",
+      "kind": "file",
+      "fileType": "ts",
+      "classification": "unknown",
+      "importsCount": 1,
+      "exportsCount": 7,
+      "loc": 144,
+      "symbols": [
+        "isValidIdentifier()",
+        "appendObjectKey()",
+        "appendArrayIndex()",
+        "parseJsonPath()",
+        "resolveJsonPath()",
+        "getBreadcrumbSegments()"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/features/document/jsonSyntax.ts",
+      "label": "jsonSyntax.ts",
+      "path": "client/src/features/document/jsonSyntax.ts",
+      "kind": "file",
+      "fileType": "ts",
+      "classification": "unknown",
+      "importsCount": 0,
+      "exportsCount": 3,
+      "loc": 48,
+      "symbols": [
+        "tokenizeJsonLine()"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/features/document/orbitLayout.ts",
+      "label": "orbitLayout.ts",
+      "path": "client/src/features/document/orbitLayout.ts",
+      "kind": "file",
+      "fileType": "ts",
+      "classification": "unknown",
+      "importsCount": 2,
+      "exportsCount": 7,
+      "loc": 303,
+      "symbols": [
+        "buildOrbitPreview()",
+        "buildOrbitGraph()"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/features/document/search.ts",
+      "label": "search.ts",
+      "path": "client/src/features/document/search.ts",
+      "kind": "file",
+      "fileType": "ts",
+      "classification": "unknown",
+      "importsCount": 1,
+      "exportsCount": 2,
+      "loc": 50,
+      "symbols": [
+        "searchDocument()",
+        "getAncestorIds()"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/features/document/samples.ts",
+      "label": "samples.ts",
+      "path": "client/src/features/document/samples.ts",
+      "kind": "file",
+      "fileType": "ts",
+      "classification": "unknown",
+      "importsCount": 0,
+      "exportsCount": 4,
+      "loc": 155,
+      "symbols": [
+        "SampleDataset",
+        "ATLAS_API_SAMPLE",
+        "SAMPLE_DATASETS",
+        "INVALID_JSON_SAMPLE"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "dir:client/src/lib",
+      "label": "lib",
+      "path": "client/src/lib",
+      "kind": "directory",
+      "fileType": "directory",
+      "classification": "directory",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "loc": 0,
+      "symbols": [],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/lib/clipboard.ts",
+      "label": "clipboard.ts",
+      "path": "client/src/lib/clipboard.ts",
+      "kind": "file",
+      "fileType": "ts",
+      "classification": "utility",
+      "importsCount": 0,
+      "exportsCount": 2,
+      "loc": 35,
+      "symbols": [
+        "copyToClipboard()",
+        "downloadJsonFile()"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/features/document/tsGenerator.ts",
+      "label": "tsGenerator.ts",
+      "path": "client/src/features/document/tsGenerator.ts",
+      "kind": "file",
+      "fileType": "ts",
+      "classification": "unknown",
+      "importsCount": 2,
+      "exportsCount": 1,
+      "loc": 138,
+      "symbols": [
+        "toPascalCase()",
+        "formatPropertyKey()",
+        "isPlainObject()",
+        "inferType()",
+        "inferMergedValuesType()",
+        "inferArrayType()",
+        "mergeObjectShapes()",
+        "inferObjectType()",
+        "generateTypeScriptForNode()"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/features/document/types.ts",
+      "label": "types.ts",
+      "path": "client/src/features/document/types.ts",
+      "kind": "file",
+      "fileType": "ts",
+      "classification": "unknown",
+      "importsCount": 0,
+      "exportsCount": 13,
+      "loc": 83,
+      "symbols": [
+        "JsonPrimitive",
+        "JsonObject",
+        "JsonArray",
+        "JsonValue",
+        "JsonNodeType",
+        "JsonNode",
+        "LineRange",
+        "DocumentStats",
+        "JsonDocumentModel",
+        "ErrorContextLine",
+        "ParseErrorInfo",
+        "ParseResult"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "dir:client/src/store",
+      "label": "store",
+      "path": "client/src/store",
+      "kind": "directory",
+      "fileType": "directory",
+      "classification": "directory",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "loc": 0,
+      "symbols": [],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/store/useExplorerStore.test.ts",
+      "label": "useExplorerStore.test.ts",
+      "path": "client/src/store/useExplorerStore.test.ts",
+      "kind": "file",
+      "fileType": "ts",
+      "classification": "test",
+      "importsCount": 3,
+      "exportsCount": 0,
+      "loc": 57,
+      "symbols": [],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/main.tsx",
+      "label": "main.tsx",
+      "path": "client/src/main.tsx",
+      "kind": "file",
+      "fileType": "tsx",
+      "classification": "component",
+      "importsCount": 4,
+      "exportsCount": 0,
+      "loc": 11,
+      "symbols": [],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/src/store/useExplorerStore.ts",
+      "label": "useExplorerStore.ts",
+      "path": "client/src/store/useExplorerStore.ts",
+      "kind": "file",
+      "fileType": "ts",
+      "classification": "hook",
+      "importsCount": 6,
+      "exportsCount": 4,
+      "loc": 341,
+      "symbols": [
+        "ExplorerView",
+        "ToastMessage",
+        "ExplorerState",
+        "useExplorerStore"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/tailwind.config.js",
+      "label": "tailwind.config.js",
+      "path": "client/tailwind.config.js",
+      "kind": "file",
+      "fileType": "js",
+      "classification": "configuration",
+      "importsCount": 0,
+      "exportsCount": 1,
+      "loc": 98,
+      "symbols": [
+        "default"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "file:client/vite.config.ts",
+      "label": "vite.config.ts",
+      "path": "client/vite.config.ts",
+      "kind": "file",
+      "fileType": "ts",
+      "classification": "configuration",
+      "importsCount": 2,
+      "exportsCount": 1,
+      "loc": 20,
+      "symbols": [
+        "default"
+      ],
+      "cluster": "frontend"
+    },
+    {
+      "id": "dir:output",
+      "label": "output",
+      "path": "output",
+      "kind": "directory",
+      "fileType": "directory",
+      "classification": "directory",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "loc": 0,
+      "symbols": [],
+      "cluster": "utilities"
+    },
+    {
+      "id": "file:output/json-jungle-product-demo.spec.js",
+      "label": "json-jungle-product-demo.spec.js",
+      "path": "output/json-jungle-product-demo.spec.js",
+      "kind": "file",
+      "fileType": "js",
+      "classification": "test",
+      "importsCount": 1,
+      "exportsCount": 0,
+      "loc": 123,
+      "symbols": [],
+      "cluster": "utilities"
+    },
+    {
+      "id": "dir:server",
+      "label": "server",
+      "path": "server",
+      "kind": "directory",
+      "fileType": "directory",
+      "classification": "directory",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "loc": 0,
+      "symbols": [],
+      "cluster": "utilities"
+    },
+    {
+      "id": "dir:server/src",
+      "label": "src",
+      "path": "server/src",
+      "kind": "directory",
+      "fileType": "directory",
+      "classification": "directory",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "loc": 0,
+      "symbols": [],
+      "cluster": "backend"
+    },
+    {
+      "id": "file:server/src/app.test.ts",
+      "label": "app.test.ts",
+      "path": "server/src/app.test.ts",
+      "kind": "file",
+      "fileType": "ts",
+      "classification": "test",
+      "importsCount": 3,
+      "exportsCount": 0,
+      "loc": 101,
+      "symbols": [],
+      "cluster": "backend"
+    },
+    {
+      "id": "file:server/src/app.ts",
+      "label": "app.ts",
+      "path": "server/src/app.ts",
+      "kind": "file",
+      "fileType": "ts",
+      "classification": "route",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "loc": 70,
+      "symbols": [
+        "createApp()"
+      ],
+      "cluster": "backend"
+    },
+    {
+      "id": "file:server/src/index.ts",
+      "label": "index.ts",
+      "path": "server/src/index.ts",
+      "kind": "file",
+      "fileType": "ts",
+      "classification": "unknown",
+      "importsCount": 2,
+      "exportsCount": 0,
+      "loc": 17,
+      "symbols": [],
+      "cluster": "backend"
+    },
+    {
+      "id": "dir:server/src/config",
+      "label": "config",
+      "path": "server/src/config",
+      "kind": "directory",
+      "fileType": "directory",
+      "classification": "directory",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "loc": 0,
+      "symbols": [],
+      "cluster": "backend"
+    },
+    {
+      "id": "file:server/src/config/env.ts",
+      "label": "env.ts",
+      "path": "server/src/config/env.ts",
+      "kind": "file",
+      "fileType": "ts",
+      "classification": "configuration",
+      "importsCount": 1,
+      "exportsCount": 3,
+      "loc": 34,
+      "symbols": [
+        "getConfig()",
+        "isAiConfigured()"
+      ],
+      "cluster": "backend"
+    },
+    {
+      "id": "dir:server/src/routes",
+      "label": "routes",
+      "path": "server/src/routes",
+      "kind": "directory",
+      "fileType": "directory",
+      "classification": "directory",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "loc": 0,
+      "symbols": [],
+      "cluster": "backend"
+    },
+    {
+      "id": "file:server/src/routes/aiRoutes.ts",
+      "label": "aiRoutes.ts",
+      "path": "server/src/routes/aiRoutes.ts",
+      "kind": "file",
+      "fileType": "ts",
+      "classification": "route",
+      "importsCount": 4,
+      "exportsCount": 1,
+      "loc": 94,
+      "symbols": [
+        "aiRouter"
+      ],
+      "cluster": "backend"
+    },
+    {
+      "id": "dir:server/src/schemas",
+      "label": "schemas",
+      "path": "server/src/schemas",
+      "kind": "directory",
+      "fileType": "directory",
+      "classification": "directory",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "loc": 0,
+      "symbols": [],
+      "cluster": "backend"
+    },
+    {
+      "id": "file:server/src/schemas/aiSchemas.ts",
+      "label": "aiSchemas.ts",
+      "path": "server/src/schemas/aiSchemas.ts",
+      "kind": "file",
+      "fileType": "ts",
+      "classification": "model",
+      "importsCount": 1,
+      "exportsCount": 6,
+      "loc": 45,
+      "symbols": [
+        "explainRequestSchema",
+        "typescriptRequestSchema",
+        "analyzeRequestSchema",
+        "ExplainRequest",
+        "TypeScriptRequest",
+        "AnalyzeRequest"
+      ],
+      "cluster": "database"
+    },
+    {
+      "id": "dir:server/src/services",
+      "label": "services",
+      "path": "server/src/services",
+      "kind": "directory",
+      "fileType": "directory",
+      "classification": "directory",
+      "importsCount": 0,
+      "exportsCount": 0,
+      "loc": 0,
+      "symbols": [],
+      "cluster": "backend"
+    },
+    {
+      "id": "file:server/src/services/groqService.ts",
+      "label": "groqService.ts",
+      "path": "server/src/services/groqService.ts",
+      "kind": "file",
+      "fileType": "ts",
+      "classification": "service",
+      "importsCount": 2,
+      "exportsCount": 8,
+      "loc": 216,
+      "symbols": [
+        "AiServiceError",
+        "callGroqJson()",
+        "explainFieldWithGroq()",
+        "generateTypeScriptWithGroq()",
+        "analyzeSuspiciousValuesWithGroq()"
+      ],
+      "cluster": "backend"
+    }
+  ],
+  "edges": [
+    {
+      "id": "contains:root->dir:client",
+      "source": "root",
+      "target": "dir:client",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client->dir:client/src",
+      "source": "dir:client",
+      "target": "dir:client/src",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src->dir:client/src/components",
+      "source": "dir:client/src",
+      "target": "dir:client/src/components",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/components->dir:client/src/components/explorer",
+      "source": "dir:client/src/components",
+      "target": "dir:client/src/components/explorer",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/components/explorer->dir:client/src/components/explorer/canopy",
+      "source": "dir:client/src/components/explorer",
+      "target": "dir:client/src/components/explorer/canopy",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/components/explorer/canopy->file:client/src/components/explorer/canopy/CanopyView.tsx",
+      "source": "dir:client/src/components/explorer/canopy",
+      "target": "file:client/src/components/explorer/canopy/CanopyView.tsx",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/components/explorer/canopy->file:client/src/components/explorer/canopy/CanopyNodeCard.tsx",
+      "source": "dir:client/src/components/explorer/canopy",
+      "target": "file:client/src/components/explorer/canopy/CanopyNodeCard.tsx",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/components->dir:client/src/components/entry",
+      "source": "dir:client/src/components",
+      "target": "dir:client/src/components/entry",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/components/entry->file:client/src/components/entry/EntryScreen.tsx",
+      "source": "dir:client/src/components/entry",
+      "target": "file:client/src/components/entry/EntryScreen.tsx",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src->file:client/src/App.tsx",
+      "source": "dir:client/src",
+      "target": "file:client/src/App.tsx",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/components/explorer->dir:client/src/components/explorer/orbit",
+      "source": "dir:client/src/components/explorer",
+      "target": "dir:client/src/components/explorer/orbit",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/components/explorer/orbit->file:client/src/components/explorer/orbit/OrbitErrorBoundary.tsx",
+      "source": "dir:client/src/components/explorer/orbit",
+      "target": "file:client/src/components/explorer/orbit/OrbitErrorBoundary.tsx",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client->file:client/postcss.config.js",
+      "source": "dir:client",
+      "target": "file:client/postcss.config.js",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/components/explorer/orbit->file:client/src/components/explorer/orbit/OrbitNodeMesh.tsx",
+      "source": "dir:client/src/components/explorer/orbit",
+      "target": "file:client/src/components/explorer/orbit/OrbitNodeMesh.tsx",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/components/explorer/orbit->file:client/src/components/explorer/orbit/OrbitBranches.tsx",
+      "source": "dir:client/src/components/explorer/orbit",
+      "target": "file:client/src/components/explorer/orbit/OrbitBranches.tsx",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/components/explorer/orbit->file:client/src/components/explorer/orbit/OrbitParticles.tsx",
+      "source": "dir:client/src/components/explorer/orbit",
+      "target": "file:client/src/components/explorer/orbit/OrbitParticles.tsx",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/components/explorer->dir:client/src/components/explorer/tree",
+      "source": "dir:client/src/components/explorer",
+      "target": "dir:client/src/components/explorer/tree",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/components/explorer/tree->file:client/src/components/explorer/tree/TreeView.tsx",
+      "source": "dir:client/src/components/explorer/tree",
+      "target": "file:client/src/components/explorer/tree/TreeView.tsx",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/components/explorer/orbit->file:client/src/components/explorer/orbit/OrbitView.tsx",
+      "source": "dir:client/src/components/explorer/orbit",
+      "target": "file:client/src/components/explorer/orbit/OrbitView.tsx",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/components/explorer/orbit->file:client/src/components/explorer/orbit/OrbitScene.tsx",
+      "source": "dir:client/src/components/explorer/orbit",
+      "target": "file:client/src/components/explorer/orbit/OrbitScene.tsx",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/components->dir:client/src/components/import",
+      "source": "dir:client/src/components",
+      "target": "dir:client/src/components/import",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/components/import->file:client/src/components/import/ImportModal.tsx",
+      "source": "dir:client/src/components/import",
+      "target": "file:client/src/components/import/ImportModal.tsx",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/components->dir:client/src/components/inspector",
+      "source": "dir:client/src/components",
+      "target": "dir:client/src/components/inspector",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/components/inspector->file:client/src/components/inspector/NodeInspector.tsx",
+      "source": "dir:client/src/components/inspector",
+      "target": "file:client/src/components/inspector/NodeInspector.tsx",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/components/explorer->dir:client/src/components/explorer/raw",
+      "source": "dir:client/src/components/explorer",
+      "target": "dir:client/src/components/explorer/raw",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/components/explorer/raw->file:client/src/components/explorer/raw/RawView.tsx",
+      "source": "dir:client/src/components/explorer/raw",
+      "target": "file:client/src/components/explorer/raw/RawView.tsx",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/components/import->file:client/src/components/import/ErrorStateModal.tsx",
+      "source": "dir:client/src/components/import",
+      "target": "file:client/src/components/import/ErrorStateModal.tsx",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/components->dir:client/src/components/ui",
+      "source": "dir:client/src/components",
+      "target": "dir:client/src/components/ui",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/components/ui->file:client/src/components/ui/BrandLogo.tsx",
+      "source": "dir:client/src/components/ui",
+      "target": "file:client/src/components/ui/BrandLogo.tsx",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src->dir:client/src/features",
+      "source": "dir:client/src",
+      "target": "dir:client/src/features",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/features->dir:client/src/features/ai",
+      "source": "dir:client/src/features",
+      "target": "dir:client/src/features/ai",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/features/ai->file:client/src/features/ai/aiClient.ts",
+      "source": "dir:client/src/features/ai",
+      "target": "file:client/src/features/ai/aiClient.ts",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/components/ui->file:client/src/components/ui/ShortcutsModal.tsx",
+      "source": "dir:client/src/components/ui",
+      "target": "file:client/src/components/ui/ShortcutsModal.tsx",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/components->dir:client/src/components/layout",
+      "source": "dir:client/src/components",
+      "target": "dir:client/src/components/layout",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/components/layout->file:client/src/components/layout/ExplorerWorkspace.tsx",
+      "source": "dir:client/src/components/layout",
+      "target": "file:client/src/components/layout/ExplorerWorkspace.tsx",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/components/ui->file:client/src/components/ui/TypeBadge.tsx",
+      "source": "dir:client/src/components/ui",
+      "target": "file:client/src/components/ui/TypeBadge.tsx",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/components/ui->file:client/src/components/ui/Toast.tsx",
+      "source": "dir:client/src/components/ui",
+      "target": "file:client/src/components/ui/Toast.tsx",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/features->dir:client/src/features/document",
+      "source": "dir:client/src/features",
+      "target": "dir:client/src/features/document",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/features/document->file:client/src/features/document/engine.test.ts",
+      "source": "dir:client/src/features/document",
+      "target": "file:client/src/features/document/engine.test.ts",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/features/document->file:client/src/features/document/canopyLayout.ts",
+      "source": "dir:client/src/features/document",
+      "target": "file:client/src/features/document/canopyLayout.ts",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/features/document->file:client/src/features/document/jsonSyntax.test.ts",
+      "source": "dir:client/src/features/document",
+      "target": "file:client/src/features/document/jsonSyntax.test.ts",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/features/document->file:client/src/features/document/engine.ts",
+      "source": "dir:client/src/features/document",
+      "target": "file:client/src/features/document/engine.ts",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/features/document->file:client/src/features/document/parser.ts",
+      "source": "dir:client/src/features/document",
+      "target": "file:client/src/features/document/parser.ts",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/features/document->file:client/src/features/document/pathUtils.ts",
+      "source": "dir:client/src/features/document",
+      "target": "file:client/src/features/document/pathUtils.ts",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/features/document->file:client/src/features/document/jsonSyntax.ts",
+      "source": "dir:client/src/features/document",
+      "target": "file:client/src/features/document/jsonSyntax.ts",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/features/document->file:client/src/features/document/orbitLayout.ts",
+      "source": "dir:client/src/features/document",
+      "target": "file:client/src/features/document/orbitLayout.ts",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/features/document->file:client/src/features/document/search.ts",
+      "source": "dir:client/src/features/document",
+      "target": "file:client/src/features/document/search.ts",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/features/document->file:client/src/features/document/samples.ts",
+      "source": "dir:client/src/features/document",
+      "target": "file:client/src/features/document/samples.ts",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src->dir:client/src/lib",
+      "source": "dir:client/src",
+      "target": "dir:client/src/lib",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/lib->file:client/src/lib/clipboard.ts",
+      "source": "dir:client/src/lib",
+      "target": "file:client/src/lib/clipboard.ts",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/features/document->file:client/src/features/document/tsGenerator.ts",
+      "source": "dir:client/src/features/document",
+      "target": "file:client/src/features/document/tsGenerator.ts",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/features/document->file:client/src/features/document/types.ts",
+      "source": "dir:client/src/features/document",
+      "target": "file:client/src/features/document/types.ts",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src->dir:client/src/store",
+      "source": "dir:client/src",
+      "target": "dir:client/src/store",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/store->file:client/src/store/useExplorerStore.test.ts",
+      "source": "dir:client/src/store",
+      "target": "file:client/src/store/useExplorerStore.test.ts",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src->file:client/src/main.tsx",
+      "source": "dir:client/src",
+      "target": "file:client/src/main.tsx",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client/src/store->file:client/src/store/useExplorerStore.ts",
+      "source": "dir:client/src/store",
+      "target": "file:client/src/store/useExplorerStore.ts",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client->file:client/tailwind.config.js",
+      "source": "dir:client",
+      "target": "file:client/tailwind.config.js",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:client->file:client/vite.config.ts",
+      "source": "dir:client",
+      "target": "file:client/vite.config.ts",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:root->dir:output",
+      "source": "root",
+      "target": "dir:output",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:output->file:output/json-jungle-product-demo.spec.js",
+      "source": "dir:output",
+      "target": "file:output/json-jungle-product-demo.spec.js",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:root->dir:server",
+      "source": "root",
+      "target": "dir:server",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:server->dir:server/src",
+      "source": "dir:server",
+      "target": "dir:server/src",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:server/src->file:server/src/app.test.ts",
+      "source": "dir:server/src",
+      "target": "file:server/src/app.test.ts",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:server/src->file:server/src/app.ts",
+      "source": "dir:server/src",
+      "target": "file:server/src/app.ts",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:server/src->file:server/src/index.ts",
+      "source": "dir:server/src",
+      "target": "file:server/src/index.ts",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:server/src->dir:server/src/config",
+      "source": "dir:server/src",
+      "target": "dir:server/src/config",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:server/src/config->file:server/src/config/env.ts",
+      "source": "dir:server/src/config",
+      "target": "file:server/src/config/env.ts",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:server/src->dir:server/src/routes",
+      "source": "dir:server/src",
+      "target": "dir:server/src/routes",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:server/src/routes->file:server/src/routes/aiRoutes.ts",
+      "source": "dir:server/src/routes",
+      "target": "file:server/src/routes/aiRoutes.ts",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:server/src->dir:server/src/schemas",
+      "source": "dir:server/src",
+      "target": "dir:server/src/schemas",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:server/src/schemas->file:server/src/schemas/aiSchemas.ts",
+      "source": "dir:server/src/schemas",
+      "target": "file:server/src/schemas/aiSchemas.ts",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:server/src->dir:server/src/services",
+      "source": "dir:server/src",
+      "target": "dir:server/src/services",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "contains:dir:server/src/services->file:server/src/services/groqService.ts",
+      "source": "dir:server/src/services",
+      "target": "file:server/src/services/groqService.ts",
+      "type": "CONTAINS",
+      "confidence": "high"
+    },
+    {
+      "id": "dep:file:client/src/components/explorer/canopy/CanopyView.tsx->file:client/src/features/document/canopyLayout.ts:IMPORTS:14",
+      "source": "file:client/src/components/explorer/canopy/CanopyView.tsx",
+      "target": "file:client/src/features/document/canopyLayout.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/explorer/canopy/CanopyView.tsx",
+        "line": 14,
+        "column": 1,
+        "description": "IMPORTS \"../../../features/document/canopyLayout\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/explorer/canopy/CanopyView.tsx->file:client/src/store/useExplorerStore.ts:IMPORTS:15",
+      "source": "file:client/src/components/explorer/canopy/CanopyView.tsx",
+      "target": "file:client/src/store/useExplorerStore.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/explorer/canopy/CanopyView.tsx",
+        "line": 15,
+        "column": 1,
+        "description": "IMPORTS \"../../../store/useExplorerStore\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/explorer/canopy/CanopyView.tsx->file:client/src/components/explorer/canopy/CanopyNodeCard.tsx:IMPORTS:16",
+      "source": "file:client/src/components/explorer/canopy/CanopyView.tsx",
+      "target": "file:client/src/components/explorer/canopy/CanopyNodeCard.tsx",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/explorer/canopy/CanopyView.tsx",
+        "line": 16,
+        "column": 1,
+        "description": "IMPORTS \"./CanopyNodeCard\""
+      }
+    },
+    {
+      "id": "call:file:client/src/components/explorer/canopy/CanopyView.tsx->file:client/src/store/useExplorerStore.ts:useExplorerStore:27",
+      "source": "file:client/src/components/explorer/canopy/CanopyView.tsx",
+      "target": "file:client/src/store/useExplorerStore.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/components/explorer/canopy/CanopyView.tsx",
+        "line": 27,
+        "column": 15,
+        "description": "Calls useExplorerStore()"
+      }
+    },
+    {
+      "id": "call:file:client/src/components/explorer/canopy/CanopyView.tsx->file:client/src/features/document/canopyLayout.ts:buildCanopyGraph:55",
+      "source": "file:client/src/components/explorer/canopy/CanopyView.tsx",
+      "target": "file:client/src/features/document/canopyLayout.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/components/explorer/canopy/CanopyView.tsx",
+        "line": 55,
+        "column": 12,
+        "description": "Calls buildCanopyGraph()"
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/explorer/canopy/CanopyNodeCard.tsx->file:client/src/features/document/canopyLayout.ts:IMPORTS:4",
+      "source": "file:client/src/components/explorer/canopy/CanopyNodeCard.tsx",
+      "target": "file:client/src/features/document/canopyLayout.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/explorer/canopy/CanopyNodeCard.tsx",
+        "line": 4,
+        "column": 1,
+        "description": "IMPORTS \"../../../features/document/canopyLayout\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/explorer/canopy/CanopyNodeCard.tsx->file:client/src/store/useExplorerStore.ts:IMPORTS:5",
+      "source": "file:client/src/components/explorer/canopy/CanopyNodeCard.tsx",
+      "target": "file:client/src/store/useExplorerStore.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/explorer/canopy/CanopyNodeCard.tsx",
+        "line": 5,
+        "column": 1,
+        "description": "IMPORTS \"../../../store/useExplorerStore\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/explorer/canopy/CanopyNodeCard.tsx->file:client/src/components/ui/TypeBadge.tsx:IMPORTS:6",
+      "source": "file:client/src/components/explorer/canopy/CanopyNodeCard.tsx",
+      "target": "file:client/src/components/ui/TypeBadge.tsx",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/explorer/canopy/CanopyNodeCard.tsx",
+        "line": 6,
+        "column": 1,
+        "description": "IMPORTS \"../../ui/TypeBadge\""
+      }
+    },
+    {
+      "id": "call:file:client/src/components/explorer/canopy/CanopyNodeCard.tsx->file:client/src/store/useExplorerStore.ts:useExplorerStore:9",
+      "source": "file:client/src/components/explorer/canopy/CanopyNodeCard.tsx",
+      "target": "file:client/src/store/useExplorerStore.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/components/explorer/canopy/CanopyNodeCard.tsx",
+        "line": 9,
+        "column": 22,
+        "description": "Calls useExplorerStore()"
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/entry/EntryScreen.tsx->file:client/src/components/ui/BrandLogo.tsx:IMPORTS:11",
+      "source": "file:client/src/components/entry/EntryScreen.tsx",
+      "target": "file:client/src/components/ui/BrandLogo.tsx",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/entry/EntryScreen.tsx",
+        "line": 11,
+        "column": 1,
+        "description": "IMPORTS \"../ui/BrandLogo\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/entry/EntryScreen.tsx->file:client/src/features/document/parser.ts:IMPORTS:12",
+      "source": "file:client/src/components/entry/EntryScreen.tsx",
+      "target": "file:client/src/features/document/parser.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/entry/EntryScreen.tsx",
+        "line": 12,
+        "column": 1,
+        "description": "IMPORTS \"../../features/document/parser\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/entry/EntryScreen.tsx->file:client/src/features/document/jsonSyntax.ts:IMPORTS:13",
+      "source": "file:client/src/components/entry/EntryScreen.tsx",
+      "target": "file:client/src/features/document/jsonSyntax.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/entry/EntryScreen.tsx",
+        "line": 13,
+        "column": 1,
+        "description": "IMPORTS \"../../features/document/jsonSyntax\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/entry/EntryScreen.tsx->file:client/src/features/document/samples.ts:IMPORTS:14",
+      "source": "file:client/src/components/entry/EntryScreen.tsx",
+      "target": "file:client/src/features/document/samples.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/entry/EntryScreen.tsx",
+        "line": 14,
+        "column": 1,
+        "description": "IMPORTS \"../../features/document/samples\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/entry/EntryScreen.tsx->file:client/src/store/useExplorerStore.ts:IMPORTS:15",
+      "source": "file:client/src/components/entry/EntryScreen.tsx",
+      "target": "file:client/src/store/useExplorerStore.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/entry/EntryScreen.tsx",
+        "line": 15,
+        "column": 1,
+        "description": "IMPORTS \"../../store/useExplorerStore\""
+      }
+    },
+    {
+      "id": "call:file:client/src/components/entry/EntryScreen.tsx->file:client/src/store/useExplorerStore.ts:useExplorerStore:42",
+      "source": "file:client/src/components/entry/EntryScreen.tsx",
+      "target": "file:client/src/store/useExplorerStore.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/components/entry/EntryScreen.tsx",
+        "line": 42,
+        "column": 24,
+        "description": "Calls useExplorerStore()"
+      }
+    },
+    {
+      "id": "call:file:client/src/components/entry/EntryScreen.tsx->file:client/src/features/document/parser.ts:parseJsonWithDetails:60",
+      "source": "file:client/src/components/entry/EntryScreen.tsx",
+      "target": "file:client/src/features/document/parser.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/components/entry/EntryScreen.tsx",
+        "line": 60,
+        "column": 20,
+        "description": "Calls parseJsonWithDetails()"
+      }
+    },
+    {
+      "id": "call:file:client/src/components/entry/EntryScreen.tsx->file:client/src/features/document/jsonSyntax.ts:tokenizeJsonLine:217",
+      "source": "file:client/src/components/entry/EntryScreen.tsx",
+      "target": "file:client/src/features/document/jsonSyntax.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/components/entry/EntryScreen.tsx",
+        "line": 217,
+        "column": 28,
+        "description": "Calls tokenizeJsonLine()"
+      }
+    },
+    {
+      "id": "call:file:client/src/components/entry/EntryScreen.tsx->file:client/src/features/document/samples.ts:map:578",
+      "source": "file:client/src/components/entry/EntryScreen.tsx",
+      "target": "file:client/src/features/document/samples.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/components/entry/EntryScreen.tsx",
+        "line": 578,
+        "column": 14,
+        "description": "Calls SAMPLE_DATASETS.map()"
+      }
+    },
+    {
+      "id": "dep:file:client/src/App.tsx->file:client/src/components/entry/EntryScreen.tsx:IMPORTS:3",
+      "source": "file:client/src/App.tsx",
+      "target": "file:client/src/components/entry/EntryScreen.tsx",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/App.tsx",
+        "line": 3,
+        "column": 1,
+        "description": "IMPORTS \"./components/entry/EntryScreen\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/App.tsx->file:client/src/components/import/ErrorStateModal.tsx:IMPORTS:4",
+      "source": "file:client/src/App.tsx",
+      "target": "file:client/src/components/import/ErrorStateModal.tsx",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/App.tsx",
+        "line": 4,
+        "column": 1,
+        "description": "IMPORTS \"./components/import/ErrorStateModal\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/App.tsx->file:client/src/components/import/ImportModal.tsx:IMPORTS:5",
+      "source": "file:client/src/App.tsx",
+      "target": "file:client/src/components/import/ImportModal.tsx",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/App.tsx",
+        "line": 5,
+        "column": 1,
+        "description": "IMPORTS \"./components/import/ImportModal\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/App.tsx->file:client/src/components/layout/ExplorerWorkspace.tsx:IMPORTS:6",
+      "source": "file:client/src/App.tsx",
+      "target": "file:client/src/components/layout/ExplorerWorkspace.tsx",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/App.tsx",
+        "line": 6,
+        "column": 1,
+        "description": "IMPORTS \"./components/layout/ExplorerWorkspace\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/App.tsx->file:client/src/components/ui/ShortcutsModal.tsx:IMPORTS:7",
+      "source": "file:client/src/App.tsx",
+      "target": "file:client/src/components/ui/ShortcutsModal.tsx",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/App.tsx",
+        "line": 7,
+        "column": 1,
+        "description": "IMPORTS \"./components/ui/ShortcutsModal\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/App.tsx->file:client/src/components/ui/Toast.tsx:IMPORTS:8",
+      "source": "file:client/src/App.tsx",
+      "target": "file:client/src/components/ui/Toast.tsx",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/App.tsx",
+        "line": 8,
+        "column": 1,
+        "description": "IMPORTS \"./components/ui/Toast\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/App.tsx->file:client/src/store/useExplorerStore.ts:IMPORTS:9",
+      "source": "file:client/src/App.tsx",
+      "target": "file:client/src/store/useExplorerStore.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/App.tsx",
+        "line": 9,
+        "column": 1,
+        "description": "IMPORTS \"./store/useExplorerStore\""
+      }
+    },
+    {
+      "id": "call:file:client/src/App.tsx->file:client/src/store/useExplorerStore.ts:useExplorerStore:12",
+      "source": "file:client/src/App.tsx",
+      "target": "file:client/src/store/useExplorerStore.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/App.tsx",
+        "line": 12,
+        "column": 23,
+        "description": "Calls useExplorerStore()"
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/explorer/orbit/OrbitErrorBoundary.tsx->file:client/src/store/useExplorerStore.ts:IMPORTS:3",
+      "source": "file:client/src/components/explorer/orbit/OrbitErrorBoundary.tsx",
+      "target": "file:client/src/store/useExplorerStore.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/explorer/orbit/OrbitErrorBoundary.tsx",
+        "line": 3,
+        "column": 1,
+        "description": "IMPORTS \"../../../store/useExplorerStore\""
+      }
+    },
+    {
+      "id": "call:file:client/src/components/explorer/orbit/OrbitErrorBoundary.tsx->file:client/src/store/useExplorerStore.ts:useExplorerStore:23",
+      "source": "file:client/src/components/explorer/orbit/OrbitErrorBoundary.tsx",
+      "target": "file:client/src/store/useExplorerStore.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/components/explorer/orbit/OrbitErrorBoundary.tsx",
+        "line": 23,
+        "column": 25,
+        "description": "Calls useExplorerStore()"
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/explorer/orbit/OrbitNodeMesh.tsx->file:client/src/features/document/orbitLayout.ts:IMPORTS:5",
+      "source": "file:client/src/components/explorer/orbit/OrbitNodeMesh.tsx",
+      "target": "file:client/src/features/document/orbitLayout.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/explorer/orbit/OrbitNodeMesh.tsx",
+        "line": 5,
+        "column": 1,
+        "description": "IMPORTS \"../../../features/document/orbitLayout\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/explorer/orbit/OrbitNodeMesh.tsx->file:client/src/features/document/types.ts:IMPORTS:6",
+      "source": "file:client/src/components/explorer/orbit/OrbitNodeMesh.tsx",
+      "target": "file:client/src/features/document/types.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/explorer/orbit/OrbitNodeMesh.tsx",
+        "line": 6,
+        "column": 1,
+        "description": "IMPORTS \"../../../features/document/types\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/explorer/orbit/OrbitBranches.tsx->file:client/src/features/document/orbitLayout.ts:IMPORTS:4",
+      "source": "file:client/src/components/explorer/orbit/OrbitBranches.tsx",
+      "target": "file:client/src/features/document/orbitLayout.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/explorer/orbit/OrbitBranches.tsx",
+        "line": 4,
+        "column": 1,
+        "description": "IMPORTS \"../../../features/document/orbitLayout\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/explorer/tree/TreeView.tsx->file:client/src/features/document/engine.ts:IMPORTS:3",
+      "source": "file:client/src/components/explorer/tree/TreeView.tsx",
+      "target": "file:client/src/features/document/engine.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/explorer/tree/TreeView.tsx",
+        "line": 3,
+        "column": 1,
+        "description": "IMPORTS \"../../../features/document/engine\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/explorer/tree/TreeView.tsx->file:client/src/features/document/types.ts:IMPORTS:7",
+      "source": "file:client/src/components/explorer/tree/TreeView.tsx",
+      "target": "file:client/src/features/document/types.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/explorer/tree/TreeView.tsx",
+        "line": 7,
+        "column": 1,
+        "description": "IMPORTS \"../../../features/document/types\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/explorer/tree/TreeView.tsx->file:client/src/lib/clipboard.ts:IMPORTS:8",
+      "source": "file:client/src/components/explorer/tree/TreeView.tsx",
+      "target": "file:client/src/lib/clipboard.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/explorer/tree/TreeView.tsx",
+        "line": 8,
+        "column": 1,
+        "description": "IMPORTS \"../../../lib/clipboard\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/explorer/tree/TreeView.tsx->file:client/src/store/useExplorerStore.ts:IMPORTS:9",
+      "source": "file:client/src/components/explorer/tree/TreeView.tsx",
+      "target": "file:client/src/store/useExplorerStore.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/explorer/tree/TreeView.tsx",
+        "line": 9,
+        "column": 1,
+        "description": "IMPORTS \"../../../store/useExplorerStore\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/explorer/tree/TreeView.tsx->file:client/src/components/ui/TypeBadge.tsx:IMPORTS:10",
+      "source": "file:client/src/components/explorer/tree/TreeView.tsx",
+      "target": "file:client/src/components/ui/TypeBadge.tsx",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/explorer/tree/TreeView.tsx",
+        "line": 10,
+        "column": 1,
+        "description": "IMPORTS \"../../ui/TypeBadge\""
+      }
+    },
+    {
+      "id": "call:file:client/src/components/explorer/tree/TreeView.tsx->file:client/src/store/useExplorerStore.ts:useExplorerStore:31",
+      "source": "file:client/src/components/explorer/tree/TreeView.tsx",
+      "target": "file:client/src/store/useExplorerStore.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/components/explorer/tree/TreeView.tsx",
+        "line": 31,
+        "column": 15,
+        "description": "Calls useExplorerStore()"
+      }
+    },
+    {
+      "id": "call:file:client/src/components/explorer/tree/TreeView.tsx->file:client/src/lib/clipboard.ts:copyToClipboard:93",
+      "source": "file:client/src/components/explorer/tree/TreeView.tsx",
+      "target": "file:client/src/lib/clipboard.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/components/explorer/tree/TreeView.tsx",
+        "line": 93,
+        "column": 22,
+        "description": "Calls copyToClipboard()"
+      }
+    },
+    {
+      "id": "call:file:client/src/components/explorer/tree/TreeView.tsx->file:client/src/features/document/engine.ts:getContainerInlinePreview:213",
+      "source": "file:client/src/components/explorer/tree/TreeView.tsx",
+      "target": "file:client/src/features/document/engine.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/components/explorer/tree/TreeView.tsx",
+        "line": 213,
+        "column": 26,
+        "description": "Calls getContainerInlinePreview()"
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/explorer/orbit/OrbitView.tsx->file:client/src/features/document/orbitLayout.ts:IMPORTS:4",
+      "source": "file:client/src/components/explorer/orbit/OrbitView.tsx",
+      "target": "file:client/src/features/document/orbitLayout.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/explorer/orbit/OrbitView.tsx",
+        "line": 4,
+        "column": 1,
+        "description": "IMPORTS \"../../../features/document/orbitLayout\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/explorer/orbit/OrbitView.tsx->file:client/src/store/useExplorerStore.ts:IMPORTS:5",
+      "source": "file:client/src/components/explorer/orbit/OrbitView.tsx",
+      "target": "file:client/src/store/useExplorerStore.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/explorer/orbit/OrbitView.tsx",
+        "line": 5,
+        "column": 1,
+        "description": "IMPORTS \"../../../store/useExplorerStore\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/explorer/orbit/OrbitView.tsx->file:client/src/components/explorer/orbit/OrbitErrorBoundary.tsx:IMPORTS:6",
+      "source": "file:client/src/components/explorer/orbit/OrbitView.tsx",
+      "target": "file:client/src/components/explorer/orbit/OrbitErrorBoundary.tsx",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/explorer/orbit/OrbitView.tsx",
+        "line": 6,
+        "column": 1,
+        "description": "IMPORTS \"./OrbitErrorBoundary\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/explorer/orbit/OrbitView.tsx->file:client/src/components/explorer/orbit/OrbitScene.tsx:IMPORTS:11",
+      "source": "file:client/src/components/explorer/orbit/OrbitView.tsx",
+      "target": "file:client/src/components/explorer/orbit/OrbitScene.tsx",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/explorer/orbit/OrbitView.tsx",
+        "line": 11,
+        "column": 1,
+        "description": "IMPORTS \"./OrbitScene\""
+      }
+    },
+    {
+      "id": "call:file:client/src/components/explorer/orbit/OrbitView.tsx->file:client/src/store/useExplorerStore.ts:useExplorerStore:14",
+      "source": "file:client/src/components/explorer/orbit/OrbitView.tsx",
+      "target": "file:client/src/store/useExplorerStore.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/components/explorer/orbit/OrbitView.tsx",
+        "line": 14,
+        "column": 15,
+        "description": "Calls useExplorerStore()"
+      }
+    },
+    {
+      "id": "call:file:client/src/components/explorer/orbit/OrbitView.tsx->file:client/src/components/explorer/orbit/OrbitErrorBoundary.tsx:isWebGLAvailable:27",
+      "source": "file:client/src/components/explorer/orbit/OrbitView.tsx",
+      "target": "file:client/src/components/explorer/orbit/OrbitErrorBoundary.tsx",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/components/explorer/orbit/OrbitView.tsx",
+        "line": 27,
+        "column": 39,
+        "description": "Calls isWebGLAvailable()"
+      }
+    },
+    {
+      "id": "call:file:client/src/components/explorer/orbit/OrbitView.tsx->file:client/src/features/document/orbitLayout.ts:buildOrbitGraph:50",
+      "source": "file:client/src/components/explorer/orbit/OrbitView.tsx",
+      "target": "file:client/src/features/document/orbitLayout.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/components/explorer/orbit/OrbitView.tsx",
+        "line": 50,
+        "column": 12,
+        "description": "Calls buildOrbitGraph()"
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/explorer/orbit/OrbitScene.tsx->file:client/src/features/document/orbitLayout.ts:IMPORTS:6",
+      "source": "file:client/src/components/explorer/orbit/OrbitScene.tsx",
+      "target": "file:client/src/features/document/orbitLayout.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/explorer/orbit/OrbitScene.tsx",
+        "line": 6,
+        "column": 1,
+        "description": "IMPORTS \"../../../features/document/orbitLayout\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/explorer/orbit/OrbitScene.tsx->file:client/src/components/explorer/orbit/OrbitBranches.tsx:IMPORTS:7",
+      "source": "file:client/src/components/explorer/orbit/OrbitScene.tsx",
+      "target": "file:client/src/components/explorer/orbit/OrbitBranches.tsx",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/explorer/orbit/OrbitScene.tsx",
+        "line": 7,
+        "column": 1,
+        "description": "IMPORTS \"./OrbitBranches\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/explorer/orbit/OrbitScene.tsx->file:client/src/components/explorer/orbit/OrbitNodeMesh.tsx:IMPORTS:8",
+      "source": "file:client/src/components/explorer/orbit/OrbitScene.tsx",
+      "target": "file:client/src/components/explorer/orbit/OrbitNodeMesh.tsx",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/explorer/orbit/OrbitScene.tsx",
+        "line": 8,
+        "column": 1,
+        "description": "IMPORTS \"./OrbitNodeMesh\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/explorer/orbit/OrbitScene.tsx->file:client/src/components/explorer/orbit/OrbitParticles.tsx:IMPORTS:9",
+      "source": "file:client/src/components/explorer/orbit/OrbitScene.tsx",
+      "target": "file:client/src/components/explorer/orbit/OrbitParticles.tsx",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/explorer/orbit/OrbitScene.tsx",
+        "line": 9,
+        "column": 1,
+        "description": "IMPORTS \"./OrbitParticles\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/import/ImportModal.tsx->file:client/src/features/document/engine.ts:IMPORTS:4",
+      "source": "file:client/src/components/import/ImportModal.tsx",
+      "target": "file:client/src/features/document/engine.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/import/ImportModal.tsx",
+        "line": 4,
+        "column": 1,
+        "description": "IMPORTS \"../../features/document/engine\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/import/ImportModal.tsx->file:client/src/features/document/samples.ts:IMPORTS:5",
+      "source": "file:client/src/components/import/ImportModal.tsx",
+      "target": "file:client/src/features/document/samples.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/import/ImportModal.tsx",
+        "line": 5,
+        "column": 1,
+        "description": "IMPORTS \"../../features/document/samples\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/import/ImportModal.tsx->file:client/src/store/useExplorerStore.ts:IMPORTS:6",
+      "source": "file:client/src/components/import/ImportModal.tsx",
+      "target": "file:client/src/store/useExplorerStore.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/import/ImportModal.tsx",
+        "line": 6,
+        "column": 1,
+        "description": "IMPORTS \"../../store/useExplorerStore\""
+      }
+    },
+    {
+      "id": "call:file:client/src/components/import/ImportModal.tsx->file:client/src/store/useExplorerStore.ts:useExplorerStore:9",
+      "source": "file:client/src/components/import/ImportModal.tsx",
+      "target": "file:client/src/store/useExplorerStore.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/components/import/ImportModal.tsx",
+        "line": 9,
+        "column": 18,
+        "description": "Calls useExplorerStore()"
+      }
+    },
+    {
+      "id": "call:file:client/src/components/import/ImportModal.tsx->file:client/src/features/document/engine.ts:buildDocumentModel:28",
+      "source": "file:client/src/components/import/ImportModal.tsx",
+      "target": "file:client/src/features/document/engine.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/components/import/ImportModal.tsx",
+        "line": 28,
+        "column": 19,
+        "description": "Calls buildDocumentModel()"
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/inspector/NodeInspector.tsx->file:client/src/features/ai/aiClient.ts:IMPORTS:16",
+      "source": "file:client/src/components/inspector/NodeInspector.tsx",
+      "target": "file:client/src/features/ai/aiClient.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/inspector/NodeInspector.tsx",
+        "line": 16,
+        "column": 1,
+        "description": "IMPORTS \"../../features/ai/aiClient\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/inspector/NodeInspector.tsx->file:client/src/features/document/tsGenerator.ts:IMPORTS:24",
+      "source": "file:client/src/components/inspector/NodeInspector.tsx",
+      "target": "file:client/src/features/document/tsGenerator.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/inspector/NodeInspector.tsx",
+        "line": 24,
+        "column": 1,
+        "description": "IMPORTS \"../../features/document/tsGenerator\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/inspector/NodeInspector.tsx->file:client/src/lib/clipboard.ts:IMPORTS:25",
+      "source": "file:client/src/components/inspector/NodeInspector.tsx",
+      "target": "file:client/src/lib/clipboard.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/inspector/NodeInspector.tsx",
+        "line": 25,
+        "column": 1,
+        "description": "IMPORTS \"../../lib/clipboard\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/inspector/NodeInspector.tsx->file:client/src/store/useExplorerStore.ts:IMPORTS:26",
+      "source": "file:client/src/components/inspector/NodeInspector.tsx",
+      "target": "file:client/src/store/useExplorerStore.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/inspector/NodeInspector.tsx",
+        "line": 26,
+        "column": 1,
+        "description": "IMPORTS \"../../store/useExplorerStore\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/inspector/NodeInspector.tsx->file:client/src/components/ui/TypeBadge.tsx:IMPORTS:27",
+      "source": "file:client/src/components/inspector/NodeInspector.tsx",
+      "target": "file:client/src/components/ui/TypeBadge.tsx",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/inspector/NodeInspector.tsx",
+        "line": 27,
+        "column": 1,
+        "description": "IMPORTS \"../ui/TypeBadge\""
+      }
+    },
+    {
+      "id": "call:file:client/src/components/inspector/NodeInspector.tsx->file:client/src/store/useExplorerStore.ts:useExplorerStore:32",
+      "source": "file:client/src/components/inspector/NodeInspector.tsx",
+      "target": "file:client/src/store/useExplorerStore.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/components/inspector/NodeInspector.tsx",
+        "line": 32,
+        "column": 15,
+        "description": "Calls useExplorerStore()"
+      }
+    },
+    {
+      "id": "call:file:client/src/components/inspector/NodeInspector.tsx->file:client/src/features/ai/aiClient.ts:fetchAiStatus:53",
+      "source": "file:client/src/components/inspector/NodeInspector.tsx",
+      "target": "file:client/src/features/ai/aiClient.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/components/inspector/NodeInspector.tsx",
+        "line": 53,
+        "column": 5,
+        "description": "Calls fetchAiStatus()"
+      }
+    },
+    {
+      "id": "call:file:client/src/components/inspector/NodeInspector.tsx->file:client/src/lib/clipboard.ts:copyToClipboard:96",
+      "source": "file:client/src/components/inspector/NodeInspector.tsx",
+      "target": "file:client/src/lib/clipboard.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/components/inspector/NodeInspector.tsx",
+        "line": 96,
+        "column": 22,
+        "description": "Calls copyToClipboard()"
+      }
+    },
+    {
+      "id": "call:file:client/src/components/inspector/NodeInspector.tsx->file:client/src/features/document/tsGenerator.ts:generateTypeScriptForNode:136",
+      "source": "file:client/src/components/inspector/NodeInspector.tsx",
+      "target": "file:client/src/features/document/tsGenerator.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/components/inspector/NodeInspector.tsx",
+        "line": 136,
+        "column": 21,
+        "description": "Calls generateTypeScriptForNode()"
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/explorer/raw/RawView.tsx->file:client/src/features/document/jsonSyntax.ts:IMPORTS:3",
+      "source": "file:client/src/components/explorer/raw/RawView.tsx",
+      "target": "file:client/src/features/document/jsonSyntax.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/explorer/raw/RawView.tsx",
+        "line": 3,
+        "column": 1,
+        "description": "IMPORTS \"../../../features/document/jsonSyntax\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/explorer/raw/RawView.tsx->file:client/src/lib/clipboard.ts:IMPORTS:4",
+      "source": "file:client/src/components/explorer/raw/RawView.tsx",
+      "target": "file:client/src/lib/clipboard.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/explorer/raw/RawView.tsx",
+        "line": 4,
+        "column": 1,
+        "description": "IMPORTS \"../../../lib/clipboard\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/explorer/raw/RawView.tsx->file:client/src/store/useExplorerStore.ts:IMPORTS:5",
+      "source": "file:client/src/components/explorer/raw/RawView.tsx",
+      "target": "file:client/src/store/useExplorerStore.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/explorer/raw/RawView.tsx",
+        "line": 5,
+        "column": 1,
+        "description": "IMPORTS \"../../../store/useExplorerStore\""
+      }
+    },
+    {
+      "id": "call:file:client/src/components/explorer/raw/RawView.tsx->file:client/src/store/useExplorerStore.ts:useExplorerStore:38",
+      "source": "file:client/src/components/explorer/raw/RawView.tsx",
+      "target": "file:client/src/store/useExplorerStore.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/components/explorer/raw/RawView.tsx",
+        "line": 38,
+        "column": 15,
+        "description": "Calls useExplorerStore()"
+      }
+    },
+    {
+      "id": "call:file:client/src/components/explorer/raw/RawView.tsx->file:client/src/lib/clipboard.ts:copyToClipboard:79",
+      "source": "file:client/src/components/explorer/raw/RawView.tsx",
+      "target": "file:client/src/lib/clipboard.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/components/explorer/raw/RawView.tsx",
+        "line": 79,
+        "column": 22,
+        "description": "Calls copyToClipboard()"
+      }
+    },
+    {
+      "id": "call:file:client/src/components/explorer/raw/RawView.tsx->file:client/src/features/document/jsonSyntax.ts:tokenizeJsonLine:170",
+      "source": "file:client/src/components/explorer/raw/RawView.tsx",
+      "target": "file:client/src/features/document/jsonSyntax.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/components/explorer/raw/RawView.tsx",
+        "line": 170,
+        "column": 30,
+        "description": "Calls tokenizeJsonLine()"
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/import/ErrorStateModal.tsx->file:client/src/store/useExplorerStore.ts:IMPORTS:4",
+      "source": "file:client/src/components/import/ErrorStateModal.tsx",
+      "target": "file:client/src/store/useExplorerStore.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/import/ErrorStateModal.tsx",
+        "line": 4,
+        "column": 1,
+        "description": "IMPORTS \"../../store/useExplorerStore\""
+      }
+    },
+    {
+      "id": "call:file:client/src/components/import/ErrorStateModal.tsx->file:client/src/store/useExplorerStore.ts:useExplorerStore:7",
+      "source": "file:client/src/components/import/ErrorStateModal.tsx",
+      "target": "file:client/src/store/useExplorerStore.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/components/import/ErrorStateModal.tsx",
+        "line": 7,
+        "column": 22,
+        "description": "Calls useExplorerStore()"
+      }
+    },
+    {
+      "id": "dep:file:client/src/features/ai/aiClient.ts->file:client/src/features/document/types.ts:IMPORTS:1",
+      "source": "file:client/src/features/ai/aiClient.ts",
+      "target": "file:client/src/features/document/types.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/features/ai/aiClient.ts",
+        "line": 1,
+        "column": 1,
+        "description": "IMPORTS \"../document/types\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/ui/ShortcutsModal.tsx->file:client/src/store/useExplorerStore.ts:IMPORTS:4",
+      "source": "file:client/src/components/ui/ShortcutsModal.tsx",
+      "target": "file:client/src/store/useExplorerStore.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/ui/ShortcutsModal.tsx",
+        "line": 4,
+        "column": 1,
+        "description": "IMPORTS \"../../store/useExplorerStore\""
+      }
+    },
+    {
+      "id": "call:file:client/src/components/ui/ShortcutsModal.tsx->file:client/src/store/useExplorerStore.ts:useExplorerStore:22",
+      "source": "file:client/src/components/ui/ShortcutsModal.tsx",
+      "target": "file:client/src/store/useExplorerStore.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/components/ui/ShortcutsModal.tsx",
+        "line": 22,
+        "column": 18,
+        "description": "Calls useExplorerStore()"
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/layout/ExplorerWorkspace.tsx->file:client/src/features/document/engine.ts:IMPORTS:23",
+      "source": "file:client/src/components/layout/ExplorerWorkspace.tsx",
+      "target": "file:client/src/features/document/engine.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/layout/ExplorerWorkspace.tsx",
+        "line": 23,
+        "column": 1,
+        "description": "IMPORTS \"../../features/document/engine\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/layout/ExplorerWorkspace.tsx->file:client/src/features/document/pathUtils.ts:IMPORTS:24",
+      "source": "file:client/src/components/layout/ExplorerWorkspace.tsx",
+      "target": "file:client/src/features/document/pathUtils.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/layout/ExplorerWorkspace.tsx",
+        "line": 24,
+        "column": 1,
+        "description": "IMPORTS \"../../features/document/pathUtils\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/layout/ExplorerWorkspace.tsx->file:client/src/features/document/samples.ts:IMPORTS:25",
+      "source": "file:client/src/components/layout/ExplorerWorkspace.tsx",
+      "target": "file:client/src/features/document/samples.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/layout/ExplorerWorkspace.tsx",
+        "line": 25,
+        "column": 1,
+        "description": "IMPORTS \"../../features/document/samples\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/layout/ExplorerWorkspace.tsx->file:client/src/lib/clipboard.ts:IMPORTS:26",
+      "source": "file:client/src/components/layout/ExplorerWorkspace.tsx",
+      "target": "file:client/src/lib/clipboard.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/layout/ExplorerWorkspace.tsx",
+        "line": 26,
+        "column": 1,
+        "description": "IMPORTS \"../../lib/clipboard\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/layout/ExplorerWorkspace.tsx->file:client/src/store/useExplorerStore.ts:IMPORTS:27",
+      "source": "file:client/src/components/layout/ExplorerWorkspace.tsx",
+      "target": "file:client/src/store/useExplorerStore.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/layout/ExplorerWorkspace.tsx",
+        "line": 27,
+        "column": 1,
+        "description": "IMPORTS \"../../store/useExplorerStore\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/layout/ExplorerWorkspace.tsx->file:client/src/components/explorer/canopy/CanopyView.tsx:IMPORTS:28",
+      "source": "file:client/src/components/layout/ExplorerWorkspace.tsx",
+      "target": "file:client/src/components/explorer/canopy/CanopyView.tsx",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/layout/ExplorerWorkspace.tsx",
+        "line": 28,
+        "column": 1,
+        "description": "IMPORTS \"../explorer/canopy/CanopyView\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/layout/ExplorerWorkspace.tsx->file:client/src/components/explorer/raw/RawView.tsx:IMPORTS:29",
+      "source": "file:client/src/components/layout/ExplorerWorkspace.tsx",
+      "target": "file:client/src/components/explorer/raw/RawView.tsx",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/layout/ExplorerWorkspace.tsx",
+        "line": 29,
+        "column": 1,
+        "description": "IMPORTS \"../explorer/raw/RawView\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/layout/ExplorerWorkspace.tsx->file:client/src/components/explorer/tree/TreeView.tsx:IMPORTS:30",
+      "source": "file:client/src/components/layout/ExplorerWorkspace.tsx",
+      "target": "file:client/src/components/explorer/tree/TreeView.tsx",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/layout/ExplorerWorkspace.tsx",
+        "line": 30,
+        "column": 1,
+        "description": "IMPORTS \"../explorer/tree/TreeView\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/layout/ExplorerWorkspace.tsx->file:client/src/components/inspector/NodeInspector.tsx:IMPORTS:31",
+      "source": "file:client/src/components/layout/ExplorerWorkspace.tsx",
+      "target": "file:client/src/components/inspector/NodeInspector.tsx",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/layout/ExplorerWorkspace.tsx",
+        "line": 31,
+        "column": 1,
+        "description": "IMPORTS \"../inspector/NodeInspector\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/layout/ExplorerWorkspace.tsx->file:client/src/components/ui/BrandLogo.tsx:IMPORTS:32",
+      "source": "file:client/src/components/layout/ExplorerWorkspace.tsx",
+      "target": "file:client/src/components/ui/BrandLogo.tsx",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/layout/ExplorerWorkspace.tsx",
+        "line": 32,
+        "column": 1,
+        "description": "IMPORTS \"../ui/BrandLogo\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/layout/ExplorerWorkspace.tsx->file:client/src/components/ui/TypeBadge.tsx:IMPORTS:33",
+      "source": "file:client/src/components/layout/ExplorerWorkspace.tsx",
+      "target": "file:client/src/components/ui/TypeBadge.tsx",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/layout/ExplorerWorkspace.tsx",
+        "line": 33,
+        "column": 1,
+        "description": "IMPORTS \"../ui/TypeBadge\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/layout/ExplorerWorkspace.tsx->file:client/src/components/explorer/orbit/OrbitView.tsx:DYNAMIC_IMPORTS:36",
+      "source": "file:client/src/components/layout/ExplorerWorkspace.tsx",
+      "target": "file:client/src/components/explorer/orbit/OrbitView.tsx",
+      "type": "DYNAMIC_IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/layout/ExplorerWorkspace.tsx",
+        "line": 36,
+        "column": 3,
+        "description": "DYNAMIC_IMPORTS \"../explorer/orbit/OrbitView\""
+      }
+    },
+    {
+      "id": "call:file:client/src/components/layout/ExplorerWorkspace.tsx->file:client/src/store/useExplorerStore.ts:useExplorerStore:40",
+      "source": "file:client/src/components/layout/ExplorerWorkspace.tsx",
+      "target": "file:client/src/store/useExplorerStore.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/components/layout/ExplorerWorkspace.tsx",
+        "line": 40,
+        "column": 15,
+        "description": "Calls useExplorerStore()"
+      }
+    },
+    {
+      "id": "call:file:client/src/components/layout/ExplorerWorkspace.tsx->file:client/src/features/document/pathUtils.ts:getBreadcrumbSegments:116",
+      "source": "file:client/src/components/layout/ExplorerWorkspace.tsx",
+      "target": "file:client/src/features/document/pathUtils.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/components/layout/ExplorerWorkspace.tsx",
+        "line": 116,
+        "column": 12,
+        "description": "Calls getBreadcrumbSegments()"
+      }
+    },
+    {
+      "id": "call:file:client/src/components/layout/ExplorerWorkspace.tsx->file:client/src/lib/clipboard.ts:downloadJsonFile:124",
+      "source": "file:client/src/components/layout/ExplorerWorkspace.tsx",
+      "target": "file:client/src/lib/clipboard.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/components/layout/ExplorerWorkspace.tsx",
+        "line": 124,
+        "column": 5,
+        "description": "Calls downloadJsonFile()"
+      }
+    },
+    {
+      "id": "call:file:client/src/components/layout/ExplorerWorkspace.tsx->file:client/src/features/document/samples.ts:map:248",
+      "source": "file:client/src/components/layout/ExplorerWorkspace.tsx",
+      "target": "file:client/src/features/document/samples.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/components/layout/ExplorerWorkspace.tsx",
+        "line": 248,
+        "column": 20,
+        "description": "Calls SAMPLE_DATASETS.map()"
+      }
+    },
+    {
+      "id": "call:file:client/src/components/layout/ExplorerWorkspace.tsx->file:client/src/features/document/engine.ts:formatBytes:348",
+      "source": "file:client/src/components/layout/ExplorerWorkspace.tsx",
+      "target": "file:client/src/features/document/engine.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/components/layout/ExplorerWorkspace.tsx",
+        "line": 348,
+        "column": 18,
+        "description": "Calls formatBytes()"
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/ui/TypeBadge.tsx->file:client/src/features/document/types.ts:IMPORTS:2",
+      "source": "file:client/src/components/ui/TypeBadge.tsx",
+      "target": "file:client/src/features/document/types.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/ui/TypeBadge.tsx",
+        "line": 2,
+        "column": 1,
+        "description": "IMPORTS \"../../features/document/types\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/components/ui/Toast.tsx->file:client/src/store/useExplorerStore.ts:IMPORTS:4",
+      "source": "file:client/src/components/ui/Toast.tsx",
+      "target": "file:client/src/store/useExplorerStore.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/components/ui/Toast.tsx",
+        "line": 4,
+        "column": 1,
+        "description": "IMPORTS \"../../store/useExplorerStore\""
+      }
+    },
+    {
+      "id": "call:file:client/src/components/ui/Toast.tsx->file:client/src/store/useExplorerStore.ts:useExplorerStore:7",
+      "source": "file:client/src/components/ui/Toast.tsx",
+      "target": "file:client/src/store/useExplorerStore.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/components/ui/Toast.tsx",
+        "line": 7,
+        "column": 17,
+        "description": "Calls useExplorerStore()"
+      }
+    },
+    {
+      "id": "dep:file:client/src/features/document/engine.test.ts->file:client/src/features/document/engine.ts:IMPORTS:2",
+      "source": "file:client/src/features/document/engine.test.ts",
+      "target": "file:client/src/features/document/engine.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/features/document/engine.test.ts",
+        "line": 2,
+        "column": 1,
+        "description": "IMPORTS \"./engine\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/features/document/engine.test.ts->file:client/src/features/document/pathUtils.ts:IMPORTS:8",
+      "source": "file:client/src/features/document/engine.test.ts",
+      "target": "file:client/src/features/document/pathUtils.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/features/document/engine.test.ts",
+        "line": 8,
+        "column": 1,
+        "description": "IMPORTS \"./pathUtils\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/features/document/engine.test.ts->file:client/src/features/document/parser.ts:IMPORTS:9",
+      "source": "file:client/src/features/document/engine.test.ts",
+      "target": "file:client/src/features/document/parser.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/features/document/engine.test.ts",
+        "line": 9,
+        "column": 1,
+        "description": "IMPORTS \"./parser\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/features/document/engine.test.ts->file:client/src/features/document/search.ts:IMPORTS:10",
+      "source": "file:client/src/features/document/engine.test.ts",
+      "target": "file:client/src/features/document/search.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/features/document/engine.test.ts",
+        "line": 10,
+        "column": 1,
+        "description": "IMPORTS \"./search\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/features/document/engine.test.ts->file:client/src/features/document/tsGenerator.ts:IMPORTS:11",
+      "source": "file:client/src/features/document/engine.test.ts",
+      "target": "file:client/src/features/document/tsGenerator.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/features/document/engine.test.ts",
+        "line": 11,
+        "column": 1,
+        "description": "IMPORTS \"./tsGenerator\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/features/document/engine.test.ts->file:client/src/features/document/canopyLayout.ts:IMPORTS:12",
+      "source": "file:client/src/features/document/engine.test.ts",
+      "target": "file:client/src/features/document/canopyLayout.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/features/document/engine.test.ts",
+        "line": 12,
+        "column": 1,
+        "description": "IMPORTS \"./canopyLayout\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/features/document/engine.test.ts->file:client/src/features/document/samples.ts:IMPORTS:13",
+      "source": "file:client/src/features/document/engine.test.ts",
+      "target": "file:client/src/features/document/samples.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/features/document/engine.test.ts",
+        "line": 13,
+        "column": 1,
+        "description": "IMPORTS \"./samples\""
+      }
+    },
+    {
+      "id": "call:file:client/src/features/document/engine.test.ts->file:client/src/features/document/engine.ts:buildDocumentModel:18",
+      "source": "file:client/src/features/document/engine.test.ts",
+      "target": "file:client/src/features/document/engine.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/features/document/engine.test.ts",
+        "line": 18,
+        "column": 20,
+        "description": "Calls buildDocumentModel()"
+      }
+    },
+    {
+      "id": "call:file:client/src/features/document/engine.test.ts->file:client/src/features/document/pathUtils.ts:appendObjectKey:81",
+      "source": "file:client/src/features/document/engine.test.ts",
+      "target": "file:client/src/features/document/pathUtils.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/features/document/engine.test.ts",
+        "line": 81,
+        "column": 16,
+        "description": "Calls appendObjectKey()"
+      }
+    },
+    {
+      "id": "call:file:client/src/features/document/engine.test.ts->file:client/src/features/document/parser.ts:parseJsonWithDetails:107",
+      "source": "file:client/src/features/document/engine.test.ts",
+      "target": "file:client/src/features/document/parser.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/features/document/engine.test.ts",
+        "line": 107,
+        "column": 22,
+        "description": "Calls parseJsonWithDetails()"
+      }
+    },
+    {
+      "id": "call:file:client/src/features/document/engine.test.ts->file:client/src/features/document/search.ts:searchDocument:132",
+      "source": "file:client/src/features/document/engine.test.ts",
+      "target": "file:client/src/features/document/search.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/features/document/engine.test.ts",
+        "line": 132,
+        "column": 29,
+        "description": "Calls searchDocument()"
+      }
+    },
+    {
+      "id": "call:file:client/src/features/document/engine.test.ts->file:client/src/features/document/tsGenerator.ts:generateTypeScriptForNode:152",
+      "source": "file:client/src/features/document/engine.test.ts",
+      "target": "file:client/src/features/document/tsGenerator.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/features/document/engine.test.ts",
+        "line": 152,
+        "column": 23,
+        "description": "Calls generateTypeScriptForNode()"
+      }
+    },
+    {
+      "id": "call:file:client/src/features/document/engine.test.ts->file:client/src/features/document/canopyLayout.ts:buildCanopyGraph:168",
+      "source": "file:client/src/features/document/engine.test.ts",
+      "target": "file:client/src/features/document/canopyLayout.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/features/document/engine.test.ts",
+        "line": 168,
+        "column": 20,
+        "description": "Calls buildCanopyGraph()"
+      }
+    },
+    {
+      "id": "dep:file:client/src/features/document/canopyLayout.ts->file:client/src/features/document/types.ts:IMPORTS:3",
+      "source": "file:client/src/features/document/canopyLayout.ts",
+      "target": "file:client/src/features/document/types.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/features/document/canopyLayout.ts",
+        "line": 3,
+        "column": 1,
+        "description": "IMPORTS \"./types\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/features/document/canopyLayout.ts->file:client/src/features/document/search.ts:IMPORTS:4",
+      "source": "file:client/src/features/document/canopyLayout.ts",
+      "target": "file:client/src/features/document/search.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/features/document/canopyLayout.ts",
+        "line": 4,
+        "column": 1,
+        "description": "IMPORTS \"./search\""
+      }
+    },
+    {
+      "id": "call:file:client/src/features/document/canopyLayout.ts->file:client/src/features/document/search.ts:getAncestorIds:79",
+      "source": "file:client/src/features/document/canopyLayout.ts",
+      "target": "file:client/src/features/document/search.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/features/document/canopyLayout.ts",
+        "line": 79,
+        "column": 23,
+        "description": "Calls getAncestorIds()"
+      }
+    },
+    {
+      "id": "dep:file:client/src/features/document/jsonSyntax.test.ts->file:client/src/features/document/jsonSyntax.ts:IMPORTS:2",
+      "source": "file:client/src/features/document/jsonSyntax.test.ts",
+      "target": "file:client/src/features/document/jsonSyntax.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/features/document/jsonSyntax.test.ts",
+        "line": 2,
+        "column": 1,
+        "description": "IMPORTS \"./jsonSyntax\""
+      }
+    },
+    {
+      "id": "call:file:client/src/features/document/jsonSyntax.test.ts->file:client/src/features/document/jsonSyntax.ts:tokenizeJsonLine:6",
+      "source": "file:client/src/features/document/jsonSyntax.test.ts",
+      "target": "file:client/src/features/document/jsonSyntax.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/features/document/jsonSyntax.test.ts",
+        "line": 6,
+        "column": 12,
+        "description": "Calls tokenizeJsonLine()"
+      }
+    },
+    {
+      "id": "dep:file:client/src/features/document/engine.ts->file:client/src/features/document/pathUtils.ts:IMPORTS:1",
+      "source": "file:client/src/features/document/engine.ts",
+      "target": "file:client/src/features/document/pathUtils.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/features/document/engine.ts",
+        "line": 1,
+        "column": 1,
+        "description": "IMPORTS \"./pathUtils\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/features/document/engine.ts->file:client/src/features/document/parser.ts:IMPORTS:2",
+      "source": "file:client/src/features/document/engine.ts",
+      "target": "file:client/src/features/document/parser.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/features/document/engine.ts",
+        "line": 2,
+        "column": 1,
+        "description": "IMPORTS \"./parser\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/features/document/engine.ts->file:client/src/features/document/types.ts:IMPORTS:3",
+      "source": "file:client/src/features/document/engine.ts",
+      "target": "file:client/src/features/document/types.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/features/document/engine.ts",
+        "line": 3,
+        "column": 1,
+        "description": "IMPORTS \"./types\""
+      }
+    },
+    {
+      "id": "call:file:client/src/features/document/engine.ts->file:client/src/features/document/pathUtils.ts:appendObjectKey:122",
+      "source": "file:client/src/features/document/engine.ts",
+      "target": "file:client/src/features/document/pathUtils.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/features/document/engine.ts",
+        "line": 122,
+        "column": 27,
+        "description": "Calls appendObjectKey()"
+      }
+    },
+    {
+      "id": "call:file:client/src/features/document/engine.ts->file:client/src/features/document/parser.ts:parseJsonWithDetails:169",
+      "source": "file:client/src/features/document/engine.ts",
+      "target": "file:client/src/features/document/parser.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/features/document/engine.ts",
+        "line": 169,
+        "column": 18,
+        "description": "Calls parseJsonWithDetails()"
+      }
+    },
+    {
+      "id": "dep:file:client/src/features/document/parser.ts->file:client/src/features/document/types.ts:IMPORTS:1",
+      "source": "file:client/src/features/document/parser.ts",
+      "target": "file:client/src/features/document/types.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/features/document/parser.ts",
+        "line": 1,
+        "column": 1,
+        "description": "IMPORTS \"./types\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/features/document/pathUtils.ts->file:client/src/features/document/types.ts:IMPORTS:1",
+      "source": "file:client/src/features/document/pathUtils.ts",
+      "target": "file:client/src/features/document/types.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/features/document/pathUtils.ts",
+        "line": 1,
+        "column": 1,
+        "description": "IMPORTS \"./types\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/features/document/orbitLayout.ts->file:client/src/features/document/types.ts:IMPORTS:1",
+      "source": "file:client/src/features/document/orbitLayout.ts",
+      "target": "file:client/src/features/document/types.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/features/document/orbitLayout.ts",
+        "line": 1,
+        "column": 1,
+        "description": "IMPORTS \"./types\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/features/document/orbitLayout.ts->file:client/src/features/document/search.ts:IMPORTS:2",
+      "source": "file:client/src/features/document/orbitLayout.ts",
+      "target": "file:client/src/features/document/search.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/features/document/orbitLayout.ts",
+        "line": 2,
+        "column": 1,
+        "description": "IMPORTS \"./search\""
+      }
+    },
+    {
+      "id": "call:file:client/src/features/document/orbitLayout.ts->file:client/src/features/document/search.ts:getAncestorIds:95",
+      "source": "file:client/src/features/document/orbitLayout.ts",
+      "target": "file:client/src/features/document/search.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/features/document/orbitLayout.ts",
+        "line": 95,
+        "column": 23,
+        "description": "Calls getAncestorIds()"
+      }
+    },
+    {
+      "id": "dep:file:client/src/features/document/search.ts->file:client/src/features/document/types.ts:IMPORTS:1",
+      "source": "file:client/src/features/document/search.ts",
+      "target": "file:client/src/features/document/types.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/features/document/search.ts",
+        "line": 1,
+        "column": 1,
+        "description": "IMPORTS \"./types\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/features/document/tsGenerator.ts->file:client/src/features/document/pathUtils.ts:IMPORTS:1",
+      "source": "file:client/src/features/document/tsGenerator.ts",
+      "target": "file:client/src/features/document/pathUtils.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/features/document/tsGenerator.ts",
+        "line": 1,
+        "column": 1,
+        "description": "IMPORTS \"./pathUtils\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/features/document/tsGenerator.ts->file:client/src/features/document/types.ts:IMPORTS:2",
+      "source": "file:client/src/features/document/tsGenerator.ts",
+      "target": "file:client/src/features/document/types.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/features/document/tsGenerator.ts",
+        "line": 2,
+        "column": 1,
+        "description": "IMPORTS \"./types\""
+      }
+    },
+    {
+      "id": "call:file:client/src/features/document/tsGenerator.ts->file:client/src/features/document/pathUtils.ts:isValidIdentifier:18",
+      "source": "file:client/src/features/document/tsGenerator.ts",
+      "target": "file:client/src/features/document/pathUtils.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/features/document/tsGenerator.ts",
+        "line": 18,
+        "column": 10,
+        "description": "Calls isValidIdentifier()"
+      }
+    },
+    {
+      "id": "dep:file:client/src/store/useExplorerStore.test.ts->file:client/src/features/document/samples.ts:IMPORTS:2",
+      "source": "file:client/src/store/useExplorerStore.test.ts",
+      "target": "file:client/src/features/document/samples.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/store/useExplorerStore.test.ts",
+        "line": 2,
+        "column": 1,
+        "description": "IMPORTS \"../features/document/samples\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/store/useExplorerStore.test.ts->file:client/src/store/useExplorerStore.ts:IMPORTS:3",
+      "source": "file:client/src/store/useExplorerStore.test.ts",
+      "target": "file:client/src/store/useExplorerStore.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/store/useExplorerStore.test.ts",
+        "line": 3,
+        "column": 1,
+        "description": "IMPORTS \"./useExplorerStore\""
+      }
+    },
+    {
+      "id": "call:file:client/src/store/useExplorerStore.test.ts->file:client/src/store/useExplorerStore.ts:getState:7",
+      "source": "file:client/src/store/useExplorerStore.test.ts",
+      "target": "file:client/src/store/useExplorerStore.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/store/useExplorerStore.test.ts",
+        "line": 7,
+        "column": 5,
+        "description": "Calls useExplorerStore.getState()"
+      }
+    },
+    {
+      "id": "dep:file:client/src/main.tsx->file:client/src/App.tsx:IMPORTS:3",
+      "source": "file:client/src/main.tsx",
+      "target": "file:client/src/App.tsx",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/main.tsx",
+        "line": 3,
+        "column": 1,
+        "description": "IMPORTS \"./App\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/store/useExplorerStore.ts->file:client/src/features/document/engine.ts:IMPORTS:2",
+      "source": "file:client/src/store/useExplorerStore.ts",
+      "target": "file:client/src/features/document/engine.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/store/useExplorerStore.ts",
+        "line": 2,
+        "column": 1,
+        "description": "IMPORTS \"../features/document/engine\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/store/useExplorerStore.ts->file:client/src/features/document/parser.ts:IMPORTS:7",
+      "source": "file:client/src/store/useExplorerStore.ts",
+      "target": "file:client/src/features/document/parser.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/store/useExplorerStore.ts",
+        "line": 7,
+        "column": 1,
+        "description": "IMPORTS \"../features/document/parser\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/store/useExplorerStore.ts->file:client/src/features/document/search.ts:IMPORTS:8",
+      "source": "file:client/src/store/useExplorerStore.ts",
+      "target": "file:client/src/features/document/search.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/store/useExplorerStore.ts",
+        "line": 8,
+        "column": 1,
+        "description": "IMPORTS \"../features/document/search\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/store/useExplorerStore.ts->file:client/src/features/document/samples.ts:IMPORTS:9",
+      "source": "file:client/src/store/useExplorerStore.ts",
+      "target": "file:client/src/features/document/samples.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/store/useExplorerStore.ts",
+        "line": 9,
+        "column": 1,
+        "description": "IMPORTS \"../features/document/samples\""
+      }
+    },
+    {
+      "id": "dep:file:client/src/store/useExplorerStore.ts->file:client/src/features/document/types.ts:IMPORTS:10",
+      "source": "file:client/src/store/useExplorerStore.ts",
+      "target": "file:client/src/features/document/types.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "client/src/store/useExplorerStore.ts",
+        "line": 10,
+        "column": 1,
+        "description": "IMPORTS \"../features/document/types\""
+      }
+    },
+    {
+      "id": "call:file:client/src/store/useExplorerStore.ts->file:client/src/features/document/engine.ts:buildDocumentModel:100",
+      "source": "file:client/src/store/useExplorerStore.ts",
+      "target": "file:client/src/features/document/engine.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/store/useExplorerStore.ts",
+        "line": 100,
+        "column": 20,
+        "description": "Calls buildDocumentModel()"
+      }
+    },
+    {
+      "id": "call:file:client/src/store/useExplorerStore.ts->file:client/src/features/document/search.ts:getAncestorIds:117",
+      "source": "file:client/src/store/useExplorerStore.ts",
+      "target": "file:client/src/features/document/search.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/store/useExplorerStore.ts",
+        "line": 117,
+        "column": 25,
+        "description": "Calls getAncestorIds()"
+      }
+    },
+    {
+      "id": "call:file:client/src/store/useExplorerStore.ts->file:client/src/features/document/samples.ts:find:147",
+      "source": "file:client/src/store/useExplorerStore.ts",
+      "target": "file:client/src/features/document/samples.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/store/useExplorerStore.ts",
+        "line": 147,
+        "column": 20,
+        "description": "Calls SAMPLE_DATASETS.find()"
+      }
+    },
+    {
+      "id": "call:file:client/src/store/useExplorerStore.ts->file:client/src/features/document/parser.ts:stripTrailingCommas:157",
+      "source": "file:client/src/store/useExplorerStore.ts",
+      "target": "file:client/src/features/document/parser.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "client/src/store/useExplorerStore.ts",
+        "line": 157,
+        "column": 19,
+        "description": "Calls stripTrailingCommas()"
+      }
+    },
+    {
+      "id": "dep:file:server/src/app.test.ts->file:server/src/app.ts:IMPORTS:3",
+      "source": "file:server/src/app.test.ts",
+      "target": "file:server/src/app.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "server/src/app.test.ts",
+        "line": 3,
+        "column": 1,
+        "description": "IMPORTS \"./app.js\""
+      }
+    },
+    {
+      "id": "call:file:server/src/app.test.ts->file:server/src/app.ts:createApp:16",
+      "source": "file:server/src/app.test.ts",
+      "target": "file:server/src/app.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "server/src/app.test.ts",
+        "line": 16,
+        "column": 17,
+        "description": "Calls createApp()"
+      }
+    },
+    {
+      "id": "dep:file:server/src/app.ts->file:server/src/config/env.ts:IMPORTS:3",
+      "source": "file:server/src/app.ts",
+      "target": "file:server/src/config/env.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "server/src/app.ts",
+        "line": 3,
+        "column": 1,
+        "description": "IMPORTS \"./config/env.js\""
+      }
+    },
+    {
+      "id": "dep:file:server/src/app.ts->file:server/src/routes/aiRoutes.ts:IMPORTS:4",
+      "source": "file:server/src/app.ts",
+      "target": "file:server/src/routes/aiRoutes.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "server/src/app.ts",
+        "line": 4,
+        "column": 1,
+        "description": "IMPORTS \"./routes/aiRoutes.js\""
+      }
+    },
+    {
+      "id": "route:file:server/src/app.ts->file:server/src/routes/aiRoutes.ts:USE:/api/ai:34",
+      "source": "file:server/src/app.ts",
+      "target": "file:server/src/routes/aiRoutes.ts",
+      "type": "ROUTE_USES",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "server/src/app.ts",
+        "line": 34,
+        "description": "USE /api/ai → aiRouter"
+      }
+    },
+    {
+      "id": "call:file:server/src/app.ts->file:server/src/config/env.ts:getConfig:8",
+      "source": "file:server/src/app.ts",
+      "target": "file:server/src/config/env.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "server/src/app.ts",
+        "line": 8,
+        "column": 27,
+        "description": "Calls getConfig()"
+      }
+    },
+    {
+      "id": "dep:file:server/src/index.ts->file:server/src/app.ts:IMPORTS:1",
+      "source": "file:server/src/index.ts",
+      "target": "file:server/src/app.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "server/src/index.ts",
+        "line": 1,
+        "column": 1,
+        "description": "IMPORTS \"./app.js\""
+      }
+    },
+    {
+      "id": "dep:file:server/src/index.ts->file:server/src/config/env.ts:IMPORTS:2",
+      "source": "file:server/src/index.ts",
+      "target": "file:server/src/config/env.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "server/src/index.ts",
+        "line": 2,
+        "column": 1,
+        "description": "IMPORTS \"./config/env.js\""
+      }
+    },
+    {
+      "id": "call:file:server/src/index.ts->file:server/src/app.ts:createApp:4",
+      "source": "file:server/src/index.ts",
+      "target": "file:server/src/app.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "server/src/index.ts",
+        "line": 4,
+        "column": 13,
+        "description": "Calls createApp()"
+      }
+    },
+    {
+      "id": "call:file:server/src/index.ts->file:server/src/config/env.ts:getConfig:5",
+      "source": "file:server/src/index.ts",
+      "target": "file:server/src/config/env.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "server/src/index.ts",
+        "line": 5,
+        "column": 18,
+        "description": "Calls getConfig()"
+      }
+    },
+    {
+      "id": "dep:file:server/src/routes/aiRoutes.ts->file:server/src/config/env.ts:IMPORTS:2",
+      "source": "file:server/src/routes/aiRoutes.ts",
+      "target": "file:server/src/config/env.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "server/src/routes/aiRoutes.ts",
+        "line": 2,
+        "column": 1,
+        "description": "IMPORTS \"../config/env.js\""
+      }
+    },
+    {
+      "id": "dep:file:server/src/routes/aiRoutes.ts->file:server/src/schemas/aiSchemas.ts:IMPORTS:3",
+      "source": "file:server/src/routes/aiRoutes.ts",
+      "target": "file:server/src/schemas/aiSchemas.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "server/src/routes/aiRoutes.ts",
+        "line": 3,
+        "column": 1,
+        "description": "IMPORTS \"../schemas/aiSchemas.js\""
+      }
+    },
+    {
+      "id": "dep:file:server/src/routes/aiRoutes.ts->file:server/src/services/groqService.ts:IMPORTS:8",
+      "source": "file:server/src/routes/aiRoutes.ts",
+      "target": "file:server/src/services/groqService.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "server/src/routes/aiRoutes.ts",
+        "line": 8,
+        "column": 1,
+        "description": "IMPORTS \"../services/groqService.js\""
+      }
+    },
+    {
+      "id": "call:file:server/src/routes/aiRoutes.ts->file:server/src/config/env.ts:getConfig:18",
+      "source": "file:server/src/routes/aiRoutes.ts",
+      "target": "file:server/src/config/env.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "server/src/routes/aiRoutes.ts",
+        "line": 18,
+        "column": 15,
+        "description": "Calls getConfig()"
+      }
+    },
+    {
+      "id": "call:file:server/src/routes/aiRoutes.ts->file:server/src/schemas/aiSchemas.ts:safeParse:28",
+      "source": "file:server/src/routes/aiRoutes.ts",
+      "target": "file:server/src/schemas/aiSchemas.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "server/src/routes/aiRoutes.ts",
+        "line": 28,
+        "column": 20,
+        "description": "Calls explainRequestSchema.safeParse()"
+      }
+    },
+    {
+      "id": "call:file:server/src/routes/aiRoutes.ts->file:server/src/services/groqService.ts:explainFieldWithGroq:38",
+      "source": "file:server/src/routes/aiRoutes.ts",
+      "target": "file:server/src/services/groqService.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "server/src/routes/aiRoutes.ts",
+        "line": 38,
+        "column": 26,
+        "description": "Calls explainFieldWithGroq()"
+      }
+    },
+    {
+      "id": "dep:file:server/src/services/groqService.ts->file:server/src/config/env.ts:IMPORTS:1",
+      "source": "file:server/src/services/groqService.ts",
+      "target": "file:server/src/config/env.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "server/src/services/groqService.ts",
+        "line": 1,
+        "column": 1,
+        "description": "IMPORTS \"../config/env.js\""
+      }
+    },
+    {
+      "id": "dep:file:server/src/services/groqService.ts->file:server/src/schemas/aiSchemas.ts:IMPORTS:2",
+      "source": "file:server/src/services/groqService.ts",
+      "target": "file:server/src/schemas/aiSchemas.ts",
+      "type": "IMPORTS",
+      "confidence": "high",
+      "evidence": {
+        "filePath": "server/src/services/groqService.ts",
+        "line": 2,
+        "column": 1,
+        "description": "IMPORTS \"../schemas/aiSchemas.js\""
+      }
+    },
+    {
+      "id": "call:file:server/src/services/groqService.ts->file:server/src/config/env.ts:getConfig:27",
+      "source": "file:server/src/services/groqService.ts",
+      "target": "file:server/src/config/env.ts",
+      "type": "CALLS",
+      "confidence": "medium",
+      "evidence": {
+        "filePath": "server/src/services/groqService.ts",
+        "line": 27,
+        "column": 37,
+        "description": "Calls getConfig()"
+      }
+    }
+  ],
+  "statistics": {
+    "totalFiles": 63,
+    "analyzedFiles": 48,
+    "skippedFiles": 10,
+    "directories": 25,
+    "dependencies": 159,
+    "detectedLanguages": [
+      "TypeScript",
+      "TSX",
+      "JavaScript"
+    ],
+    "languageBreakdown": [
+      {
+        "name": "TypeScript",
+        "count": 24,
+        "percentage": 50
+      },
+      {
+        "name": "TSX",
+        "count": 21,
+        "percentage": 44
+      },
+      {
+        "name": "JavaScript",
+        "count": 3,
+        "percentage": 6
+      }
+    ],
+    "clusterCounts": {
+      "frontend": 40,
+      "backend": 6,
+      "database": 1,
+      "utilities": 1
+    },
+    "isPartial": false
+  }
+}

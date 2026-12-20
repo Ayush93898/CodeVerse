@@ -1,0 +1,233 @@
+{
+  "analysisId": "f947d03d-921b-4c06-b03f-7fe44a83636c",
+  "label": "Static analysis · inferred flow",
+  "flows": [
+    {
+      "id": "flow:file:server/src/app.ts",
+      "title": "app.ts request chain",
+      "routeBadge": "USE /api/ai",
+      "confidence": "high",
+      "steps": [
+        {
+          "stepIndex": 0,
+          "nodeId": "file:server/src/app.ts",
+          "label": "app.ts",
+          "path": "server/src/app.ts",
+          "classification": "route",
+          "description": "Entry point at server/src/app.ts (route)."
+        },
+        {
+          "stepIndex": 1,
+          "nodeId": "file:server/src/routes/aiRoutes.ts",
+          "label": "aiRoutes.ts",
+          "path": "server/src/routes/aiRoutes.ts",
+          "classification": "route",
+          "edgeType": "ROUTE_USES",
+          "line": 34,
+          "description": "USE /api/ai → aiRouter → server/src/routes/aiRoutes.ts"
+        },
+        {
+          "stepIndex": 2,
+          "nodeId": "file:server/src/config/env.ts",
+          "label": "env.ts",
+          "path": "server/src/config/env.ts",
+          "classification": "configuration",
+          "edgeType": "CALLS",
+          "line": 18,
+          "description": "Calls getConfig() → server/src/config/env.ts"
+        }
+      ]
+    },
+    {
+      "id": "flow:file:server/src/routes/aiRoutes.ts",
+      "title": "aiRoutes.ts request chain",
+      "routeBadge": "aiRoutes.ts",
+      "confidence": "medium",
+      "steps": [
+        {
+          "stepIndex": 0,
+          "nodeId": "file:server/src/routes/aiRoutes.ts",
+          "label": "aiRoutes.ts",
+          "path": "server/src/routes/aiRoutes.ts",
+          "classification": "route",
+          "description": "Entry point at server/src/routes/aiRoutes.ts (route)."
+        },
+        {
+          "stepIndex": 1,
+          "nodeId": "file:server/src/config/env.ts",
+          "label": "env.ts",
+          "path": "server/src/config/env.ts",
+          "classification": "configuration",
+          "edgeType": "CALLS",
+          "line": 18,
+          "description": "Calls getConfig() → server/src/config/env.ts"
+        }
+      ]
+    },
+    {
+      "id": "flow:file:client/src/components/explorer/canopy/CanopyView.tsx",
+      "title": "CanopyView.tsx dependency flow",
+      "confidence": "medium",
+      "steps": [
+        {
+          "stepIndex": 0,
+          "nodeId": "file:client/src/components/explorer/canopy/CanopyView.tsx",
+          "label": "CanopyView.tsx",
+          "path": "client/src/components/explorer/canopy/CanopyView.tsx",
+          "classification": "component",
+          "description": "Entry point at client/src/components/explorer/canopy/CanopyView.tsx (component)."
+        },
+        {
+          "stepIndex": 1,
+          "nodeId": "file:client/src/store/useExplorerStore.ts",
+          "label": "useExplorerStore.ts",
+          "path": "client/src/store/useExplorerStore.ts",
+          "classification": "hook",
+          "edgeType": "CALLS",
+          "line": 27,
+          "description": "Calls useExplorerStore() → client/src/store/useExplorerStore.ts"
+        },
+        {
+          "stepIndex": 2,
+          "nodeId": "file:client/src/features/document/engine.ts",
+          "label": "engine.ts",
+          "path": "client/src/features/document/engine.ts",
+          "classification": "unknown",
+          "edgeType": "CALLS",
+          "line": 100,
+          "description": "Calls buildDocumentModel() → client/src/features/document/engine.ts"
+        },
+        {
+          "stepIndex": 3,
+          "nodeId": "file:client/src/features/document/pathUtils.ts",
+          "label": "pathUtils.ts",
+          "path": "client/src/features/document/pathUtils.ts",
+          "classification": "unknown",
+          "edgeType": "CALLS",
+          "line": 122,
+          "description": "Calls appendObjectKey() → client/src/features/document/pathUtils.ts"
+        },
+        {
+          "stepIndex": 4,
+          "nodeId": "file:client/src/features/document/types.ts",
+          "label": "types.ts",
+          "path": "client/src/features/document/types.ts",
+          "classification": "unknown",
+          "edgeType": "IMPORTS",
+          "line": 1,
+          "description": "IMPORTS \"./types\" → client/src/features/document/types.ts"
+        }
+      ]
+    },
+    {
+      "id": "flow:file:client/src/components/explorer/canopy/CanopyNodeCard.tsx",
+      "title": "CanopyNodeCard.tsx dependency flow",
+      "confidence": "medium",
+      "steps": [
+        {
+          "stepIndex": 0,
+          "nodeId": "file:client/src/components/explorer/canopy/CanopyNodeCard.tsx",
+          "label": "CanopyNodeCard.tsx",
+          "path": "client/src/components/explorer/canopy/CanopyNodeCard.tsx",
+          "classification": "component",
+          "description": "Entry point at client/src/components/explorer/canopy/CanopyNodeCard.tsx (component)."
+        },
+        {
+          "stepIndex": 1,
+          "nodeId": "file:client/src/store/useExplorerStore.ts",
+          "label": "useExplorerStore.ts",
+          "path": "client/src/store/useExplorerStore.ts",
+          "classification": "hook",
+          "edgeType": "CALLS",
+          "line": 9,
+          "description": "Calls useExplorerStore() → client/src/store/useExplorerStore.ts"
+        },
+        {
+          "stepIndex": 2,
+          "nodeId": "file:client/src/features/document/engine.ts",
+          "label": "engine.ts",
+          "path": "client/src/features/document/engine.ts",
+          "classification": "unknown",
+          "edgeType": "CALLS",
+          "line": 100,
+          "description": "Calls buildDocumentModel() → client/src/features/document/engine.ts"
+        },
+        {
+          "stepIndex": 3,
+          "nodeId": "file:client/src/features/document/pathUtils.ts",
+          "label": "pathUtils.ts",
+          "path": "client/src/features/document/pathUtils.ts",
+          "classification": "unknown",
+          "edgeType": "CALLS",
+          "line": 122,
+          "description": "Calls appendObjectKey() → client/src/features/document/pathUtils.ts"
+        },
+        {
+          "stepIndex": 4,
+          "nodeId": "file:client/src/features/document/types.ts",
+          "label": "types.ts",
+          "path": "client/src/features/document/types.ts",
+          "classification": "unknown",
+          "edgeType": "IMPORTS",
+          "line": 1,
+          "description": "IMPORTS \"./types\" → client/src/features/document/types.ts"
+        }
+      ]
+    },
+    {
+      "id": "flow:file:client/src/components/entry/EntryScreen.tsx",
+      "title": "EntryScreen.tsx dependency flow",
+      "confidence": "medium",
+      "steps": [
+        {
+          "stepIndex": 0,
+          "nodeId": "file:client/src/components/entry/EntryScreen.tsx",
+          "label": "EntryScreen.tsx",
+          "path": "client/src/components/entry/EntryScreen.tsx",
+          "classification": "component",
+          "description": "Entry point at client/src/components/entry/EntryScreen.tsx (component)."
+        },
+        {
+          "stepIndex": 1,
+          "nodeId": "file:client/src/store/useExplorerStore.ts",
+          "label": "useExplorerStore.ts",
+          "path": "client/src/store/useExplorerStore.ts",
+          "classification": "hook",
+          "edgeType": "CALLS",
+          "line": 42,
+          "description": "Calls useExplorerStore() → client/src/store/useExplorerStore.ts"
+        },
+        {
+          "stepIndex": 2,
+          "nodeId": "file:client/src/features/document/engine.ts",
+          "label": "engine.ts",
+          "path": "client/src/features/document/engine.ts",
+          "classification": "unknown",
+          "edgeType": "CALLS",
+          "line": 100,
+          "description": "Calls buildDocumentModel() → client/src/features/document/engine.ts"
+        },
+        {
+          "stepIndex": 3,
+          "nodeId": "file:client/src/features/document/pathUtils.ts",
+          "label": "pathUtils.ts",
+          "path": "client/src/features/document/pathUtils.ts",
+          "classification": "unknown",
+          "edgeType": "CALLS",
+          "line": 122,
+          "description": "Calls appendObjectKey() → client/src/features/document/pathUtils.ts"
+        },
+        {
+          "stepIndex": 4,
+          "nodeId": "file:client/src/features/document/types.ts",
+          "label": "types.ts",
+          "path": "client/src/features/document/types.ts",
+          "classification": "unknown",
+          "edgeType": "IMPORTS",
+          "line": 1,
+          "description": "IMPORTS \"./types\" → client/src/features/document/types.ts"
+        }
+      ]
+    }
+  ]
+}

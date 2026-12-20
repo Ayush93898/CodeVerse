@@ -1,0 +1,177 @@
+{
+  "analysisId": "f947d03d-921b-4c06-b03f-7fe44a83636c",
+  "repository": {
+    "owner": "Ayush93898",
+    "name": "json-jungle",
+    "branch": "main",
+    "commitSha": "77d334b55aba49859789cc9d71bd6038f7b9e045",
+    "language": "TypeScript",
+    "stars": 0,
+    "isDemo": false
+  },
+  "statistics": {
+    "totalFiles": 63,
+    "analyzedFiles": 48,
+    "skippedFiles": 10,
+    "directories": 25,
+    "dependencies": 159,
+    "detectedLanguages": [
+      "TypeScript",
+      "TSX",
+      "JavaScript"
+    ],
+    "languageBreakdown": [
+      {
+        "name": "TypeScript",
+        "count": 24,
+        "percentage": 50
+      },
+      {
+        "name": "TSX",
+        "count": 21,
+        "percentage": 44
+      },
+      {
+        "name": "JavaScript",
+        "count": 3,
+        "percentage": 6
+      }
+    ],
+    "clusterCounts": {
+      "frontend": 40,
+      "backend": 6,
+      "database": 1,
+      "utilities": 1
+    },
+    "isPartial": false
+  },
+  "overview": "The project is a full‑stack tool for locally exploring, searching and visualising arbitrary JSON data, with optional AI‑powered field explanations and anomaly detection. The backend is an Express server that creates the application in **`server/src/app.ts`**, mounts health and AI routes (`/api/ai` via `aiRouter` from `server/src/routes/aiRoutes.ts`), and uses the **Groq service** (`server/src/services/groqService.ts`) together with request validation schemas (`server/src/schemas/aiSchemas.ts`). The frontend is a Vite‑React SPA whose entry point is the React root rendered from **`client/src/main.tsx`** (referenced by `App.tsx`), with the main UI component **`client/src/App.tsx`** that conditionally shows either the explorer workspace or the entry screen and wires global UI modals. Application state and document model handling live in the Zustand store **`client/src/store/useExplorerStore.ts`**, which relies on the document engine (`client/src/features/document/engine.ts`) and type definitions (`client/src/features/document/types.ts`) to parse, index and search JSON documents. The frontend communicates with the backend through the proxied `/api/ai` endpoints, while the server’s `createApp()` function (exported from `server/src/app.ts` and invoked by `server/src/index.ts`) is the primary server‑side entry point.",
+  "overviewGeneratedByAi": true,
+  "repoKind": "fullstack",
+  "entryPoints": [
+    {
+      "nodeId": "file:client/src/main.tsx",
+      "path": "client/src/main.tsx",
+      "label": "main.tsx",
+      "role": "component",
+      "evidence": "Root/src startup convention",
+      "reason": "Initializes or wires 4 module(s)"
+    },
+    {
+      "nodeId": "file:client/src/App.tsx",
+      "path": "client/src/App.tsx",
+      "label": "App.tsx",
+      "role": "component",
+      "evidence": "Root/src startup convention",
+      "reason": "Exports 2 symbol(s) (App())"
+    },
+    {
+      "nodeId": "file:server/src/app.ts",
+      "path": "server/src/app.ts",
+      "label": "app.ts",
+      "role": "route",
+      "evidence": "Root/src startup convention",
+      "reason": "Exports 1 symbol(s) (createApp())"
+    },
+    {
+      "nodeId": "file:server/src/index.ts",
+      "path": "server/src/index.ts",
+      "label": "index.ts",
+      "role": "entry module",
+      "evidence": "Root/src startup convention",
+      "reason": "Initializes or wires 2 module(s)"
+    }
+  ],
+  "architectureAreas": [
+    {
+      "id": "frontend",
+      "label": "Frontend UI & Hooks",
+      "count": 22,
+      "description": "UI components, pages, and client hooks."
+    },
+    {
+      "id": "routes",
+      "label": "API Routes",
+      "count": 2,
+      "description": "HTTP route definitions and endpoint mappings."
+    },
+    {
+      "id": "services",
+      "label": "Domain Services",
+      "count": 1,
+      "description": "Core business logic and external integrations."
+    },
+    {
+      "id": "models",
+      "label": "Models & Schemas",
+      "count": 1,
+      "description": "Data models, schemas, and persistence helpers."
+    },
+    {
+      "id": "utilities",
+      "label": "Utilities & Config",
+      "count": 5,
+      "description": "Shared helpers, clients, and configuration."
+    }
+  ],
+  "explorationRecommendations": [
+    "Start with an entry point (client/src/main.tsx) to see how the application boots.",
+    "Inspect API route files (e.g. server/src/app.ts) to discover exposed endpoints.",
+    "Inspect domain services (e.g. server/src/services/groqService.ts) to understand core business logic.",
+    "Review models/schemas (e.g. server/src/schemas/aiSchemas.ts) and run Change Impact to see which modules depend on them.",
+    "Explore frontend UI components (e.g. client/src/components/explorer/canopy/CanopyView.tsx) to see user-facing views."
+  ],
+  "tourSteps": [
+    {
+      "stepIndex": 0,
+      "nodeId": "file:client/src/main.tsx",
+      "path": "client/src/main.tsx",
+      "label": "main.tsx",
+      "title": "Entry Point",
+      "explanation": "client/src/main.tsx serves as an entry point (Root/src startup convention).",
+      "role": "component"
+    },
+    {
+      "stepIndex": 1,
+      "nodeId": "file:server/src/app.ts",
+      "path": "server/src/app.ts",
+      "label": "app.ts",
+      "title": "API Route Layer",
+      "explanation": "server/src/app.ts defines HTTP routes and maps them to handlers.",
+      "role": "route"
+    },
+    {
+      "stepIndex": 2,
+      "nodeId": "file:server/src/services/groqService.ts",
+      "path": "server/src/services/groqService.ts",
+      "label": "groqService.ts",
+      "title": "Service Layer",
+      "explanation": "server/src/services/groqService.ts encapsulates core business logic (2 imports).",
+      "role": "service"
+    },
+    {
+      "stepIndex": 3,
+      "nodeId": "file:server/src/schemas/aiSchemas.ts",
+      "path": "server/src/schemas/aiSchemas.ts",
+      "label": "aiSchemas.ts",
+      "title": "Data Model Layer",
+      "explanation": "server/src/schemas/aiSchemas.ts defines data structures or persistence queries.",
+      "role": "model"
+    },
+    {
+      "stepIndex": 4,
+      "nodeId": "file:client/src/components/explorer/canopy/CanopyView.tsx",
+      "path": "client/src/components/explorer/canopy/CanopyView.tsx",
+      "label": "CanopyView.tsx",
+      "title": "Frontend Component",
+      "explanation": "client/src/components/explorer/canopy/CanopyView.tsx renders UI and connects user actions to application logic.",
+      "role": "component"
+    }
+  ],
+  "suggestedQuestions": [
+    "Explain the main architecture.",
+    "Where are API routes defined?",
+    "What are the main services and what do they depend on?",
+    "What are the main entry points?"
+  ]
+}

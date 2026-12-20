@@ -1,0 +1,926 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>orbit-labs/commerce-platform — CodeVerse 3D Explorer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#080A12',
+        'surface-secondary': '#0D111B',
+        'surface-container': '#131927',
+        'surface-container-high': '#191B24',
+        'outline': '#242B3B',
+        'outline-variant': '#2E3039',
+        'on-surface': '#F4F4FC',
+        'on-surface-secondary': '#9299AC',
+        'muted-text': '#636B80',
+        'primary': '#8B5CF6',
+        'on-primary': '#17003C',
+        'primary-hover': '#6D3BD7',
+        'on-primary-hover': '#FFFFFF',
+        'primary-container': '#23005C',
+        'on-primary-container': '#E9DDFF',
+        'secondary': '#4CD7F6',
+        'on-secondary': '#001F26',
+        'secondary-container': '#003640',
+        'on-secondary-container': '#D8F6FF',
+        'success': '#36D399',
+        'on-success': '#002114',
+        'success-container': '#003825',
+        'on-success-container': '#BEFFDC',
+        'warning': '#FBBF24',
+        'on-warning': '#261A00',
+        'warning-container': '#402D00',
+        'on-warning-container': '#FFEFD4',
+        'error': '#EF4444',
+        'on-error': '#410004',
+        'error-container': '#68000A',
+        'on-error-container': '#FFDAD7',
+        'node-module': '#8B5CF6',
+        'node-component': '#4CD7F6',
+        'node-backend': '#3B82F6',
+        'node-database': '#36D399',
+        'node-route': '#FBBF24',
+        'node-utility': '#9299AC',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-xs': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-enter': '240ms',
+        'panel-exit': '160ms',
+        'camera-focus': '420ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-enter': '0ms',
+        'panel-exit': '0ms',
+        'camera-focus': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'panel-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'panel-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'camera-focus': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #0D111B; }
+    ::-webkit-scrollbar-thumb { background: #242B3B; border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- TOP NAVIGATION -->
+  <header class="h-14 border-b border-outline bg-surface-secondary/95 backdrop-blur-md px-gutter-lg flex items-center justify-between gap-gutter-md z-40 shrink-0">
+    <!-- Left: Logo + Breadcrumb -->
+    <div class="flex items-center gap-gutter-md min-w-0">
+      <a href="../landing-desktop/LandingPage.html" class="inline-flex items-center gap-gutter-sm shrink-0">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="12" stroke="#242B3B" stroke-width="1.2"></circle>
+          <path d="M14 5L21.5 10.5L18.5 20H9.5L6.5 10.5L14 5Z" stroke="#8B5CF6" stroke-width="1.4" stroke-linejoin="round"></path>
+          <circle cx="14" cy="14" r="2.6" fill="#4CD7F6"></circle>
+        </svg>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface hidden sm:inline">CodeVerse</span>
+      </a>
+      <span class="text-on-surface-secondary" aria-hidden="true">/</span>
+      <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs font-mono text-mono-sm min-w-0">
+        <span class="text-on-surface-secondary hidden md:inline">Explore</span>
+        <span class="text-on-surface-secondary hidden md:inline">/</span>
+        <span class="text-on-surface truncate">orbit-labs/commerce-platform</span>
+      </nav>
+    </div>
+
+    <!-- Center: Branch Selector + Analysis Status -->
+    <div class="hidden lg:flex items-center gap-gutter-sm">
+      <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1 rounded bg-surface-container border border-outline hover:border-secondary font-mono text-mono-xs text-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md text-on-surface-secondary" aria-hidden="true">call_split</span>
+        <span>main</span>
+        <span class="material-symbols-outlined text-title-md text-on-surface-secondary" aria-hidden="true">expand_more</span>
+      </button>
+      <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1 rounded-full bg-success-container text-on-success-container border border-success/30 font-mono text-mono-xs">
+        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+        <span>Indexed · 148 files</span>
+      </span>
+    </div>
+
+    <!-- Right: Utility Controls + AI Assistant Trigger -->
+    <div class="flex items-center gap-gutter-xs">
+      <button id="toggle-left-btn" type="button" aria-label="Toggle Explorer sidebar" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container border border-outline text-on-surface-secondary hover:text-on-surface hover:border-secondary transition-colors duration-state-change cursor-pointer" title="Toggle Explorer">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dock_to_right</span>
+      </button>
+      <button id="focus-search-btn" type="button" aria-label="Search files" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container border border-outline text-on-surface-secondary hover:text-on-surface hover:border-secondary transition-colors duration-state-change cursor-pointer" title="Search (Cmd+K)">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+      </button>
+      <button id="shortcuts-btn" type="button" aria-label="Keyboard shortcuts" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container border border-outline text-on-surface-secondary hover:text-on-surface hover:border-secondary transition-colors duration-state-change cursor-pointer" title="Shortcuts">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">keyboard</span>
+      </button>
+      <button id="toggle-ai-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded bg-primary text-on-primary hover:bg-primary-hover hover:text-on-primary-hover font-label text-label-md font-semibold transition-colors duration-state-change cursor-pointer">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+        <span data-design-text-token="label-md">CodeVerse AI</span>
+      </button>
+      <button type="button" aria-label="Share universe" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container border border-outline text-on-surface-secondary hover:text-on-surface hover:border-secondary transition-colors duration-state-change cursor-pointer">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">share</span>
+      </button>
+      <button type="button" aria-label="Explorer settings" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container border border-outline text-on-surface-secondary hover:text-on-surface hover:border-secondary transition-colors duration-state-change cursor-pointer">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN SPATIAL WORKSPACE -->
+  <div class="relative flex-1 flex min-h-[820px] overflow-hidden">
+
+    <!-- COLLAPSIBLE LEFT EXPLORATION PANEL -->
+    <aside id="left-explorer" class="w-72 bg-surface-secondary border-r border-outline flex flex-col shrink-0 z-20">
+      <div class="p-gutter-lg border-b border-outline flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-secondary uppercase tracking-wider">EXPLORER</h2>
+          <span class="font-mono text-mono-xs text-on-surface-secondary tabular-nums">148 nodes</span>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined absolute left-gutter-sm text-on-surface-secondary text-title-md pointer-events-none" aria-hidden="true">search</span>
+          <input id="explorer-search" type="search" placeholder="Search files or modules..." class="w-full rounded bg-surface border border-outline pl-8 pr-gutter-sm py-1.5 font-body text-body-sm text-on-surface placeholder:text-on-surface-secondary focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none">
+        </div>
+
+        <!-- Filter Chips -->
+        <div class="flex flex-wrap gap-gutter-xs" role="group" aria-label="Node filters">
+          <button type="button" data-filter="all" class="filter-chip px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container border border-primary/40 font-label text-label-sm cursor-pointer">All Nodes</button>
+          <button type="button" data-filter="component" class="filter-chip px-gutter-sm py-0.5 rounded-full bg-surface-container text-on-surface-secondary border border-outline hover:text-on-surface font-label text-label-sm cursor-pointer">Components</button>
+          <button type="button" data-filter="route" class="filter-chip px-gutter-sm py-0.5 rounded-full bg-surface-container text-on-surface-secondary border border-outline hover:text-on-surface font-label text-label-sm cursor-pointer">Routes</button>
+          <button type="button" data-filter="controller" class="filter-chip px-gutter-sm py-0.5 rounded-full bg-surface-container text-on-surface-secondary border border-outline hover:text-on-surface font-label text-label-sm cursor-pointer">Controllers</button>
+          <button type="button" data-filter="service" class="filter-chip px-gutter-sm py-0.5 rounded-full bg-surface-container text-on-surface-secondary border border-outline hover:text-on-surface font-label text-label-sm cursor-pointer">Services</button>
+          <button type="button" data-filter="model" class="filter-chip px-gutter-sm py-0.5 rounded-full bg-surface-container text-on-surface-secondary border border-outline hover:text-on-surface font-label text-label-sm cursor-pointer">Models</button>
+          <button type="button" data-filter="utility" class="filter-chip px-gutter-sm py-0.5 rounded-full bg-surface-container text-on-surface-secondary border border-outline hover:text-on-surface font-label text-label-sm cursor-pointer">Utilities</button>
+        </div>
+      </div>
+
+      <!-- Architecture Overview + Hierarchical Tree -->
+      <div class="flex-1 overflow-y-auto p-gutter-md flex flex-col gap-gutter-lg">
+        <!-- Clusters Overview -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="px-gutter-sm font-mono text-mono-xs text-on-surface-secondary uppercase tracking-wider">Architecture Overview</span>
+          <button type="button" data-cluster="frontend" class="flex items-center justify-between px-gutter-sm py-1.5 rounded hover:bg-surface-container text-left transition-colors duration-state-change">
+            <span class="inline-flex items-center gap-gutter-sm font-body text-body-sm text-on-surface">
+              <span class="w-2 h-2 rounded-full bg-node-component"></span>Frontend
+            </span>
+            <span class="font-mono text-mono-xs text-on-surface-secondary tabular-nums">42</span>
+          </button>
+          <button type="button" data-cluster="backend" class="flex items-center justify-between px-gutter-sm py-1.5 rounded hover:bg-surface-container text-left transition-colors duration-state-change">
+            <span class="inline-flex items-center gap-gutter-sm font-body text-body-sm text-on-surface">
+              <span class="w-2 h-2 rounded-full bg-node-backend"></span>Backend
+            </span>
+            <span class="font-mono text-mono-xs text-on-surface-secondary tabular-nums">64</span>
+          </button>
+          <button type="button" data-cluster="database" class="flex items-center justify-between px-gutter-sm py-1.5 rounded hover:bg-surface-container text-left transition-colors duration-state-change">
+            <span class="inline-flex items-center gap-gutter-sm font-body text-body-sm text-on-surface">
+              <span class="w-2 h-2 rounded-full bg-node-database"></span>Database
+            </span>
+            <span class="font-mono text-mono-xs text-on-surface-secondary tabular-nums">18</span>
+          </button>
+          <button type="button" data-cluster="utilities" class="flex items-center justify-between px-gutter-sm py-1.5 rounded hover:bg-surface-container text-left transition-colors duration-state-change">
+            <span class="inline-flex items-center gap-gutter-sm font-body text-body-sm text-on-surface">
+              <span class="w-2 h-2 rounded-full bg-node-utility"></span>Config &amp; Utilities
+            </span>
+            <span class="font-mono text-mono-xs text-on-surface-secondary tabular-nums">24</span>
+          </button>
+        </div>
+
+        <!-- Repository Structure Tree -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="px-gutter-sm font-mono text-mono-xs text-on-surface-secondary uppercase tracking-wider">Repository Structure</span>
+          <div id="file-tree" class="flex flex-col gap-0.5 font-mono text-mono-xs">
+            <div class="flex items-center gap-gutter-xs px-gutter-sm py-1 text-on-surface-secondary">
+              <span class="material-symbols-outlined text-title-md text-on-surface-secondary" aria-hidden="true">folder_open</span>
+              <span>src/</span>
+            </div>
+
+            <!-- components/ -->
+            <div class="pl-gutter-md flex items-center gap-gutter-xs px-gutter-sm py-1 text-on-surface-secondary">
+              <span class="material-symbols-outlined text-title-md text-node-component" aria-hidden="true">folder</span>
+              <span>components/</span>
+            </div>
+            <button type="button" data-node="LoginForm.tsx" class="tree-node pl-gutter-xl pr-gutter-sm py-1.5 rounded flex items-center gap-gutter-xs text-left text-on-surface-secondary hover:bg-surface-container hover:text-on-surface">
+              <span class="w-2 h-2 rounded-full bg-node-component shrink-0"></span>
+              <span class="truncate">LoginForm.tsx</span>
+            </button>
+            <button type="button" data-node="Dashboard.tsx" class="tree-node pl-gutter-xl pr-gutter-sm py-1.5 rounded flex items-center gap-gutter-xs text-left text-on-surface-secondary hover:bg-surface-container hover:text-on-surface">
+              <span class="w-2 h-2 rounded-full bg-node-component shrink-0"></span>
+              <span class="truncate">Dashboard.tsx</span>
+            </button>
+
+            <!-- routes/ -->
+            <div class="pl-gutter-md flex items-center gap-gutter-xs px-gutter-sm py-1 text-on-surface-secondary">
+              <span class="material-symbols-outlined text-title-md text-node-route" aria-hidden="true">folder</span>
+              <span>routes/</span>
+            </div>
+            <button type="button" data-node="auth.routes.ts" class="tree-node pl-gutter-xl pr-gutter-sm py-1.5 rounded flex items-center gap-gutter-xs text-left text-on-surface-secondary hover:bg-surface-container hover:text-on-surface">
+              <span class="w-2 h-2 rounded-full bg-node-route shrink-0"></span>
+              <span class="truncate">auth.routes.ts</span>
+            </button>
+
+            <!-- controllers/ -->
+            <div class="pl-gutter-md flex items-center gap-gutter-xs px-gutter-sm py-1 text-on-surface-secondary">
+              <span class="material-symbols-outlined text-title-md text-node-backend" aria-hidden="true">folder</span>
+              <span>controllers/</span>
+            </div>
+            <button type="button" data-node="auth.controller.ts" class="tree-node pl-gutter-xl pr-gutter-sm py-1.5 rounded flex items-center gap-gutter-xs text-left text-on-surface-secondary hover:bg-surface-container hover:text-on-surface">
+              <span class="w-2 h-2 rounded-full bg-node-backend shrink-0"></span>
+              <span class="truncate">auth.controller.ts</span>
+            </button>
+
+            <!-- services/ -->
+            <div class="pl-gutter-md flex items-center gap-gutter-xs px-gutter-sm py-1 text-on-surface-secondary">
+              <span class="material-symbols-outlined text-title-md text-node-module" aria-hidden="true">folder</span>
+              <span>services/</span>
+            </div>
+            <button type="button" data-node="auth.service.ts" class="tree-node pl-gutter-xl pr-gutter-sm py-1.5 rounded flex items-center gap-gutter-xs text-left bg-primary-container text-on-primary-container border border-primary/40">
+              <span class="w-2 h-2 rounded-full bg-node-module shrink-0"></span>
+              <span class="truncate font-medium">auth.service.ts</span>
+            </button>
+
+            <!-- models/ -->
+            <div class="pl-gutter-md flex items-center gap-gutter-xs px-gutter-sm py-1 text-on-surface-secondary">
+              <span class="material-symbols-outlined text-title-md text-node-database" aria-hidden="true">folder</span>
+              <span>models/</span>
+            </div>
+            <button type="button" data-node="user.model.ts" class="tree-node pl-gutter-xl pr-gutter-sm py-1.5 rounded flex items-center gap-gutter-xs text-left text-on-surface-secondary hover:bg-surface-container hover:text-on-surface">
+              <span class="w-2 h-2 rounded-full bg-node-database shrink-0"></span>
+              <span class="truncate">user.model.ts</span>
+            </button>
+
+            <!-- middleware/ -->
+            <div class="pl-gutter-md flex items-center gap-gutter-xs px-gutter-sm py-1 text-on-surface-secondary">
+              <span class="material-symbols-outlined text-title-md text-node-backend" aria-hidden="true">folder</span>
+              <span>middleware/</span>
+            </div>
+            <button type="button" data-node="auth.middleware.ts" class="tree-node pl-gutter-xl pr-gutter-sm py-1.5 rounded flex items-center gap-gutter-xs text-left text-on-surface-secondary hover:bg-surface-container hover:text-on-surface">
+              <span class="w-2 h-2 rounded-full bg-node-backend shrink-0"></span>
+              <span class="truncate">auth.middleware.ts</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CENTRAL 3D UNIVERSE CANVAS (70-80% Desktop Viewport) -->
+    <main class="relative flex-1 bg-surface overflow-hidden flex flex-col">
+      <canvas id="universe-3d-canvas" class="w-full h-full flex-1 cursor-grab active:cursor-grabbing"></canvas>
+
+      <!-- Floating Top-Left Camera Hint -->
+      <div class="absolute top-gutter-lg left-gutter-lg pointer-events-none flex items-center gap-gutter-sm">
+        <span class="px-gutter-md py-1 rounded-full bg-surface-secondary/85 backdrop-blur-md border border-outline font-mono text-mono-xs text-on-surface-secondary">
+          Drag to orbit · Scroll to zoom · Click node to inspect
+        </span>
+      </div>
+
+      <!-- Node Hover Tooltip -->
+      <div id="node-tooltip" hidden class="absolute pointer-events-none z-30 px-gutter-md py-gutter-sm rounded bg-surface-container/95 border border-secondary/50 flex flex-col gap-0.5">
+        <span id="tooltip-name" class="font-mono text-mono-sm text-on-surface">auth.service.ts</span>
+        <span id="tooltip-type" class="font-label text-label-sm text-secondary">Service Module · 184 LOC</span>
+      </div>
+
+      <!-- Bottom-Left Graph Legend -->
+      <div class="absolute bottom-gutter-lg left-gutter-lg bg-surface-secondary/85 backdrop-blur-md border border-outline rounded-lg px-gutter-md py-gutter-sm hidden md:flex flex-col gap-gutter-xs z-20">
+        <span class="font-mono text-mono-xs text-on-surface-secondary uppercase tracking-wider">Node Legend</span>
+        <div class="grid grid-cols-2 gap-x-gutter-lg gap-y-1 font-mono text-mono-xs text-on-surface-secondary">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-node-module"></span>Modules</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-node-component"></span>Components</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-node-backend"></span>Backend</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-node-database"></span>Database</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-node-route"></span>Routes</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-node-utility"></span>Utilities</span>
+        </div>
+      </div>
+
+      <!-- Execution Flow Mode Overlay Bar (visible when Execution Flow mode is active) -->
+      <div id="execution-flow-bar" hidden class="absolute bottom-20 left-1/2 -translate-x-1/2 w-[92%] max-w-3xl bg-surface-secondary/95 backdrop-blur-md border border-primary/50 rounded-xl p-gutter-lg z-30 flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="px-gutter-sm py-0.5 rounded bg-warning-container text-on-warning-container font-mono text-mono-xs">POST /api/auth/login</span>
+            <span class="font-mono text-mono-xs text-on-surface-secondary">Static Inferred Flow</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <span id="flow-step-counter" class="font-mono text-mono-xs text-secondary tabular-nums mr-gutter-sm">Step 4 / 6</span>
+            <button id="flow-prev-btn" type="button" aria-label="Previous step" class="w-8 h-8 rounded bg-surface-container border border-outline hover:border-secondary flex items-center justify-center text-on-surface cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">skip_previous</span>
+            </button>
+            <button id="flow-play-btn" type="button" aria-label="Play or pause execution flow" class="w-8 h-8 rounded bg-primary text-on-primary hover:bg-primary-hover hover:text-on-primary-hover flex items-center justify-center cursor-pointer">
+              <span id="flow-play-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">pause</span>
+            </button>
+            <button id="flow-next-btn" type="button" aria-label="Next step" class="w-8 h-8 rounded bg-surface-container border border-outline hover:border-secondary flex items-center justify-center text-on-surface cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">skip_next</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Connected Sequence -->
+        <div id="flow-sequence" class="flex items-center gap-gutter-xs overflow-x-auto pb-1 font-mono text-mono-xs">
+          <span data-step="0" class="flow-pill px-gutter-sm py-1 rounded bg-surface-container border border-outline text-on-surface-secondary whitespace-nowrap">LoginForm.tsx</span>
+          <span class="text-on-surface-secondary">→</span>
+          <span data-step="1" class="flow-pill px-gutter-sm py-1 rounded bg-surface-container border border-outline text-on-surface-secondary whitespace-nowrap">auth.routes.ts</span>
+          <span class="text-on-surface-secondary">→</span>
+          <span data-step="2" class="flow-pill px-gutter-sm py-1 rounded bg-surface-container border border-outline text-on-surface-secondary whitespace-nowrap">auth.controller.ts</span>
+          <span class="text-on-surface-secondary">→</span>
+          <span data-step="3" class="flow-pill px-gutter-sm py-1 rounded bg-primary-container border border-primary text-on-primary-container font-semibold whitespace-nowrap">auth.service.ts</span>
+          <span class="text-on-surface-secondary">→</span>
+          <span data-step="4" class="flow-pill px-gutter-sm py-1 rounded bg-surface-container border border-outline text-on-surface-secondary whitespace-nowrap">user.model.ts</span>
+          <span class="text-on-surface-secondary">→</span>
+          <span data-step="5" class="flow-pill px-gutter-sm py-1 rounded bg-surface-container border border-outline text-on-surface-secondary whitespace-nowrap">200 OK JWT</span>
+        </div>
+
+        <p id="flow-step-desc" class="font-body text-body-sm text-on-surface-secondary">
+          Step 4: <span class="font-mono text-on-surface">auth.service.ts</span> verifies password hash and generates a signed JWT session token.
+        </p>
+      </div>
+
+      <!-- Floating Bottom Controls -->
+      <div class="absolute bottom-gutter-lg left-1/2 -translate-x-1/2 flex items-center gap-gutter-sm bg-surface-secondary/90 backdrop-blur-md border border-outline rounded-full p-gutter-xs z-20">
+        <!-- Mode Switcher -->
+        <div role="tablist" aria-label="Explorer visualization mode" class="inline-flex items-center gap-gutter-xs">
+          <button id="mode-universe-btn" role="tab" aria-selected="true" type="button" class="px-gutter-md py-1.5 rounded-full bg-surface-container border border-outline text-on-surface font-label text-label-md cursor-pointer">3D Universe</button>
+          <button id="mode-flow-btn" role="tab" aria-selected="false" type="button" class="px-gutter-md py-1.5 rounded-full text-on-surface-secondary hover:text-on-surface font-label text-label-md cursor-pointer">Execution Flow</button>
+        </div>
+
+        <span class="w-px h-5 bg-outline" aria-hidden="true"></span>
+
+        <!-- Camera Controls -->
+        <button id="zoom-in-btn" type="button" aria-label="Zoom in" class="w-8 h-8 rounded-full hover:bg-surface-container text-on-surface-secondary hover:text-on-surface flex items-center justify-center cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+        </button>
+        <button id="zoom-out-btn" type="button" aria-label="Zoom out" class="w-8 h-8 rounded-full hover:bg-surface-container text-on-surface-secondary hover:text-on-surface flex items-center justify-center cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+        </button>
+        <button id="reset-camera-btn" type="button" aria-label="Reset camera" class="w-8 h-8 rounded-full hover:bg-surface-container text-on-surface-secondary hover:text-secondary flex items-center justify-center cursor-pointer" title="Reset View">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">center_focus_strong</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- CONTEXTUAL RIGHT PANEL: NODE INSPECTOR & AI ASSISTANT -->
+    <aside id="right-panel" class="w-80 xl:w-96 bg-surface-secondary border-l border-outline flex flex-col shrink-0 z-20">
+      <!-- Panel Switcher Header -->
+      <div class="p-gutter-md border-b border-outline flex items-center justify-between gap-gutter-sm">
+        <div role="tablist" aria-label="Right panel view" class="inline-flex items-center p-0.5 rounded bg-surface border border-outline gap-0.5">
+          <button id="right-tab-inspector" role="tab" aria-selected="true" type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-1 rounded-sm bg-surface-container text-on-surface font-label text-label-md cursor-pointer">
+            <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">info</span>
+            <span>Inspector</span>
+          </button>
+          <button id="right-tab-ai" role="tab" aria-selected="false" type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-1 rounded-sm text-on-surface-secondary hover:text-on-surface font-label text-label-md cursor-pointer">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">auto_awesome</span>
+            <span>CodeVerse AI</span>
+          </button>
+        </div>
+        <button id="close-right-btn" type="button" aria-label="Collapse right panel" class="w-8 h-8 rounded hover:bg-surface-container text-on-surface-secondary hover:text-on-surface flex items-center justify-center cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: NODE INSPECTOR -->
+      <div id="inspector-content" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-xl">
+        <!-- File Header -->
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-mono text-mono-xs text-on-surface-secondary uppercase tracking-wider">FILE INFORMATION</span>
+            <span id="insp-badge" class="px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container font-mono text-mono-xs">Service</span>
+          </div>
+          <h2 id="insp-name" class="font-mono text-headline-sm text-on-surface">auth.service.ts</h2>
+          <p id="insp-path" class="font-mono text-mono-xs text-on-surface-secondary break-all">src/services/auth.service.ts</p>
+        </div>
+
+        <!-- Metrics Grid -->
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <div class="bg-surface-container border border-outline rounded p-gutter-sm">
+            <div id="insp-loc" class="font-mono text-title-md text-on-surface tabular-nums">184</div>
+            <div class="font-label text-label-sm text-on-surface-secondary">LOC</div>
+          </div>
+          <div class="bg-surface-container border border-outline rounded p-gutter-sm">
+            <div id="insp-imports" class="font-mono text-title-md text-secondary tabular-nums">4</div>
+            <div class="font-label text-label-sm text-on-surface-secondary">Imports</div>
+          </div>
+          <div class="bg-surface-container border border-outline rounded p-gutter-sm">
+            <div id="insp-exports" class="font-mono text-title-md text-on-primary-container tabular-nums">3</div>
+            <div class="font-label text-label-sm text-on-surface-secondary">Exports</div>
+          </div>
+        </div>
+
+        <!-- AI INSIGHT -->
+        <div class="bg-surface-container border border-primary/30 rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-on-primary-container text-title-md" aria-hidden="true">auto_awesome</span>
+            <span class="font-mono text-mono-xs text-on-primary-container uppercase tracking-wider">AI INSIGHT</span>
+          </div>
+          <p id="insp-ai" class="font-body text-body-sm text-on-surface text-pretty">
+            This service handles the authentication business logic. It validates credentials, communicates with the user model, and generates authentication tokens.
+          </p>
+          <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+            <button id="explain-file-btn" type="button" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded bg-primary text-on-primary hover:bg-primary-hover hover:text-on-primary-hover font-label text-label-sm font-semibold cursor-pointer">
+              <span>Explain This File</span>
+            </button>
+            <button id="view-source-btn" type="button" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded bg-surface-secondary border border-outline hover:border-secondary font-label text-label-sm text-on-surface cursor-pointer">
+              <span>View Source Code</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Optional Source Code Drawer (toggled by View Source Code) -->
+        <div id="source-preview" hidden class="bg-surface border border-outline rounded-lg p-gutter-md font-mono text-mono-xs text-on-surface-secondary overflow-x-auto">
+          <pre>export async function loginUser(email: string, pass: string) {
+  const user = await UserModel.findByEmail(email);
+  if (!user || !verifyCredentials(pass, user.hash)) {
+    throw new AuthError(&#39;Invalid credentials&#39;);
+  }
+  return generateToken(user.id);
+}</pre>
+        </div>
+
+        <!-- EXPORTED SYMBOLS -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-mono text-mono-xs text-on-surface-secondary uppercase tracking-wider">EXPORTED SYMBOLS</span>
+          <div id="insp-symbols" class="flex flex-wrap gap-gutter-xs font-mono text-mono-xs">
+            <span class="px-gutter-sm py-1 rounded bg-surface-container border border-outline text-secondary">loginUser()</span>
+            <span class="px-gutter-sm py-1 rounded bg-surface-container border border-outline text-secondary">verifyCredentials()</span>
+            <span class="px-gutter-sm py-1 rounded bg-surface-container border border-outline text-secondary">generateToken()</span>
+          </div>
+        </div>
+
+        <!-- DEPENDENCIES -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-mono text-mono-xs text-on-surface-secondary uppercase tracking-wider">DEPENDENCIES</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-secondary">Incoming (2)</span>
+            <button type="button" data-node="auth.controller.ts" class="dep-link flex items-center justify-between px-gutter-sm py-1.5 rounded bg-surface-container border border-outline hover:border-secondary font-mono text-mono-xs text-on-surface cursor-pointer">
+              <span>auth.controller.ts</span>
+              <span class="text-node-backend">← imports</span>
+            </button>
+            <button type="button" data-node="auth.middleware.ts" class="dep-link flex items-center justify-between px-gutter-sm py-1.5 rounded bg-surface-container border border-outline hover:border-secondary font-mono text-mono-xs text-on-surface cursor-pointer">
+              <span>auth.middleware.ts</span>
+              <span class="text-node-backend">← imports</span>
+            </button>
+          </div>
+          <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-secondary">Outgoing (2)</span>
+            <button type="button" data-node="user.model.ts" class="dep-link flex items-center justify-between px-gutter-sm py-1.5 rounded bg-surface-container border border-outline hover:border-secondary font-mono text-mono-xs text-on-surface cursor-pointer">
+              <span>user.model.ts</span>
+              <span class="text-node-database">→ model</span>
+            </button>
+            <button type="button" data-node="token.util.ts" class="dep-link flex items-center justify-between px-gutter-sm py-1.5 rounded bg-surface-container border border-outline hover:border-secondary font-mono text-mono-xs text-on-surface cursor-pointer">
+              <span>token.util.ts</span>
+              <span class="text-node-utility">→ utility</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: CODEVERSE AI ASSISTANT -->
+      <div id="ai-content" hidden class="flex-1 flex flex-col overflow-hidden">
+        <div class="px-gutter-lg py-gutter-md border-b border-outline flex items-center justify-between">
+          <div>
+            <h2 class="font-headline text-title-md text-on-surface">CodeVerse AI</h2>
+            <p class="font-body text-body-sm text-on-surface-secondary">Your AI-powered codebase guide.</p>
+          </div>
+          <button id="clear-chat-btn" type="button" class="font-mono text-mono-xs text-on-surface-secondary hover:text-on-surface cursor-pointer">Clear chat</button>
+        </div>
+
+        <!-- Chat Messages -->
+        <div id="ai-messages" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md">
+          <!-- User Bubble -->
+          <div class="self-end max-w-[88%] rounded-lg bg-primary-container border border-primary/40 px-gutter-md py-gutter-sm">
+            <p class="font-body text-body-sm text-on-primary-container">Explain how authentication works in this project.</p>
+          </div>
+
+          <!-- AI Bubble with Clickable File Chips -->
+          <div class="self-start max-w-[95%] rounded-lg bg-surface-container border border-outline p-gutter-md flex flex-col gap-gutter-sm">
+            <p class="font-body text-body-sm text-on-surface text-pretty">
+              Authentication begins in <span class="font-mono text-secondary">auth.routes.ts</span>, which forwards the login request to <span class="font-mono text-node-backend">auth.controller.ts</span>. The controller delegates credential verification to <span class="font-mono text-primary">auth.service.ts</span>, which queries <span class="font-mono text-success">user.model.ts</span> and returns a signed JWT.
+            </p>
+            <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+              <button type="button" data-node="auth.routes.ts" class="ai-chip px-gutter-sm py-0.5 rounded bg-surface-secondary border border-outline hover:border-warning font-mono text-mono-xs text-node-route cursor-pointer">auth.routes.ts</button>
+              <button type="button" data-node="auth.controller.ts" class="ai-chip px-gutter-sm py-0.5 rounded bg-surface-secondary border border-outline hover:border-node-backend font-mono text-mono-xs text-node-backend cursor-pointer">auth.controller.ts</button>
+              <button type="button" data-node="auth.service.ts" class="ai-chip px-gutter-sm py-0.5 rounded bg-surface-secondary border border-outline hover:border-primary font-mono text-mono-xs text-primary cursor-pointer">auth.service.ts</button>
+            </div>
+          </div>
+
+          <!-- Suggested Follow-up Questions -->
+          <div class="flex flex-col gap-gutter-xs pt-gutter-sm">
+            <span class="font-mono text-mono-xs text-on-surface-secondary uppercase tracking-wider">Suggested Questions</span>
+            <button type="button" class="suggested-q text-left px-gutter-md py-gutter-sm rounded bg-surface border border-outline hover:border-secondary font-body text-body-sm text-on-surface-secondary hover:text-on-surface cursor-pointer">Explain the request lifecycle.</button>
+            <button type="button" class="suggested-q text-left px-gutter-md py-gutter-sm rounded bg-surface border border-outline hover:border-secondary font-body text-body-sm text-on-surface-secondary hover:text-on-surface cursor-pointer">Where are API routes defined?</button>
+            <button type="button" class="suggested-q text-left px-gutter-md py-gutter-sm rounded bg-surface border border-outline hover:border-secondary font-body text-body-sm text-on-surface-secondary hover:text-on-surface cursor-pointer">Which files depend on auth.service.ts?</button>
+          </div>
+        </div>
+
+        <!-- Chat Input -->
+        <form id="ai-chat-form" class="p-gutter-md border-t border-outline bg-surface-secondary flex items-center gap-gutter-sm">
+          <label for="ai-input" class="sr-only">Ask CodeVerse AI</label>
+          <input id="ai-input" type="text" placeholder="Ask about files, routes, or architecture..." class="flex-1 rounded bg-surface border border-outline px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface placeholder:text-on-surface-secondary focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          <button type="submit" aria-label="Send message" class="w-9 h-9 rounded bg-primary text-on-primary hover:bg-primary-hover hover:text-on-primary-hover flex items-center justify-center shrink-0 cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+          </button>
+        </form>
+      </div>
+    </aside>
+
+  </div>
+
+  <script>
+    // Interactive 3D Code Universe Engine
+    (function () {
+      const canvas = document.getElementById('universe-3d-canvas');
+      const ctx = canvas.getContext('2d');
+      const tooltip = document.getElementById('node-tooltip');
+      const tooltipName = document.getElementById('tooltip-name');
+      const tooltipType = document.getElementById('tooltip-type');
+
+      let w = 0, h = 0;
+      let yaw = 0.35, pitch = 0.22, zoom = 1.0;
+      let dragging = false, lastX = 0, lastY = 0;
+      let selectedName = 'auth.service.ts';
+      let hoveredName = null;
+      let executionMode = false;
+      let flowStep = 3; // auth.service.ts
+      let flowPlaying = true;
+      let tick = 0;
+
+      const nodeData = {
+        'commerce-platform': { x: 0, y: 0, z: 0, r: 15, color: '#8B5CF6', type: 'Repository Core', path: 'orbit-labs/commerce-platform', loc: '4,820', imports: '—', exports: '—', symbols: ['src/', 'package.json'], ai: 'Root workspace of the TypeScript e-commerce platform.' },
+        'LoginForm.tsx': { x: -175, y: -65, z: 75, r: 9, color: '#4CD7F6', type: 'Component', path: 'src/components/LoginForm.tsx', loc: '142', imports: '3', exports: '1', symbols: ['LoginForm()'], ai: 'Renders the user sign-in form and dispatches POST /api/auth/login.' },
+        'Dashboard.tsx': { x: -210, y: 35, z: -45, r: 8, color: '#4CD7F6', type: 'Component', path: 'src/components/Dashboard.tsx', loc: '218', imports: '5', exports: '1', symbols: ['Dashboard()'], ai: 'Authenticated storefront analytics dashboard.' },
+        'auth.routes.ts': { x: -65, y: 85, z: 95, r: 9, color: '#FBBF24', type: 'Route', path: 'src/routes/auth.routes.ts', loc: '56', imports: '2', exports: '1', symbols: ['authRouter'], ai: 'Defines /api/auth/login, /register, and /refresh endpoints.' },
+        'auth.controller.ts': { x: 70, y: -75, z: 65, r: 10, color: '#3B82F6', type: 'Controller', path: 'src/controllers/auth.controller.ts', loc: '112', imports: '3', exports: '3', symbols: ['handleLogin()', 'handleLogout()'], ai: 'Parses HTTP requests and delegates authentication to auth.service.ts.' },
+        'auth.service.ts': { x: 115, y: 15, z: -20, r: 12, color: '#8B5CF6', type: 'Service', path: 'src/services/auth.service.ts', loc: '184', imports: '4', exports: '3', symbols: ['loginUser()', 'verifyCredentials()', 'generateToken()'], ai: 'This service handles the authentication business logic. It validates credentials, communicates with the user model, and generates authentication tokens.' },
+        'auth.middleware.ts': { x: 185, y: -55, z: -85, r: 8, color: '#3B82F6', type: 'Middleware', path: 'src/middleware/auth.middleware.ts', loc: '74', imports: '2', exports: '1', symbols: ['requireAuth()'], ai: 'Verifies Bearer JWT tokens on protected API routes.' },
+        'user.model.ts': { x: 165, y: 110, z: 55, r: 10, color: '#36D399', type: 'Model', path: 'src/models/user.model.ts', loc: '96', imports: '1', exports: '2', symbols: ['UserModel', 'findByEmail()'], ai: 'Database schema and query helpers for user accounts.' },
+        'token.util.ts': { x: 45, y: 135, z: -90, r: 7, color: '#9299AC', type: 'Utility', path: 'src/utils/token.util.ts', loc: '64', imports: '1', exports: '2', symbols: ['signJwt()', 'verifyJwt()'], ai: 'Cryptographic helpers for signing and verifying JWT payloads.' }
+      };
+
+      const edges = [
+        ['commerce-platform', 'LoginForm.tsx'],
+        ['commerce-platform', 'Dashboard.tsx'],
+        ['commerce-platform', 'auth.routes.ts'],
+        ['commerce-platform', 'auth.controller.ts'],
+        ['commerce-platform', 'auth.service.ts'],
+        ['LoginForm.tsx', 'auth.routes.ts'],
+        ['auth.routes.ts', 'auth.controller.ts'],
+        ['auth.controller.ts', 'auth.service.ts'],
+        ['auth.middleware.ts', 'auth.service.ts'],
+        ['auth.service.ts', 'user.model.ts'],
+        ['auth.service.ts', 'token.util.ts']
+      ];
+
+      const flowOrder = ['LoginForm.tsx', 'auth.routes.ts', 'auth.controller.ts', 'auth.service.ts', 'user.model.ts'];
+      const flowDescriptions = [
+        'Step 1: LoginForm.tsx submits credentials to POST /api/auth/login.',
+        'Step 2: auth.routes.ts matches the route and invokes the controller.',
+        'Step 3: auth.controller.ts validates the payload and calls loginUser().',
+        'Step 4: auth.service.ts verifies password hash and generates a signed JWT session token.',
+        'Step 5: user.model.ts queries the users table and returns the user record.',
+        'Step 6: Response returns 200 OK with the signed JWT.'
+      ];
+
+      const stars = Array.from({ length: 90 }, () => ({
+        x: (Math.random() - 0.5) * 1200,
+        y: (Math.random() - 0.5) * 900,
+        z: (Math.random() - 0.5) * 800,
+        s: Math.random() * 1.4 + 0.4
+      }));
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = canvas.clientWidth;
+        h = canvas.clientHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function project(x, y, z) {
+        const cy = Math.cos(yaw), sy = Math.sin(yaw);
+        const cp = Math.cos(pitch), sp = Math.sin(pitch);
+        const x1 = x * cy - z * sy;
+        const z1 = x * sy + z * cy;
+        const y2 = y * cp - z1 * sp;
+        const z2 = y * sp + z1 * cp;
+        const fov = 540 * zoom;
+        const scale = fov / (fov + z2 + 320);
+        return { sx: w / 2 + x1 * scale, sy: h / 2 + y2 * scale, scale, z2 };
+      }
+
+      let projectedNodes = [];
+
+      function render() {
+        ctx.clearRect(0, 0, w, h);
+        tick += 0.02;
+        if (!dragging) yaw += 0.0012;
+
+        // Subtle 3D spatial grid floor
+        ctx.strokeStyle = 'rgba(36, 43, 59, 0.35)';
+        ctx.lineWidth = 1;
+        for (let g = -240; g <= 240; g += 60) {
+          const p1 = project(g, 160, -240), p2 = project(g, 160, 240);
+          ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke();
+          const p3 = project(-240, 160, g), p4 = project(240, 160, g);
+          ctx.beginPath(); ctx.moveTo(p3.sx, p3.sy); ctx.lineTo(p4.sx, p4.sy); ctx.stroke();
+        }
+
+        // Stars
+        ctx.fillStyle = 'rgba(244, 244, 252, 0.28)';
+        stars.forEach(s => {
+          const p = project(s.x, s.y, s.z);
+          if (p.scale > 0) {
+            ctx.beginPath(); ctx.arc(p.sx, p.sy, s.s * p.scale, 0, Math.PI * 2); ctx.fill();
+          }
+        });
+
+        const map = {};
+        projectedNodes = Object.entries(nodeData).map(([name, n]) => {
+          const p = project(n.x, n.y, n.z);
+          const item = { name, ...n, ...p };
+          map[name] = item;
+          return item;
+        }).sort((a, b) => b.z2 - a.z2);
+
+        const activeTarget = executionMode ? (flowOrder[Math.min(flowStep, flowOrder.length - 1)]) : selectedName;
+
+        // Edges
+        edges.forEach(([a, b], idx) => {
+          const pa = map[a], pb = map[b];
+          const isRelated = a === activeTarget || b === activeTarget;
+          const isFlowEdge = executionMode && flowOrder.includes(a) && flowOrder.includes(b);
+          ctx.beginPath();
+          ctx.moveTo(pa.sx, pa.sy);
+          ctx.lineTo(pb.sx, pb.sy);
+          if (isFlowEdge) {
+            ctx.strokeStyle = 'rgba(76, 215, 246, 0.85)';
+            ctx.lineWidth = 2.2;
+          } else if (isRelated) {
+            ctx.strokeStyle = 'rgba(139, 92, 246, 0.75)';
+            ctx.lineWidth = 1.6;
+          } else {
+            ctx.strokeStyle = 'rgba(36, 43, 59, 0.7)';
+            ctx.lineWidth = 0.9;
+          }
+          ctx.stroke();
+
+          if (isRelated || isFlowEdge) {
+            const t = (tick * 0.6 + idx * 0.2) % 1;
+            const px = pa.sx + (pb.sx - pa.sx) * t;
+            const py = pa.sy + (pb.sy - pa.sy) * t;
+            ctx.beginPath();
+            ctx.arc(px, py, isFlowEdge ? 3 : 2.2, 0, Math.PI * 2);
+            ctx.fillStyle = '#4CD7F6';
+            ctx.fill();
+          }
+        });
+
+        // Nodes
+        projectedNodes.forEach(n => {
+          const isSel = n.name === activeTarget;
+          const isHov = n.name === hoveredName;
+          const isNeighbor = edges.some(([a, b]) => (a === activeTarget && b === n.name) || (b === activeTarget && a === n.name));
+          const dimmed = activeTarget && !isSel && !isNeighbor && n.name !== 'commerce-platform';
+
+          const rad = n.r * n.scale * (isHov ? 1.25 : isSel ? 1.2 : 1);
+
+          if (isSel || isHov) {
+            const grad = ctx.createRadialGradient(n.sx, n.sy, 2, n.sx, n.sy, rad * 3);
+            grad.addColorStop(0, n.color + '66');
+            grad.addColorStop(1, n.color + '00');
+            ctx.fillStyle = grad;
+            ctx.beginPath(); ctx.arc(n.sx, n.sy, rad * 3, 0, Math.PI * 2); ctx.fill();
+          }
+
+          ctx.globalAlpha = dimmed ? 0.35 : 1;
+          ctx.beginPath();
+          ctx.arc(n.sx, n.sy, rad, 0, Math.PI * 2);
+          ctx.fillStyle = n.color;
+          ctx.fill();
+
+          if (isSel) {
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = '#F4F4FC';
+            ctx.stroke();
+          }
+
+          ctx.font = '500 11px "JetBrains Mono", monospace';
+          ctx.fillStyle = isSel ? '#F4F4FC' : '#9299AC';
+          ctx.textAlign = 'center';
+          ctx.fillText(n.name, n.sx, n.sy + rad + 14);
+          ctx.globalAlpha = 1;
+        });
+
+        requestAnimationFrame(render);
+      }
+      render();
+
+      function selectNode(name) {
+        if (!nodeData[name]) return;
+        selectedName = name;
+        const d = nodeData[name];
+        document.getElementById('insp-name').textContent = name;
+        document.getElementById('insp-path').textContent = d.path;
+        document.getElementById('insp-badge').textContent = d.type;
+        document.getElementById('insp-loc').textContent = d.loc;
+        document.getElementById('insp-imports').textContent = d.imports;
+        document.getElementById('insp-exports').textContent = d.exports;
+        document.getElementById('insp-ai').textContent = d.ai;
+        document.getElementById('insp-symbols').innerHTML = d.symbols.map(s => `<span class="px-gutter-sm py-1 rounded bg-surface-container border border-outline text-secondary">${s}</span>`).join('');
+
+        document.querySelectorAll('.tree-node').forEach(btn => {
+          const active = btn.dataset.node === name;
+          btn.className = active
+            ? 'tree-node pl-gutter-xl pr-gutter-sm py-1.5 rounded flex items-center gap-gutter-xs text-left bg-primary-container text-on-primary-container border border-primary/40'
+            : 'tree-node pl-gutter-xl pr-gutter-sm py-1.5 rounded flex items-center gap-gutter-xs text-left text-on-surface-secondary hover:bg-surface-container hover:text-on-surface';
+        });
+      }
+
+      canvas.addEventListener('mousedown', e => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+      window.addEventListener('mouseup', () => { dragging = false; });
+      window.addEventListener('mousemove', e => {
+        if (dragging) {
+          yaw += (e.clientX - lastX) * 0.008;
+          pitch = Math.max(-0.8, Math.min(0.8, pitch + (e.clientY - lastY) * 0.008));
+          lastX = e.clientX; lastY = e.clientY;
+        }
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+        const hit = [...projectedNodes].reverse().find(n => Math.hypot(n.sx - mx, n.sy - my) < n.r * n.scale + 8);
+        if (hit) {
+          hoveredName = hit.name;
+          canvas.style.cursor = 'pointer';
+          tooltip.hidden = false;
+          tooltip.style.left = (mx + 14) + 'px';
+          tooltip.style.top = (my - 12) + 'px';
+          tooltipName.textContent = hit.name;
+          tooltipType.textContent = `${hit.type} · ${hit.loc} LOC`;
+        } else {
+          hoveredName = null;
+          canvas.style.cursor = dragging ? 'grabbing' : 'grab';
+          tooltip.hidden = true;
+        }
+      });
+
+      canvas.addEventListener('click', () => { if (hoveredName) selectNode(hoveredName); });
+      canvas.addEventListener('wheel', e => { e.preventDefault(); zoom = Math.max(0.6, Math.min(1.8, zoom - e.deltaY * 0.001)); }, { passive: false });
+
+      document.getElementById('zoom-in-btn').addEventListener('click', () => { zoom = Math.min(1.8, zoom + 0.15); });
+      document.getElementById('zoom-out-btn').addEventListener('click', () => { zoom = Math.max(0.6, zoom - 0.15); });
+      document.getElementById('reset-camera-btn').addEventListener('click', () => { yaw = 0.35; pitch = 0.22; zoom = 1.0; });
+
+      document.querySelectorAll('.tree-node, .dep-link, .ai-chip').forEach(el => {
+        el.addEventListener('click', () => selectNode(el.dataset.node));
+      });
+
+      // Right Panel Tabs (Inspector vs AI)
+      const rightPanel = document.getElementById('right-panel');
+      const tabInsp = document.getElementById('right-tab-inspector');
+      const tabAi = document.getElementById('right-tab-ai');
+      const inspContent = document.getElementById('inspector-content');
+      const aiContent = document.getElementById('ai-content');
+
+      function showRightTab(which) {
+        rightPanel.hidden = false;
+        const isAi = which === 'ai';
+        inspContent.hidden = isAi;
+        aiContent.hidden = !isAi;
+        tabInsp.setAttribute('aria-selected', String(!isAi));
+        tabAi.setAttribute('aria-selected', String(isAi));
+        tabInsp.className = !isAi ? 'inline-flex items-center gap-1.5 px-gutter-md py-1 rounded-sm bg-surface-container text-on-surface font-label text-label-md cursor-pointer' : 'inline-flex items-center gap-1.5 px-gutter-md py-1 rounded-sm text-on-surface-secondary hover:text-on-surface font-label text-label-md cursor-pointer';
+        tabAi.className = isAi ? 'inline-flex items-center gap-1.5 px-gutter-md py-1 rounded-sm bg-surface-container text-on-surface font-label text-label-md cursor-pointer' : 'inline-flex items-center gap-1.5 px-gutter-md py-1 rounded-sm text-on-surface-secondary hover:text-on-surface font-label text-label-md cursor-pointer';
+      }
+
+      tabInsp.addEventListener('click', () => showRightTab('inspector'));
+      tabAi.addEventListener('click', () => showRightTab('ai'));
+      document.getElementById('toggle-ai-btn').addEventListener('click', () => showRightTab('ai'));
+      document.getElementById('explain-file-btn').addEventListener('click', () => showRightTab('ai'));
+      document.getElementById('close-right-btn').addEventListener('click', () => { rightPanel.hidden = true; });
+      document.getElementById('toggle-left-btn').addEventListener('click', () => {
+        const left = document.getElementById('left-explorer');
+        left.hidden = !left.hidden;
+      });
+      document.getElementById('view-source-btn').addEventListener('click', () => {
+        const sp = document.getElementById('source-preview');
+        sp.hidden = !sp.hidden;
+      });
+
+      // Mode Switcher: 3D Universe vs Execution Flow
+      const modeUniverse = document.getElementById('mode-universe-btn');
+      const modeFlow = document.getElementById('mode-flow-btn');
+      const flowBar = document.getElementById('execution-flow-bar');
+
+      function updateFlowUI() {
+        document.getElementById('flow-step-counter').textContent = `Step ${flowStep + 1} / 6`;
+        document.getElementById('flow-step-desc').textContent = flowDescriptions[flowStep];
+        document.querySelectorAll('.flow-pill').forEach(p => {
+          const active = Number(p.dataset.step) === flowStep;
+          p.className = active
+            ? 'flow-pill px-gutter-sm py-1 rounded bg-primary-container border border-primary text-on-primary-container font-semibold whitespace-nowrap'
+            : 'flow-pill px-gutter-sm py-1 rounded bg-surface-container border border-outline text-on-surface-secondary whitespace-nowrap';
+        });
+      }
+
+      modeUniverse.addEventListener('click', () => {
+        executionMode = false;
+        flowBar.hidden = true;
+        modeUniverse.className = 'px-gutter-md py-1.5 rounded-full bg-surface-container border border-outline text-on-surface font-label text-label-md cursor-pointer';
+        modeFlow.className = 'px-gutter-md py-1.5 rounded-full text-on-surface-secondary hover:text-on-surface font-label text-label-md cursor-pointer';
+      });
+      modeFlow.addEventListener('click', () => {
+        executionMode = true;
+        flowBar.hidden = false;
+        updateFlowUI();
+        modeFlow.className = 'px-gutter-md py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md font-semibold cursor-pointer';
+        modeUniverse.className = 'px-gutter-md py-1.5 rounded-full text-on-surface-secondary hover:text-on-surface font-label text-label-md cursor-pointer';
+      });
+
+      document.getElementById('flow-prev-btn').addEventListener('click', () => { flowStep = (flowStep + 5) % 6; updateFlowUI(); });
+      document.getElementById('flow-next-btn').addEventListener('click', () => { flowStep = (flowStep + 1) % 6; updateFlowUI(); });
+      document.getElementById('flow-play-btn').addEventListener('click', () => {
+        flowPlaying = !flowPlaying;
+        document.getElementById('flow-play-icon').textContent = flowPlaying ? 'pause' : 'play_arrow';
+      });
+
+      // AI Chat Form
+      document.getElementById('ai-chat-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const inp = document.getElementById('ai-input');
+        const q = inp.value.trim();
+        if (!q) return;
+        const list = document.getElementById('ai-messages');
+        const u = document.createElement('div');
+        u.className = 'self-end max-w-[88%] rounded-lg bg-primary-container border border-primary/40 px-gutter-md py-gutter-sm';
+        u.innerHTML = `<p class="font-body text-body-sm text-on-primary-container"></p>`;
+        u.querySelector('p').textContent = q;
+        list.appendChild(u);
+        inp.value = '';
+        list.scrollTop = list.scrollHeight;
+      });
+    })();
+  </script>
+
+
+</body></html>
