@@ -36,14 +36,14 @@ function renderInline(line: string, keyPrefix: string): React.ReactNode[] {
   return parts.map((part, idx) => {
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
       return (
-        <strong key={`${keyPrefix}-b-${idx}`} className="font-semibold text-on-surface">
+        <strong key={`${keyPrefix}-b-${idx}`} className="font-semibold text-on-surface break-all">
           {part.slice(2, -2)}
         </strong>
       );
     }
     if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
       return (
-        <em key={`${keyPrefix}-i-${idx}`} className="italic text-on-surface">
+        <em key={`${keyPrefix}-i-${idx}`} className="italic text-on-surface break-words">
           {part.slice(1, -1)}
         </em>
       );
@@ -52,7 +52,7 @@ function renderInline(line: string, keyPrefix: string): React.ReactNode[] {
       return (
         <code
           key={`${keyPrefix}-c-${idx}`}
-          className="px-1 py-0.5 rounded bg-surface-secondary border border-outline font-mono text-[11px] text-secondary break-words"
+          className="px-1 py-0.5 rounded bg-surface-secondary border border-outline font-mono text-[11px] text-secondary break-all"
         >
           {part.slice(1, -1)}
         </code>

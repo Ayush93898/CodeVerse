@@ -74,7 +74,7 @@ export const RepositoryOverviewPanel: React.FC = () => {
       )}
 
       {/* AI / Static Project Summary */}
-      <div className="bg-surface-container border border-primary/30 rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+      <div className="bg-surface-container border border-primary/30 rounded-lg p-gutter-md flex flex-col gap-gutter-xs min-w-0 shrink-0">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-gutter-xs">
             <Sparkles className="w-4 h-4 text-on-primary-container" aria-hidden="true" />
