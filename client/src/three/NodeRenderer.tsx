@@ -57,14 +57,14 @@ const SingleNodeMesh: React.FC<SingleNodeProps> = ({
   const baseColor = useMemo(() => getClassificationColor(node.classification), [node.classification]);
   const color =
     impactHop === 0
-      ? '#8B5CF6'
+      ? '#2997FF'
       : impactHop === 1
-      ? '#4CD7F6'
-      : impactHop === 2
-      ? '#FBBF24'
-      : impactHop !== undefined
-      ? '#A78BFA'
-      : baseColor;
+        ? '#FF9F0A'
+        : impactHop === 2
+          ? '#FF9F0A'
+          : impactHop !== undefined
+            ? '#A77BFF'
+            : baseColor;
 
   const opacity =
     impactHop === undefined
@@ -72,10 +72,10 @@ const SingleNodeMesh: React.FC<SingleNodeProps> = ({
         ? 0.22
         : 0.96
       : impactHop <= 1
-      ? 0.98
-      : impactHop === 2
-      ? 0.82
-      : 0.65;
+        ? 0.98
+        : impactHop === 2
+          ? 0.82
+          : 0.65;
 
   const baseRadius =
     node.kind === 'root' ? 1.35 : node.kind === 'directory' ? 0.65 : 0.42 + Math.min(0.28, node.exportsCount * 0.04);
@@ -135,12 +135,12 @@ const SingleNodeMesh: React.FC<SingleNodeProps> = ({
             isSelected
               ? 0.9
               : isHovered
-              ? 0.7
-              : node.kind === 'root'
-              ? 0.55
-              : isIsolated
-              ? 0.14
-              : 0.28
+                ? 0.7
+                : node.kind === 'root'
+                  ? 0.55
+                  : isIsolated
+                    ? 0.14
+                    : 0.28
           }
           roughness={isIsolated ? 0.55 : 0.3}
           metalness={isIsolated ? 0.1 : 0.25}
@@ -153,7 +153,7 @@ const SingleNodeMesh: React.FC<SingleNodeProps> = ({
         <mesh ref={haloRef} rotation={[Math.PI / 2, 0, 0]}>
           <ringGeometry args={[baseRadius * 1.45, baseRadius * (isIsolated && !isSelected ? 1.56 : 1.65), 32]} />
           <meshBasicMaterial
-            color={isSelected ? '#F4F4FC' : isIsolated ? '#697287' : color}
+            color={isSelected ? '#EAF3FF' : isIsolated ? '#64728A' : color}
             side={THREE.DoubleSide}
             transparent
             opacity={isSelected ? 0.85 : isIsolated ? 0.32 : 0.45}
@@ -170,15 +170,14 @@ const SingleNodeMesh: React.FC<SingleNodeProps> = ({
         >
           <div
             ref={labelRef}
-            className={`px-1.5 py-0.5 rounded font-mono text-[10px] whitespace-nowrap select-none transition-opacity origin-top ${
-              isSelected
-                ? 'bg-surface-container/95 text-on-surface border border-primary/60'
-                : isDimmed
+            className={`px-1.5 py-0.5 rounded font-mono text-[10px] whitespace-nowrap select-none transition-opacity origin-top ${isSelected
+              ? 'bg-surface-container/95 text-on-surface border border-primary/60'
+              : isDimmed
                 ? 'text-on-surface-secondary/35'
                 : isIsolated
-                ? 'bg-surface-secondary/80 text-muted-text border border-dashed border-outline'
-                : 'bg-surface-secondary/75 text-on-surface-secondary border border-outline/60'
-            }`}
+                  ? 'bg-surface-secondary/80 text-muted-text border border-dashed border-outline'
+                  : 'bg-surface-secondary/75 text-on-surface-secondary border border-outline/60'
+              }`}
           >
             {node.label}
             {isIsolated && (isSelected || isHovered) ? ' (isolated)' : ''}
@@ -227,11 +226,11 @@ export const NodeRenderer: React.FC<NodeRendererProps> = ({
           (isCompactViewport
             ? node.kind === 'root' || isSelected || isHovered
             : showAllLabels ||
-              node.kind === 'root' ||
-              isSelected ||
-              isHovered ||
-              isNeighbor ||
-              (impactHop !== undefined && impactHop <= 2));
+            node.kind === 'root' ||
+            isSelected ||
+            isHovered ||
+            isNeighbor ||
+            (impactHop !== undefined && impactHop <= 2));
 
         return (
           <SingleNodeMesh

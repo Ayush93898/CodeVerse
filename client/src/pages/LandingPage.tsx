@@ -1,29 +1,105 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { Suspense, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import {
-  ArrowRight,
-  Bolt,
-  Box,
-  CheckCircle2,
-  Code2,
-  GitBranch,
-  GitFork,
-  Layers,
-  Menu,
-  Network,
-  Route,
-  Sparkles,
-  X,
-} from 'lucide-react';
-import { CodeVerseLogo, GitHubIcon } from '../components/common/CodeVerseLogo';
-import { HeroUniverseCanvas } from '../components/landing/HeroUniverseCanvas';
-import { MarqueeStrip } from '../components/landing/MarqueeStrip';
-import { ScrollReveal } from '../components/motion/ScrollReveal';
-import { CustomCursor } from '../components/motion/CustomCursor';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowRight, CheckCircle2, Code2, GitBranch, Menu, Sparkles, X, Zap } from 'lucide-react';
+import { CodeVerseLogo } from '../components/common/CodeVerseLogo';
+import { SignatureGraphPoster } from '../components/landing/SignatureGraphPoster';
+import { StorySection } from '../components/landing/StorySection';
+import { Button, Input, StatusBadge } from '../components/ui';
 import { api, ApiClientError } from '../services/api';
 import { isValidGitHubRepoUrl } from '../utils/graphColors';
 
+const LazySignatureGraph3D = React.lazy(
+  () => import('../components/landing/SignatureGraph3D')
+);
+
 const SAMPLE_REPO_URL = 'https://github.com/orbit-labs/commerce-platform';
+const EASE_APPLE = [0.22, 1, 0.36, 1] as const;
+
+const QUICK_REPOS = [
+  { label: 'expressjs/express', url: 'https://github.com/expressjs/express' },
+  { label: 'pmndrs/zustand', url: 'https://github.com/pmndrs/zustand' },
+  { label: 'Ayush93898/json-jungle', url: 'https://github.com/Ayush93898/json-jungle' },
+];
+
+type PreviewModuleKey = 'component' | 'route' | 'controller' | 'service' | 'model';
+
+const PREVIEW_MODULES: Record<
+  PreviewModuleKey,
+  {
+    file: string;
+    path: string;
+    role: string;
+    color: string;
+    loc: string;
+    imports: string;
+    exports: string;
+    desc: string;
+    symbols: string[];
+  }
+> = {
+  component: {
+    file: 'LoginForm.tsx',
+    path: 'src/components/LoginForm.tsx',
+    role: 'Component',
+    color: '#2997FF',
+    loc: '42',
+    imports: '2',
+    exports: '1',
+    desc: 'Submits user credentials to the API client and displays inline validation feedback.',
+    symbols: ['LoginForm', 'handleSubmit'],
+  },
+  route: {
+    file: 'auth.routes.ts',
+    path: 'src/routes/auth.routes.ts',
+    role: 'Route',
+    color: '#FF9F0A',
+    loc: '18',
+    imports: '2',
+    exports: '1',
+    desc: 'Registers POST /api/auth/login and delegates request handling to auth.controller.ts.',
+    symbols: ['authRouter', 'POST /login'],
+  },
+  controller: {
+    file: 'auth.controller.ts',
+    path: 'src/controllers/auth.controller.ts',
+    role: 'Controller',
+    color: '#A77BFF',
+    loc: '31',
+    imports: '2',
+    exports: '1',
+    desc: 'Validates incoming HTTP payloads, invokes authService, and formats responses.',
+    symbols: ['authController', 'login'],
+  },
+  service: {
+    file: 'auth.service.ts',
+    path: 'src/services/auth.service.ts',
+    role: 'Service',
+    color: '#2997FF',
+    loc: '54',
+    imports: '2',
+    exports: '2',
+    desc: 'Handles login verification against user.model.ts and issues tokens via token.util.ts.',
+    symbols: ['loginUser', 'authService'],
+  },
+  model: {
+    file: 'user.model.ts',
+    path: 'src/models/user.model.ts',
+    role: 'Model',
+    color: '#30D158',
+    loc: '28',
+    imports: '0',
+    exports: '2',
+    desc: 'Defines the User record schema and lookup helpers consumed by backend services.',
+    symbols: ['User', 'findByEmail'],
+  },
+};
+
+const IMPACT_ROWS = [
+  { path: 'src/controllers/auth.controller.ts', hop: 1, label: 'Hop 1 · Direct', line: 'line 6', tone: 'impacted' as const },
+  { path: 'src/routes/auth.routes.ts', hop: 2, label: 'Hop 2 · Indirect', line: 'line 4', tone: 'selected' as const },
+  { path: 'src/app.ts', hop: 3, label: 'Hop 3 · Transitive', line: 'line 12', tone: 'neutral' as const },
+];
 
 export const LandingPage: React.FC = () => {
   const navigate = useNavigate();
@@ -35,15 +111,25 @@ export const LandingPage: React.FC = () => {
   const [submitting, setSubmitting] = useState(false);
   const [launchingDemo, setLaunchingDemo] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [graphReady, setGraphReady] = useState(false);
+  const [activeModule, setActiveModule] = useState<PreviewModuleKey>('service');
+  const [impactDepth, setImpactDepth] = useState<1 | 2 | 3>(2);
+  const [activeInsight, setActiveInsight] = useState<0 | 1>(0);
+
+  // Lazy-mount the 3D scene after first paint so the input & headline are interactive immediately
+  useEffect(() => {
+    const id = window.setTimeout(() => setGraphReady(true), 120);
+    return () => window.clearTimeout(id);
+  }, []);
 
   useEffect(() => {
     if (!mobileNavOpen) return;
-    function onKeyDown(e: KeyboardEvent) {
+    const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setMobileNavOpen(false);
         mobileMenuBtnRef.current?.focus();
       }
-    }
+    };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [mobileNavOpen]);
@@ -74,11 +160,11 @@ export const LandingPage: React.FC = () => {
       const res = await api.analyzeRepository(trimmed);
       navigate(`/analysis/${res.analysisId}`);
     } catch (err) {
-      const msg =
+      setValidationError(
         err instanceof ApiClientError
           ? err.message
-          : 'Failed to start repository analysis. Please try again.';
-      setValidationError(msg);
+          : 'Failed to start repository analysis. Please try again.'
+      );
       setSubmitting(false);
     }
   }
@@ -91,749 +177,821 @@ export const LandingPage: React.FC = () => {
       const res = await api.startDemoAnalysis();
       navigate(`/explorer/${res.analysisId}`);
     } catch (err) {
-      const msg =
+      setValidationError(
         err instanceof ApiClientError
           ? err.message
-          : 'Unable to launch demo universe. Ensure the backend server is running.';
-      setValidationError(msg);
+          : 'Unable to launch demo universe. Ensure the backend server is running.'
+      );
       setLaunchingDemo(false);
     }
   }
 
-  function handleClear() {
-    setRepoUrl('');
-    setValidationError(null);
-    inputRef.current?.focus();
-  }
+  const activeInfo = PREVIEW_MODULES[activeModule];
+  const visibleImpactRows = IMPACT_ROWS.filter((r) => r.hop <= impactDepth);
+
+  const renderRepoForm = (idSuffix: string) => (
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      className="w-full max-w-[620px] flex flex-col gap-3"
+    >
+      <div className="flex flex-col sm:flex-row gap-2.5">
+        <label htmlFor={`repo-url-input${idSuffix}`} className="sr-only">
+          {idSuffix === '' ? 'GitHub Repository URL' : 'GitHub Repository URL (footer)'}
+        </label>
+        <div className="relative flex-1 flex items-center">
+          <Input
+            ref={idSuffix === '' ? inputRef : undefined}
+            id={`repo-url-input${idSuffix}`}
+            name="repositoryUrl"
+            type="url"
+            hasError={Boolean(validationError)}
+            value={repoUrl}
+            onChange={(e) => {
+              setRepoUrl(e.target.value);
+              if (validationError) setValidationError(null);
+            }}
+            placeholder="https://github.com/owner/repository"
+            className="font-mono w-full rounded-full pl-5 pr-11"
+          />
+          {repoUrl && (
+            <button
+              type="button"
+              onClick={() => {
+                setRepoUrl('');
+                setValidationError(null);
+                if (idSuffix === '') inputRef.current?.focus();
+              }}
+              aria-label="Clear repository URL"
+              className="absolute right-2.5 inline-flex items-center justify-center w-7 h-7 rounded-full text-ink-secondary hover:text-ink hover:bg-white/[0.12] transition-colors duration-150 cursor-pointer"
+            >
+              <X className="w-4 h-4" aria-hidden="true" />
+            </button>
+          )}
+        </div>
+        <Button
+          type="submit"
+          shape="pill"
+          size="lg"
+          loading={submitting}
+          className="shrink-0"
+        >
+          <span>{submitting ? 'Analyzing...' : 'Launch Analysis'}</span>
+          <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
+        </Button>
+      </div>
+
+      {validationError && idSuffix === '' && (
+        <div
+          role="alert"
+          className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-[12px] border border-[#FF453A]/40 bg-[#FF453A]/10 text-[#FF453A] text-[13px] text-left"
+        >
+          <span>{validationError}</span>
+          <button
+            type="button"
+            onClick={handleLaunchDemo}
+            className="underline font-medium shrink-0 cursor-pointer"
+          >
+            Use sample
+          </button>
+        </div>
+      )}
+
+      {idSuffix === '' && (
+        <div className="flex flex-wrap items-center justify-center gap-2 pt-0.5 text-[12px] text-ink-secondary">
+          <span>Try:</span>
+          {QUICK_REPOS.map((repo) => (
+            <button
+              key={repo.label}
+              type="button"
+              onClick={() => {
+                setRepoUrl(repo.url);
+                setValidationError(null);
+                inputRef.current?.focus();
+              }}
+              className="px-3 py-1 rounded-full border border-hairline bg-surface-dark hover:bg-white/[0.08] hover:border-[#2997FF]/60 hover:text-ink transition-all duration-150 font-mono text-[12px] cursor-pointer"
+            >
+              {repo.label}
+            </button>
+          ))}
+        </div>
+      )}
+    </form>
+  );
 
   return (
-    <div className="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col overflow-x-hidden relative">
-      <CustomCursor />
-
-      {/* Minimal Glassmorphic Navigation Bar */}
-      <header className="fixed top-4 left-0 right-0 z-50 px-4 md:px-6 pointer-events-none">
+    <div className="min-h-screen flex flex-col bg-bg text-ink">
+      {/* Glass Navigation */}
+      <header className="fixed top-0 left-0 right-0 z-50 cv-glass border-b border-hairline">
         <nav
           aria-label="Primary navigation"
-          className="max-w-6xl mx-auto pointer-events-auto flex items-center justify-between px-4 md:px-5 py-2.5 rounded-full glass-toolbar"
+          className="max-w-content mx-auto px-5 md:px-8 h-14 flex items-center justify-between"
         >
-          <a
-            href="#top"
-            className="inline-flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-full pr-2"
-          >
-            <CodeVerseLogo size={26} />
-            <span className="font-title text-title-lg text-on-surface tracking-tight">
+          <a href="#top" className="inline-flex items-center gap-2 rounded-[8px]">
+            <CodeVerseLogo size={22} />
+            <span className="text-[14px] font-semibold tracking-[-0.01em] text-ink">
               CodeVerse
             </span>
           </a>
 
-          <div className="hidden md:flex items-center gap-7">
-            <a
-              href="#preview"
-              className="font-label text-label-md text-on-surface-secondary hover:text-on-surface transition-colors duration-state-change"
-            >
-              Explore
+          <div className="hidden md:flex items-center gap-8 text-[13px] text-ink-secondary">
+            <a href="#story" className="hover:text-ink transition-colors duration-150">
+              Story
             </a>
-            <a
-              href="#how-it-works"
-              className="font-label text-label-md text-on-surface-secondary hover:text-on-surface transition-colors duration-state-change"
-            >
-              How It Works
+            <a href="#product" className="hover:text-ink transition-colors duration-150">
+              Product
             </a>
-            <a
-              href="#features"
-              className="font-label text-label-md text-on-surface-secondary hover:text-on-surface transition-colors duration-state-change"
-            >
-              Features
-            </a>
-            <a
-              href="#architecture"
-              className="font-label text-label-md text-on-surface-secondary hover:text-on-surface transition-colors duration-state-change"
-            >
-              Architecture
+            <a href="#insights" className="hover:text-ink transition-colors duration-150">
+              Insights
             </a>
           </div>
 
           <div className="flex items-center gap-2">
-            <a
-              href="https://github.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="CodeVerse on GitHub"
-              className="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container/80 border border-outline text-on-surface-secondary hover:text-on-surface hover:border-secondary transition-colors duration-state-change"
-            >
-              <GitHubIcon size={17} />
-            </a>
-            <button
+            <Button
               type="button"
+              shape="pill"
+              size="sm"
+              loading={launchingDemo}
               onClick={handleLaunchDemo}
-              disabled={launchingDemo}
-              data-cursor="cta"
-              className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-primary text-on-primary hover:bg-primary-hover hover:text-on-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-all duration-state-change font-label cursor-pointer disabled:opacity-60"
+              className="px-4"
             >
-              <span className="text-label-md font-semibold whitespace-nowrap">
-                {launchingDemo ? 'Loading...' : 'Launch Explorer'}
-              </span>
-            </button>
+              Try Demo
+            </Button>
             <button
               ref={mobileMenuBtnRef}
               type="button"
               onClick={() => setMobileNavOpen((v) => !v)}
               aria-label="Toggle navigation menu"
               aria-expanded={mobileNavOpen}
-              className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container border border-outline text-on-surface-secondary hover:text-on-surface"
+              className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-[8px] text-ink-secondary hover:text-ink"
             >
-              {mobileNavOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+              {mobileNavOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </nav>
 
-        {mobileNavOpen && (
-          <>
-            <div
-              data-testid="mobile-nav-backdrop"
-              onClick={() => setMobileNavOpen(false)}
-              className="md:hidden fixed inset-0 bg-surface/40 backdrop-blur-[1px] z-40 pointer-events-auto"
-              aria-hidden="true"
-            />
-            <div
-              role="dialog"
-              aria-label="Mobile navigation"
-              className="md:hidden relative z-50 max-w-6xl mx-auto mt-2 p-4 rounded-xl glass-panel pointer-events-auto flex flex-col gap-3"
-            >
-              <a
-                href="#preview"
+        <AnimatePresence>
+          {mobileNavOpen && (
+            <>
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.15 }}
+                data-testid="mobile-nav-backdrop"
                 onClick={() => setMobileNavOpen(false)}
-                className="font-label text-label-lg text-on-surface-secondary hover:text-on-surface py-1"
+                className="md:hidden fixed inset-0 top-14 bg-black/60 z-40"
+                aria-hidden="true"
+              />
+              <motion.div
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2, ease: EASE_APPLE }}
+                role="dialog"
+                aria-label="Mobile navigation"
+                className="md:hidden relative z-50 bg-surface-dark border-b border-hairline px-5 py-4 flex flex-col gap-1"
               >
-                Explore
-              </a>
-              <a
-                href="#how-it-works"
-                onClick={() => setMobileNavOpen(false)}
-                className="font-label text-label-lg text-on-surface-secondary hover:text-on-surface py-1"
-              >
-                How It Works
-              </a>
-              <a
-                href="#features"
-                onClick={() => setMobileNavOpen(false)}
-                className="font-label text-label-lg text-on-surface-secondary hover:text-on-surface py-1"
-              >
-                Features
-              </a>
-              <a
-                href="#architecture"
-                onClick={() => setMobileNavOpen(false)}
-                className="font-label text-label-lg text-on-surface-secondary hover:text-on-surface py-1"
-              >
-                Architecture
-              </a>
-            </div>
-          </>
-        )}
+                <a
+                  href="#story"
+                  onClick={() => setMobileNavOpen(false)}
+                  className="min-h-[44px] flex items-center text-[15px] text-ink"
+                >
+                  Story
+                </a>
+                <a
+                  href="#product"
+                  onClick={() => setMobileNavOpen(false)}
+                  className="min-h-[44px] flex items-center text-[15px] text-ink"
+                >
+                  Product
+                </a>
+                <a
+                  href="#insights"
+                  onClick={() => setMobileNavOpen(false)}
+                  className="min-h-[44px] flex items-center text-[15px] text-ink"
+                >
+                  Insights
+                </a>
+              </motion.div>
+            </>
+          )}
+        </AnimatePresence>
       </header>
 
       <main id="top" className="flex-1">
-        {/* A. CINEMATIC 3D HERO */}
-        <section className="relative min-h-[780px] md:min-h-screen flex flex-col items-center justify-center overflow-hidden px-4 md:px-6 pt-28 pb-20">
-          <div className="absolute inset-0 bg-mesh-hero pointer-events-none" aria-hidden="true" />
-          <HeroUniverseCanvas />
-          <div
-            className="absolute inset-0 bg-noise-overlay pointer-events-none"
-            aria-hidden="true"
-          />
-          <div
-            className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(8,10,18,0.28)_0%,rgba(8,10,18,0.72)_62%,rgba(8,10,18,0.96)_100%)] pointer-events-none"
-            aria-hidden="true"
-          />
-
-          <div className="relative z-10 max-w-4xl mx-auto w-full flex flex-col items-center text-center gap-6 md:gap-8">
-            <span
-              role="status"
-              className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-toolbar font-mono text-mono-xs text-on-surface-secondary"
+        {/* Scene 1: Hero — fits cleanly inside every desktop/laptop viewport */}
+        <section className="md:h-[100dvh] min-h-[680px] md:max-h-[960px] flex flex-col justify-between pt-20 md:pt-22 pb-5 px-5 md:px-8 max-w-content mx-auto w-full gap-4 md:gap-5">
+          <div className="flex flex-col items-center text-center shrink-0">
+            <motion.p
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: EASE_APPLE }}
+              className="text-[12px] font-medium text-[#7DA8FF] tracking-[0.08em] uppercase mb-3"
             >
-              <span className="w-2 h-2 rounded-full bg-secondary cv-pulse-ring" aria-hidden="true" />
-              <span>Understand Any Codebase. Explore Every Connection.</span>
-            </span>
+              JS · TS · Static AST · 3D Explorer
+            </motion.p>
 
-            <h1 className="font-display text-[40px] leading-[44px] sm:text-[56px] sm:leading-[60px] md:text-[72px] md:leading-[76px] tracking-[-0.03em] font-bold text-on-surface text-balance max-w-4xl">
-              Understand{' '}
-              <span className="bg-gradient-to-r from-primary via-on-surface to-secondary bg-clip-text text-transparent">
-                Before
+            <motion.h1
+              initial={{ opacity: 1, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: EASE_APPLE }}
+              className="text-[clamp(2.5rem,5.4vw,4.65rem)] leading-[1.04] tracking-[-0.035em] font-semibold text-ink max-w-[16ch]"
+            >
+              See how your code{' '}
+              <span className="font-editorial text-signature-gradient text-[1.12em] inline-block pr-1.5 pb-1">
+                connects.
               </span>
-              <br className="hidden sm:inline" /> You Change.
-            </h1>
+            </motion.h1>
 
-            <p className="font-body text-body-md md:text-body-lg text-on-surface-secondary text-pretty max-w-2xl leading-relaxed">
-              Explore unfamiliar codebases, understand their architecture, and discover the potential
-              impact of code changes — without cloning first.
-            </p>
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.08, ease: EASE_APPLE }}
+              className="text-[clamp(0.95rem,1.25vw,1.15rem)] leading-[1.5] text-ink-secondary mt-3 max-w-[52ch]"
+            >
+              Explore any public GitHub repository as a clear dependency graph before you change a
+              line.
+            </motion.p>
 
-            {/* Primary GitHub Repository URL Input */}
-            <div className="w-full max-w-2xl mt-2">
-              <form onSubmit={handleSubmit} className="flex flex-col gap-3" noValidate>
-                <div
-                  className={`flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-2 rounded-xl glass-panel transition-all duration-200 ${
-                    validationError
-                      ? 'border-error/80 shadow-[0_0_0_1px_rgba(239,68,68,0.4)]'
-                      : 'focus-within:border-primary/80 focus-within:shadow-[0_0_32px_-8px_rgba(139,92,246,0.55)]'
-                  }`}
-                >
-                  <div className="flex items-center flex-1 gap-2 px-2.5">
-                    <GitHubIcon size={20} className="text-on-surface-secondary shrink-0" />
-                    <label htmlFor="repo-url-input" className="sr-only">
-                      GitHub Repository URL
-                    </label>
-                    <input
-                      ref={inputRef}
-                      id="repo-url-input"
-                      name="repositoryUrl"
-                      type="url"
-                      value={repoUrl}
-                      onChange={(e) => {
-                        setRepoUrl(e.target.value);
-                        if (validationError) setValidationError(null);
-                      }}
-                      placeholder="https://github.com/owner/repository"
-                      className="w-full bg-transparent border-0 py-2 px-1 font-mono text-mono-sm md:text-mono-md text-on-surface placeholder:text-muted-text focus:ring-0 focus:outline-none"
-                    />
-                    {repoUrl && (
-                      <button
-                        type="button"
-                        onClick={handleClear}
-                        aria-label="Clear repository URL"
-                        className="inline-flex items-center justify-center w-7 h-7 rounded-md text-on-surface-secondary hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change"
-                      >
-                        <X className="w-4 h-4" aria-hidden="true" />
-                      </button>
-                    )}
-                  </div>
-                  <button
-                    id="launch-analysis-btn"
-                    type="submit"
-                    disabled={submitting}
-                    data-cursor="cta"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-primary text-on-primary hover:bg-primary-hover hover:text-on-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-all duration-state-change cursor-pointer font-label shrink-0 disabled:opacity-60 shadow-[0_8px_24px_-6px_rgba(139,92,246,0.5)]"
-                  >
-                    <span className="text-label-lg font-semibold">
-                      {submitting ? 'Scanning Repository...' : 'Launch Analysis'}
-                    </span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </button>
-                </div>
+            {/* Usable from frame 1 */}
+            <div className="mt-5 w-full flex justify-center">{renderRepoForm('')}</div>
+          </div>
 
-                {validationError && (
-                  <div
-                    role="alert"
-                    className="flex items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-error-container/90 border border-error/40 text-on-error-container text-left"
-                  >
-                    <span className="font-body text-body-sm">{validationError}</span>
+          {/* Framed 3D Architecture Stage — flex-fitted to always stay inside the viewport */}
+          <div className="relative h-[280px] sm:h-[320px] md:h-auto md:flex-1 md:min-h-[240px] md:max-h-[400px] w-full rounded-[24px] bg-[#0B0D12] border border-white/[0.12] overflow-hidden shadow-[0_24px_80px_-32px_rgba(41,151,255,0.22)]">
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background:
+                  'radial-gradient(ellipse 65% 58% at 50% 50%, rgba(41, 151, 255, 0.12) 0%, rgba(158, 112, 255, 0.06) 45%, transparent 78%)',
+              }}
+              aria-hidden="true"
+            />
+            <Suspense fallback={<SignatureGraphPoster beat={1} />}>
+              {graphReady ? <LazySignatureGraph3D /> : <SignatureGraphPoster beat={1} />}
+            </Suspense>
+            <div className="absolute bottom-3 left-4 hidden sm:flex items-center gap-4 text-[12px] text-ink-secondary pointer-events-none">
+              <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#52B8FF]" />Frontend</span>
+              <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#2984FF]" />Routes</span>
+              <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#9E70FF]" />Services</span>
+              <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#30D16B]" />Models</span>
+              <span className="inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#B2BCD0]" />Utils</span>
+            </div>
+            <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full cv-glass border border-hairline text-[12px] text-ink-secondary">
+              Illustrative
+            </span>
+          </div>
+        </section>
+
+        {/* Scene 2: The Story (the ONLY pinned section on desktop) */}
+        <StorySection />
+
+        {/* Scene 3: The Real Product (interactive previews, one per row, 0.96 -> 1) */}
+        <section
+          id="product"
+          className="py-24 md:py-36 px-5 md:px-8 border-t border-hairline max-w-content mx-auto w-full"
+        >
+          <div className="mb-16 md:mb-24 max-w-[52ch]">
+            <p className="text-[13px] font-medium text-link mb-3">Product</p>
+            <h2 className="type-h2 text-ink">Built for real repositories.</h2>
+          </div>
+
+          <div className="flex flex-col gap-24 md:gap-32">
+            {/* Row 1: Interactive Explorer Preview */}
+            <motion.article
+              initial={{ opacity: 0, scale: 0.96, y: 24 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.8, ease: EASE_APPLE }}
+              className="flex flex-col gap-6"
+            >
+              <div className="rounded-[24px] bg-surface-dark border border-hairline overflow-hidden">
+                <div className="px-6 py-4 border-b border-hairline flex flex-wrap items-center justify-between gap-4">
+                  <span className="font-mono text-[13px] text-ink truncate">
+                    orbit-labs / commerce-platform
+                  </span>
+                  <div className="flex items-center gap-3 shrink-0">
+                    <StatusBadge tone="neutral">DEMO DATA</StatusBadge>
                     <button
                       type="button"
                       onClick={handleLaunchDemo}
-                      className="font-mono text-mono-xs underline hover:text-on-surface shrink-0 cursor-pointer"
+                      className="inline-flex items-center gap-1 text-[13px] font-medium text-link hover:underline cursor-pointer"
                     >
-                      Use sample
+                      <span>Open Explorer</span>
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
                   </div>
-                )}
-
-                <div className="flex flex-wrap items-center justify-center sm:justify-between text-center gap-2 px-1">
-                  <span className="font-label text-label-md text-muted-text">
-                    Public repositories only · JS &amp; TS AST analysis
-                  </span>
-                  <button
-                    type="button"
-                    onClick={handleLaunchDemo}
-                    className="inline-flex items-center gap-1.5 font-mono text-mono-sm text-secondary hover:text-on-surface transition-colors duration-state-change cursor-pointer"
-                  >
-                    <Bolt className="w-4 h-4" aria-hidden="true" />
-                    <span>Try demo: orbit-labs/commerce-platform</span>
-                  </button>
                 </div>
-              </form>
-            </div>
-
-            {/* Semantic Universe Legend */}
-            <div className="flex flex-wrap items-center justify-center gap-5 pt-2 text-on-surface-secondary">
-              <div className="inline-flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-node-module" aria-hidden="true" />
-                <span className="font-mono text-mono-xs">Core Modules</span>
-              </div>
-              <div className="inline-flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-node-component" aria-hidden="true" />
-                <span className="font-mono text-mono-xs">Frontend</span>
-              </div>
-              <div className="inline-flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-node-backend" aria-hidden="true" />
-                <span className="font-mono text-mono-xs">Backend APIs</span>
-              </div>
-              <div className="inline-flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-node-database" aria-hidden="true" />
-                <span className="font-mono text-mono-xs">Models &amp; Data</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* B. USEFUL MARQUEE */}
-        <MarqueeStrip />
-
-        {/* C. PROBLEM / SOLUTION EDITORIAL CONTRAST */}
-        <section className="py-20 px-4 md:px-6 bg-surface border-b border-outline-variant">
-          <div className="max-w-6xl mx-auto">
-            <ScrollReveal>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="rounded-xl border border-outline-variant bg-surface-secondary/70 p-7 flex flex-col gap-4">
-                  <span className="font-mono text-mono-xs text-muted-text uppercase tracking-wider">
-                    Before CodeVerse
-                  </span>
-                  <h2 className="font-display text-headline-md text-on-surface">
-                    Blindly Grepping Unfamiliar Folders
-                  </h2>
-                  <p className="font-body text-body-md text-on-surface-secondary leading-relaxed">
-                    Cloning a repo, hunting for entry points, guessing which service a route calls,
-                    and hoping a refactor doesn&apos;t silently break downstream consumers.
-                  </p>
-                </div>
-                <div className="rounded-xl border border-primary/40 bg-surface-container/80 p-7 flex flex-col gap-4 shadow-[0_12px_40px_-20px_rgba(139,92,246,0.45)]">
-                  <span className="font-mono text-mono-xs text-secondary uppercase tracking-wider">
-                    With CodeVerse
-                  </span>
-                  <h2 className="font-display text-headline-md text-on-surface">
-                    Verified Architectural Intelligence in Seconds
-                  </h2>
-                  <p className="font-body text-body-md text-on-surface-secondary leading-relaxed">
-                    Real TypeScript Compiler AST parsing maps every import, export, and reverse
-                    dependent hop into a spatial 3D universe with grounded AI explanations.
-                  </p>
-                </div>
-              </div>
-            </ScrollReveal>
-          </div>
-        </section>
-
-        {/* D. HOW IT WORKS */}
-        <section
-          id="how-it-works"
-          className="py-20 px-4 md:px-6 border-b border-outline-variant bg-surface-secondary"
-        >
-          <div className="max-w-6xl mx-auto flex flex-col gap-10">
-            <ScrollReveal className="flex flex-col gap-3 max-w-2xl">
-              <span className="font-mono text-mono-xs text-secondary uppercase tracking-wider">
-                Workflow
-              </span>
-              <h2 className="font-display text-display-md-mobile md:text-display-md text-on-surface">
-                Three Steps Into Any Repository
-              </h2>
-              <p className="font-body text-body-md text-on-surface-secondary">
-                From a raw GitHub URL to an interactive architectural universe in seconds.
-              </p>
-            </ScrollReveal>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-              <ScrollReveal delay={0.05}>
-                <article className="bg-surface-container border border-outline hover:border-primary/50 transition-colors rounded-xl p-6 flex flex-col gap-4 h-full">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-mono-md text-on-primary-container tabular-nums">
-                      01
+                <div className="grid grid-cols-1 md:grid-cols-12">
+                  {/* Interactive File Tree */}
+                  <div className="md:col-span-3 p-4 border-b md:border-b-0 md:border-r border-hairline flex flex-col gap-1">
+                    <span className="text-ink-secondary font-medium text-[12px] px-2.5 pb-1.5">
+                      Files
                     </span>
-                    <div className="w-10 h-10 rounded-lg bg-surface-container-high border border-outline flex items-center justify-center text-secondary">
-                      <GitBranch className="w-5 h-5" aria-hidden="true" />
-                    </div>
-                  </div>
-                  <h3 className="font-headline text-headline-sm text-on-surface">
-                    Paste Repository
-                  </h3>
-                  <p className="font-body text-body-sm text-on-surface-secondary leading-relaxed">
-                    Drop any public JavaScript or TypeScript GitHub URL. CodeVerse fetches the
-                    tree and resolves `package.json` exports without cloning locally.
-                  </p>
-                </article>
-              </ScrollReveal>
-
-              <ScrollReveal delay={0.12}>
-                <article className="bg-surface-container border border-outline hover:border-primary/50 transition-colors rounded-xl p-6 flex flex-col gap-4 h-full">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-mono-md text-on-primary-container tabular-nums">
-                      02
-                    </span>
-                    <div className="w-10 h-10 rounded-lg bg-surface-container-high border border-outline flex items-center justify-center text-primary">
-                      <Network className="w-5 h-5" aria-hidden="true" />
-                    </div>
-                  </div>
-                  <h3 className="font-headline text-headline-sm text-on-surface">
-                    Discover Architecture
-                  </h3>
-                  <p className="font-body text-body-sm text-on-surface-secondary leading-relaxed">
-                    Watch entry points, routes, services, and models organize into spatial 3D
-                    clusters connected by AST-verified import and call edges.
-                  </p>
-                </article>
-              </ScrollReveal>
-
-              <ScrollReveal delay={0.19}>
-                <article className="bg-surface-container border border-outline hover:border-primary/50 transition-colors rounded-xl p-6 flex flex-col gap-4 h-full">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-mono-md text-on-primary-container tabular-nums">
-                      03
-                    </span>
-                    <div className="w-10 h-10 rounded-lg bg-surface-container-high border border-outline flex items-center justify-center text-secondary">
-                      <Sparkles className="w-5 h-5" aria-hidden="true" />
-                    </div>
-                  </div>
-                  <h3 className="font-headline text-headline-sm text-on-surface">
-                    Trace Impact &amp; Ask AI
-                  </h3>
-                  <p className="font-body text-body-sm text-on-surface-secondary leading-relaxed">
-                    Run transitive Change Impact analysis across reverse hops and ask Groq-powered
-                    CodeVerse AI with clickable file citations.
-                  </p>
-                </article>
-              </ScrollReveal>
-            </div>
-          </div>
-        </section>
-
-        {/* E. INTERACTIVE ARCHITECTURE PREVIEW */}
-        <section
-          id="preview"
-          className="py-20 px-4 md:px-6 bg-surface border-b border-outline-variant"
-        >
-          <div className="max-w-6xl mx-auto flex flex-col gap-8">
-            <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-              <div className="flex flex-col gap-2">
-                <span className="font-mono text-mono-xs text-secondary uppercase tracking-wider">
-                  3D Explorer Preview · Sample Fixture
-                </span>
-                <h2 className="font-display text-display-md-mobile md:text-display-md text-on-surface">
-                  Inside orbit-labs/commerce-platform
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={handleLaunchDemo}
-                data-cursor="cta"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary-hover hover:text-on-primary-hover transition-colors font-label text-label-md font-semibold cursor-pointer shrink-0"
-              >
-                <span>Open Interactive Demo</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </button>
-            </ScrollReveal>
-
-            <ScrollReveal delay={0.08}>
-              <div className="rounded-xl border border-outline bg-surface-container overflow-hidden shadow-[0_24px_60px_-24px_rgba(0,0,0,0.85)]">
-                <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-outline bg-surface-secondary">
-                  <div className="flex items-center gap-2.5">
-                    <CodeVerseLogo size={20} />
-                    <span className="font-mono text-mono-xs text-on-surface">
-                      Explore / orbit-labs/commerce-platform
-                    </span>
-                    <span className="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-mono text-mono-xs whitespace-nowrap shrink-0">
-                      DEMO DATA
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-4 font-mono text-mono-xs text-on-surface-secondary">
-                    <span>14 source files</span>
-                    <span>AST verified</span>
-                    <span>4 clusters</span>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[340px]">
-                  <div className="lg:col-span-3 border-b lg:border-b-0 lg:border-r border-outline p-4 flex flex-col gap-2 bg-surface-secondary">
-                    <span className="font-mono text-mono-xs text-muted-text uppercase tracking-wider">
-                      Explorer
-                    </span>
-                    <div className="flex flex-col gap-1.5 font-mono text-mono-xs">
-                      <div className="text-on-surface-secondary">src/</div>
-                      <div className="pl-3 text-secondary">components/LoginForm.tsx</div>
-                      <div className="pl-3 text-warning">routes/auth.routes.ts</div>
-                      <div className="pl-3 text-node-backend">controllers/auth.controller.ts</div>
-                      <div className="pl-3 px-2 py-1 rounded bg-primary-container text-on-primary-container">
-                        services/auth.service.ts
-                      </div>
-                      <div className="pl-3 text-success">models/user.model.ts</div>
-                    </div>
+                    {(Object.keys(PREVIEW_MODULES) as PreviewModuleKey[]).map((key) => {
+                      const mod = PREVIEW_MODULES[key];
+                      const selected = activeModule === key;
+                      return (
+                        <button
+                          key={key}
+                          type="button"
+                          onClick={() => setActiveModule(key)}
+                          className={`relative flex items-center gap-2 px-2.5 py-2 rounded-[8px] text-left font-mono text-[12px] transition-colors cursor-pointer ${
+                            selected ? 'text-ink' : 'text-ink-secondary hover:text-ink'
+                          }`}
+                        >
+                          {selected && (
+                            <motion.span
+                              layoutId="product-preview-active"
+                              transition={{ duration: 0.2, ease: EASE_APPLE }}
+                              className="absolute inset-0 rounded-[8px] bg-white/[0.08]"
+                              aria-hidden="true"
+                            />
+                          )}
+                          <span
+                            className="relative w-2 h-2 rounded-full shrink-0"
+                            style={{ backgroundColor: mod.color }}
+                          />
+                          <span className="relative truncate">{mod.file}</span>
+                        </button>
+                      );
+                    })}
                   </div>
 
-                  <div className="lg:col-span-6 relative bg-surface bg-spatial-grid flex items-center justify-center p-6 overflow-hidden">
+                  {/* Live Highlighting Dependency Preview */}
+                  <div className="md:col-span-6 p-6 flex items-center justify-center min-h-[280px] bg-bg">
                     <svg
-                      viewBox="0 0 520 280"
+                      viewBox="0 0 540 280"
                       className="w-full max-w-lg h-auto"
                       role="img"
-                      aria-label="Interactive dependency preview connecting LoginForm, auth routes, controller, service, and user model"
+                      aria-label="Interactive demo dependency graph"
                     >
-                      <line x1="110" y1="120" x2="260" y2="145" stroke="#4CD7F6" strokeOpacity="0.45" strokeWidth="1.5" />
-                      <line x1="135" y1="220" x2="260" y2="145" stroke="#FBBF24" strokeOpacity="0.45" strokeWidth="1.5" />
-                      <line x1="260" y1="145" x2="395" y2="105" stroke="#8B5CF6" strokeOpacity="0.7" strokeWidth="2" />
-                      <line x1="260" y1="145" x2="380" y2="225" stroke="#36D399" strokeOpacity="0.65" strokeWidth="1.8" />
-                      <circle cx="260" cy="145" r="24" fill="#8B5CF6" fillOpacity="0.16" />
-                      <circle cx="260" cy="145" r="14" fill="#8B5CF6" stroke="#F4F4FC" strokeWidth="2" />
-                      <text x="260" y="190" textAnchor="middle" fill="#F4F4FC" fontFamily="JetBrains Mono" fontSize="11">
-                        auth.service.ts
-                      </text>
-                      <circle cx="110" cy="120" r="10" fill="#4CD7F6" />
-                      <text x="110" y="102" textAnchor="middle" fill="#A0A6B8" fontFamily="JetBrains Mono" fontSize="10">
-                        LoginForm.tsx
-                      </text>
-                      <circle cx="135" cy="220" r="9" fill="#FBBF24" />
-                      <text x="135" y="242" textAnchor="middle" fill="#A0A6B8" fontFamily="JetBrains Mono" fontSize="10">
-                        auth.routes.ts
-                      </text>
-                      <circle cx="395" cy="105" r="11" fill="#3B82F6" />
-                      <text x="395" y="88" textAnchor="middle" fill="#A0A6B8" fontFamily="JetBrains Mono" fontSize="10">
-                        auth.controller.ts
-                      </text>
-                      <circle cx="380" cy="225" r="10" fill="#36D399" />
-                      <text x="380" y="248" textAnchor="middle" fill="#A0A6B8" fontFamily="JetBrains Mono" fontSize="10">
-                        user.model.ts
-                      </text>
+                      <line x1="100" y1="105" x2="270" y2="140" stroke={activeModule === 'component' || activeModule === 'service' ? '#2997FF' : 'rgba(255,255,255,0.14)'} strokeWidth={activeModule === 'component' ? 2 : 1.2} />
+                      <line x1="120" y1="215" x2="270" y2="140" stroke={activeModule === 'route' || activeModule === 'service' ? '#FF9F0A' : 'rgba(255,255,255,0.14)'} strokeWidth={activeModule === 'route' ? 2 : 1.2} />
+                      <line x1="270" y1="140" x2="425" y2="95" stroke={activeModule === 'controller' || activeModule === 'service' ? '#A77BFF' : 'rgba(255,255,255,0.14)'} strokeWidth={activeModule === 'controller' ? 2 : 1.2} />
+                      <line x1="270" y1="140" x2="405" y2="215" stroke={activeModule === 'model' || activeModule === 'service' ? '#30D158' : 'rgba(255,255,255,0.14)'} strokeWidth={activeModule === 'model' ? 2 : 1.2} />
+
+                      {[
+                        { key: 'service' as const, x: 270, y: 140, r: 14, labelY: 178 },
+                        { key: 'component' as const, x: 100, y: 105, r: 10, labelY: 84 },
+                        { key: 'route' as const, x: 120, y: 215, r: 10, labelY: 242 },
+                        { key: 'controller' as const, x: 425, y: 95, r: 11, labelY: 74 },
+                        { key: 'model' as const, x: 405, y: 215, r: 10, labelY: 242 },
+                      ].map((n) => {
+                        const mod = PREVIEW_MODULES[n.key];
+                        const selected = activeModule === n.key;
+                        return (
+                          <g key={n.key} onClick={() => setActiveModule(n.key)} className="cursor-pointer">
+                            {selected && <circle cx={n.x} cy={n.y} r={n.r + 12} fill={mod.color} fillOpacity="0.18" />}
+                            <circle
+                              cx={n.x}
+                              cy={n.y}
+                              r={n.r}
+                              fill={mod.color}
+                              stroke={selected ? '#F5F5F7' : '#000000'}
+                              strokeWidth={selected ? 2 : 1.5}
+                            />
+                            <text
+                              x={n.x}
+                              y={n.labelY}
+                              textAnchor="middle"
+                              fill={selected ? '#F5F5F7' : '#A1A1A6'}
+                              fontFamily="JetBrains Mono, monospace"
+                              fontSize={selected ? '12' : '11'}
+                            >
+                              {mod.file}
+                            </text>
+                          </g>
+                        );
+                      })}
                     </svg>
                   </div>
 
-                  <div className="lg:col-span-3 flex flex-col gap-3 p-4 border-t lg:border-t-0 lg:border-l border-outline bg-surface-secondary">
-                    <span className="font-mono text-mono-xs text-secondary uppercase tracking-wider">
-                      AI Insight
-                    </span>
-                    <p className="font-mono text-mono-sm text-on-surface">auth.service.ts</p>
-                    <p className="font-body text-body-sm text-on-surface-secondary text-pretty">
-                      Handles authentication business logic, validates credentials against
-                      user.model.ts, and issues JWT tokens.
-                    </p>
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      <span className="px-2 py-0.5 rounded bg-surface-container border border-outline font-mono text-mono-xs text-on-surface">
-                        loginUser()
+                  {/* Animated Inspector Panel */}
+                  <div className="md:col-span-3 p-6 border-t md:border-t-0 md:border-l border-hairline flex flex-col justify-between gap-4">
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={activeModule}
+                        initial={{ opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -6 }}
+                        transition={{ duration: 0.18, ease: EASE_APPLE }}
+                        className="flex flex-col gap-3"
+                      >
+                        <span className="text-[12px] font-medium" style={{ color: activeInfo.color }}>
+                          {activeInfo.role}
+                        </span>
+                        <p className="text-[15px] font-semibold text-ink font-mono">
+                          {activeInfo.file}
+                        </p>
+                        <div className="grid grid-cols-3 gap-2 py-2.5 border-y border-hairline text-center text-[12px]">
+                          <div>
+                            <div className="font-semibold text-ink tabular-nums">{activeInfo.loc}</div>
+                            <div className="text-ink-secondary">LOC</div>
+                          </div>
+                          <div>
+                            <div className="font-semibold text-ink tabular-nums">{activeInfo.imports}</div>
+                            <div className="text-ink-secondary">In</div>
+                          </div>
+                          <div>
+                            <div className="font-semibold text-ink tabular-nums">{activeInfo.exports}</div>
+                            <div className="text-ink-secondary">Out</div>
+                          </div>
+                        </div>
+                        <p className="text-[13px] text-ink-secondary leading-[1.5]">
+                          {activeInfo.desc}
+                        </p>
+                      </motion.div>
+                    </AnimatePresence>
+                    <button
+                      type="button"
+                      onClick={handleLaunchDemo}
+                      className="inline-flex items-center gap-1 text-left text-[13px] font-medium text-link hover:underline cursor-pointer"
+                    >
+                      <span>Inspect in 3D</span>
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <h3 className="type-h3 text-ink">Explorer</h3>
+                <p className="type-body text-ink-secondary">
+                  File tree on the left, interactive 3D graph in the centre, details on the right.
+                </p>
+              </div>
+            </motion.article>
+
+            {/* Row 2: Interactive Change Impact Preview */}
+            <motion.article
+              initial={{ opacity: 0, scale: 0.96, y: 24 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.8, ease: EASE_APPLE }}
+              className="flex flex-col gap-6"
+            >
+              <div className="rounded-[24px] bg-surface-dark border border-hairline overflow-hidden">
+                <div className="px-6 py-4 border-b border-hairline flex flex-wrap items-center justify-between gap-4">
+                  <span className="font-mono text-[13px] text-ink truncate">
+                    src/services/auth.service.ts
+                  </span>
+                  <div className="flex items-center gap-2 shrink-0" role="group" aria-label="Hop depth">
+                    {([1, 2, 3] as const).map((d) => (
+                      <button
+                        key={d}
+                        type="button"
+                        onClick={() => setImpactDepth(d)}
+                        className={`px-3 py-1 rounded-full text-[12px] font-medium transition-colors cursor-pointer ${
+                          impactDepth === d
+                            ? 'bg-[#FF9F0A]/20 text-[#FF9F0A] border border-[#FF9F0A]/40'
+                            : 'text-ink-secondary border border-hairline hover:text-ink'
+                        }`}
+                      >
+                        {d} {d === 1 ? 'Hop' : 'Hops'}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="divide-y divide-hairline">
+                  <AnimatePresence initial={false}>
+                    {visibleImpactRows.map((row) => (
+                      <motion.div
+                        key={row.path}
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -6 }}
+                        transition={{ duration: 0.2, ease: EASE_APPLE }}
+                        className="px-6 py-5 flex flex-wrap items-center justify-between gap-4"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <span className="font-mono text-[13px] text-ink truncate">{row.path}</span>
+                          <span className="font-mono text-[12px] text-ink-secondary hidden sm:inline">
+                            {row.line}
+                          </span>
+                        </div>
+                        <StatusBadge tone={row.tone}>{row.label}</StatusBadge>
+                      </motion.div>
+                    ))}
+                  </AnimatePresence>
+                </div>
+              </div>
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <h3 className="type-h3 text-ink">Change impact</h3>
+                <p className="type-body text-ink-secondary">
+                  Trace direct and indirect dependents with source line evidence before refactoring.
+                </p>
+              </div>
+            </motion.article>
+
+            {/* Row 3: AST & Dependency View */}
+            <motion.article
+              initial={{ opacity: 0, scale: 0.96, y: 24 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.8, ease: EASE_APPLE }}
+              className="flex flex-col gap-6"
+            >
+              <div className="rounded-[24px] bg-surface-dark border border-hairline p-6 md:p-10 grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                  <p className="text-[12px] text-ink-secondary mb-3">Exported symbols</p>
+                  <div className="flex flex-wrap gap-2">
+                    {['loginUser()', 'authService'].map((sym) => (
+                      <span
+                        key={sym}
+                        className="px-3 py-1.5 rounded-[8px] border border-hairline bg-bg font-mono text-[13px] text-ink"
+                      >
+                        {sym}
                       </span>
-                      <span className="px-2 py-0.5 rounded bg-surface-container border border-outline font-mono text-mono-xs text-on-surface">
-                        authService
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <p className="text-[12px] text-ink-secondary mb-3">Verified outgoing edges</p>
+                  <div className="flex flex-col gap-2 font-mono text-[13px]">
+                    <span className="text-ink">
+                      <span className="text-[#30D158]">IMPORTS</span> → src/models/user.model.ts
+                    </span>
+                    <span className="text-ink">
+                      <span className="text-[#2997FF]">IMPORTS</span> → src/utils/token.util.ts
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <h3 className="type-h3 text-ink">AST &amp; dependencies</h3>
+                <p className="type-body text-ink-secondary">
+                  Extracted statically using the TypeScript Compiler API, never guessed.
+                </p>
+              </div>
+            </motion.article>
+          </div>
+        </section>
+
+        {/* Scene 4: Insights — the ONLY light section (#F5F5F7) */}
+        <section id="insights" className="bg-bg-light text-ink-light py-24 md:py-36 px-5 md:px-8">
+          <div className="max-w-content mx-auto">
+            <div className="mb-14 max-w-[52ch]">
+              <p className="text-[13px] font-medium text-link-light mb-3">Insights</p>
+              <h2 className="type-h2 text-ink-light">Grounded in real code.</h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+              {/* Large tile — interactive grounded Q&A showcase (zero dead space) */}
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.8, ease: EASE_APPLE }}
+                className="md:col-span-7 rounded-[24px] bg-surface-light border border-hairline-light p-8 md:p-10 flex flex-col justify-between gap-7 shadow-[0_12px_40px_-28px_rgba(0,0,0,0.18)]"
+              >
+                <div>
+                  <div className="inline-flex items-center gap-2.5 mb-5">
+                    <span className="inline-flex items-center justify-center w-9 h-9 rounded-[10px] bg-[#0066CC]/10 text-[#0066CC]">
+                      <Sparkles className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+                    </span>
+                    <span className="text-[13px] font-semibold text-[#0066CC]">
+                      Groq AI · Grounded Retrieval
+                    </span>
+                  </div>
+                  <h3 className="type-h3 text-ink-light max-w-[26ch]">
+                    Entry-point-aware answers with validated file references.
+                  </h3>
+                  <p className="type-body text-ink-secondary-light mt-3">
+                    Ask how authentication works, what a module exports, or why files are impacted.
+                    Every file chip links straight to the analyzed graph node.
+                  </p>
+                </div>
+
+                {/* Interactive sample prompt switcher + live grounded answer card */}
+                <div className="flex flex-col gap-3">
+                  <div className="flex flex-wrap gap-2" role="tablist" aria-label="Sample AI questions">
+                    {[
+                      'Where does login enter?',
+                      'What depends on auth.service.ts?',
+                    ].map((q, i) => {
+                      const active = activeInsight === i;
+                      return (
+                        <button
+                          key={q}
+                          role="tab"
+                          aria-selected={active}
+                          type="button"
+                          onClick={() => setActiveInsight(i as 0 | 1)}
+                          className={`px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-all duration-150 cursor-pointer border ${
+                            active
+                              ? 'bg-[#1D1D1F] text-white border-[#1D1D1F]'
+                              : 'bg-bg-light text-ink-secondary-light border-hairline-light hover:border-black/25 hover:text-ink-light'
+                          }`}
+                        >
+                          {q}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="rounded-[16px] bg-bg-light border border-hairline-light p-5 flex flex-col gap-3.5">
+                    <AnimatePresence mode="wait">
+                      {activeInsight === 0 ? (
+                        <motion.div
+                          key="q0"
+                          initial={{ opacity: 0, y: 6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -6 }}
+                          transition={{ duration: 0.2, ease: EASE_APPLE }}
+                          className="flex flex-col gap-3"
+                        >
+                          <p className="text-[14px] font-semibold text-ink-light">
+                            “Where does login enter the backend?”
+                          </p>
+                          <p className="text-[14px] text-ink-secondary-light leading-[1.6]">
+                            Requests enter through{' '}
+                            <span className="font-mono text-[12px] text-ink-light bg-surface-light border border-hairline-light px-1.5 py-0.5 rounded">
+                              auth.routes.ts
+                            </span>
+                            , pass into{' '}
+                            <span className="font-mono text-[12px] text-ink-light bg-surface-light border border-hairline-light px-1.5 py-0.5 rounded">
+                              auth.controller.ts
+                            </span>
+                            , and reach{' '}
+                            <span className="font-mono text-[12px] text-[#0066CC] bg-[#0066CC]/[0.07] border border-[#0066CC]/25 px-1.5 py-0.5 rounded">
+                              auth.service.ts
+                            </span>
+                            .
+                          </p>
+                        </motion.div>
+                      ) : (
+                        <motion.div
+                          key="q1"
+                          initial={{ opacity: 0, y: 6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -6 }}
+                          transition={{ duration: 0.2, ease: EASE_APPLE }}
+                          className="flex flex-col gap-3"
+                        >
+                          <p className="text-[14px] font-semibold text-ink-light">
+                            “What depends on auth.service.ts?”
+                          </p>
+                          <p className="text-[14px] text-ink-secondary-light leading-[1.6]">
+                            Reverse BFS finds{' '}
+                            <span className="font-mono text-[12px] text-[#B45309] bg-[#FF9F0A]/10 border border-[#FF9F0A]/30 px-1.5 py-0.5 rounded">
+                              auth.controller.ts
+                            </span>{' '}
+                            at Hop 1 and{' '}
+                            <span className="font-mono text-[12px] text-[#0066CC] bg-[#0066CC]/[0.07] border border-[#0066CC]/25 px-1.5 py-0.5 rounded">
+                              auth.routes.ts
+                            </span>{' '}
+                            at Hop 2.
+                          </p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+
+                    <div className="pt-3 border-t border-hairline-light flex items-center justify-between gap-2 text-[12px] text-ink-secondary-light">
+                      <span className="inline-flex items-center gap-1.5 text-[#1A7F37] font-medium">
+                        <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+                        Validated against graph nodes
+                      </span>
+                      <span className="font-mono text-[11px] text-ink-secondary-light">
+                        Illustrative
                       </span>
                     </div>
                   </div>
                 </div>
+              </motion.div>
+
+              {/* Small stacked tiles with tinted icon badges & crisp hover elevation */}
+              <div className="md:col-span-5 flex flex-col gap-5">
+                {[
+                  {
+                    icon: Code2,
+                    iconWrap: 'bg-[#0066CC]/10 text-[#0066CC]',
+                    title: 'TypeScript Compiler API',
+                    body: 'Parses JS, TS, JSX, and TSX modules, path aliases, and package.json exports.',
+                    meta: 'JS · TS · JSX · TSX',
+                  },
+                  {
+                    icon: GitBranch,
+                    iconWrap: 'bg-[#FF9F0A]/15 text-[#B45309]',
+                    title: 'Reverse-BFS impact engine',
+                    body: 'Finds shortest-hop direct and transitive dependents while handling cycles safely.',
+                    meta: 'Cycle-safe · Shortest hop',
+                  },
+                  {
+                    icon: Zap,
+                    iconWrap: 'bg-[#1A7F37]/10 text-[#1A7F37]',
+                    title: 'Zero-clone ingestion',
+                    body: 'Fetches public GitHub repositories directly over the API without local setup.',
+                    meta: 'Public GitHub API',
+                  },
+                ].map((tile, idx) => {
+                  const Icon = tile.icon;
+                  return (
+                    <motion.div
+                      key={tile.title}
+                      initial={{ opacity: 0, y: 24 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ duration: 0.8, delay: (idx + 1) * 0.07, ease: EASE_APPLE }}
+                      className="flex-1 rounded-[24px] bg-surface-light border border-hairline-light p-6 flex flex-col justify-between gap-4 transition-all duration-200 hover:-translate-y-[2px] hover:border-black/20 hover:shadow-[0_14px_34px_-18px_rgba(0,0,0,0.16)]"
+                    >
+                      <div>
+                        <span className={`inline-flex items-center justify-center w-9 h-9 rounded-[10px] mb-3.5 ${tile.iconWrap}`}>
+                          <Icon className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+                        </span>
+                        <h3 className="text-[18px] font-bold tracking-[-0.015em] text-ink-light">
+                          {tile.title}
+                        </h3>
+                        <p className="text-[14px] leading-[1.55] text-ink-secondary-light mt-1.5">
+                          {tile.body}
+                        </p>
+                      </div>
+                      <span className="font-mono text-[12px] text-ink-secondary-light/90">
+                        {tile.meta}
+                      </span>
+                    </motion.div>
+                  );
+                })}
               </div>
-            </ScrollReveal>
-          </div>
-        </section>
-
-        {/* F. CHANGE IMPACT & ARCHITECTURE SHOWCASE */}
-        <section
-          id="architecture"
-          className="py-20 px-4 md:px-6 bg-surface-secondary border-b border-outline-variant"
-        >
-          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <ScrollReveal className="lg:col-span-6 flex flex-col gap-4">
-              <span className="font-mono text-mono-xs text-secondary uppercase tracking-wider">
-                Transitive Change Impact
-              </span>
-              <h2 className="font-display text-display-md-mobile md:text-display-md text-on-surface">
-                See Every Ripple Before You Refactor
-              </h2>
-              <p className="font-body text-body-md text-on-surface-secondary leading-relaxed">
-                Select any module to run reverse-BFS dependency traversal across direct (Hop 1),
-                second-hop, and third-hop dependents—backed by exact AST import lines and evidence.
-              </p>
-              <ul className="flex flex-col gap-2.5 pt-2 text-body-sm text-on-surface-secondary">
-                <li className="inline-flex items-center gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-secondary shrink-0" aria-hidden="true" />
-                  <span>Resolves relative paths, TypeScript aliases, and package `exports`</span>
-                </li>
-                <li className="inline-flex items-center gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-secondary shrink-0" aria-hidden="true" />
-                  <span>Distinguishes production dependents from test and example files</span>
-                </li>
-                <li className="inline-flex items-center gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-secondary shrink-0" aria-hidden="true" />
-                  <span>Highlights affected nodes and edges directly in the 3D universe</span>
-                </li>
-              </ul>
-            </ScrollReveal>
-
-            <ScrollReveal delay={0.1} className="lg:col-span-6">
-              <div className="rounded-xl border border-outline bg-surface-container p-5 flex flex-col gap-4 overflow-hidden">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-outline pb-3">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <GitFork className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
-                    <span className="font-mono text-mono-xs text-on-surface truncate">
-                      Target: src/services/groqService.ts
-                    </span>
-                  </div>
-                  <span className="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-mono text-[11px] whitespace-nowrap shrink-0">
-                    Reverse BFS · 3 Hops
-                  </span>
-                </div>
-                <div className="grid grid-cols-3 gap-2.5 text-center">
-                  <div className="rounded-lg bg-surface-secondary border border-outline p-3">
-                    <div className="font-display text-headline-sm text-secondary">1</div>
-                    <div className="font-mono text-mono-xs text-muted-text">Hop 1 Direct</div>
-                  </div>
-                  <div className="rounded-lg bg-surface-secondary border border-outline p-3">
-                    <div className="font-display text-headline-sm text-warning">1</div>
-                    <div className="font-mono text-mono-xs text-muted-text">Hop 2 Indirect</div>
-                  </div>
-                  <div className="rounded-lg bg-surface-secondary border border-outline p-3">
-                    <div className="font-display text-headline-sm text-primary">2</div>
-                    <div className="font-mono text-mono-xs text-muted-text">Hop 3+</div>
-                  </div>
-                </div>
-                <div className="flex flex-col gap-2 font-mono text-mono-xs">
-                  <div className="flex items-center justify-between gap-3 px-3 py-2 rounded-lg bg-surface-secondary border border-secondary/40">
-                    <span className="text-on-surface truncate min-w-0">
-                      server/src/routes/aiRoutes.ts
-                    </span>
-                    <span className="text-secondary whitespace-nowrap shrink-0">
-                      H1 · IMPORTS (L8)
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between gap-3 px-3 py-2 rounded-lg bg-surface-secondary border border-warning/40">
-                    <span className="text-on-surface truncate min-w-0">
-                      server/src/app.ts
-                    </span>
-                    <span className="text-warning whitespace-nowrap shrink-0">
-                      H2 · IMPORTS (L4)
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </ScrollReveal>
-          </div>
-        </section>
-
-        {/* G. CAPABILITIES & CODEVERSE AI SHOWCASE */}
-        <section id="features" className="py-20 px-4 md:px-6 bg-surface border-b border-outline-variant">
-          <div className="max-w-6xl mx-auto flex flex-col gap-10">
-            <ScrollReveal className="flex flex-col gap-3 max-w-2xl">
-              <span className="font-mono text-mono-xs text-secondary uppercase tracking-wider">
-                Capabilities
-              </span>
-              <h2 className="font-display text-display-md-mobile md:text-display-md text-on-surface">
-                Engineered for Spatial Code Comprehension
-              </h2>
-            </ScrollReveal>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[
-                {
-                  icon: Box,
-                  accent: 'text-primary',
-                  title: 'Interactive 3D Architecture',
-                  desc: 'Orbit, zoom, and inspect repository-aware clusters without forcing every codebase into a single template.',
-                },
-                {
-                  icon: GitFork,
-                  accent: 'text-secondary',
-                  title: 'Dependency Explorer',
-                  desc: 'Select any file node to illuminate incoming and outgoing edges with relationship badges and source lines.',
-                },
-                {
-                  icon: Route,
-                  accent: 'text-warning',
-                  title: 'Execution Flow Visualization',
-                  desc: 'Step through statically inferred request lifecycles from UI components to routes, services, and models.',
-                },
-                {
-                  icon: Sparkles,
-                  accent: 'text-secondary',
-                  title: 'Grounded AI Assistant',
-                  desc: 'Context-aware Q&A powered by Groq with validated clickable file chips that focus the 3D camera.',
-                },
-                {
-                  icon: Code2,
-                  accent: 'text-primary',
-                  title: 'File & Source Intelligence',
-                  desc: 'Inspect exported symbols, LOC, classification, and syntax-readable source code in an integrated inspector.',
-                },
-                {
-                  icon: Layers,
-                  accent: 'text-success',
-                  title: 'Guided Architecture Tour',
-                  desc: 'Walk through key entry points and architectural hubs step by step when onboarding onto a new project.',
-                },
-              ].map((feat, idx) => {
-                const Icon = feat.icon;
-                return (
-                  <ScrollReveal key={feat.title} delay={idx * 0.04}>
-                    <article className="bg-surface-container border border-outline hover:border-primary/45 transition-colors rounded-xl p-6 flex flex-col gap-3 h-full">
-                      <Icon className={`w-5 h-5 ${feat.accent}`} aria-hidden="true" />
-                      <h3 className="font-headline text-headline-sm text-on-surface">
-                        {feat.title}
-                      </h3>
-                      <p className="font-body text-body-sm text-on-surface-secondary leading-relaxed">
-                        {feat.desc}
-                      </p>
-                    </article>
-                  </ScrollReveal>
-                );
-              })}
             </div>
           </div>
         </section>
 
-        {/* H. FINAL CTA */}
-        <section className="py-24 px-4 md:px-6 bg-surface-secondary text-center relative overflow-hidden">
-          <div className="absolute inset-0 bg-mesh-hero opacity-60 pointer-events-none" aria-hidden="true" />
-          <ScrollReveal className="relative z-10 max-w-2xl mx-auto flex flex-col items-center gap-6">
-            <h2 className="font-display text-display-md-mobile md:text-display-md text-on-surface text-balance">
-              Stop Guessing How Code Works.
-            </h2>
-            <p className="font-body text-body-lg text-on-surface-secondary">
-              Understand any public JavaScript or TypeScript repository before you clone.
+        {/* Scene 5: Final CTA & quiet footer */}
+        <section className="relative py-28 md:py-36 px-5 md:px-8 overflow-hidden border-t border-hairline">
+          <div className="absolute inset-0 cta-signature-glow pointer-events-none" aria-hidden="true" />
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.7, ease: EASE_APPLE }}
+            className="relative z-10 max-w-content mx-auto flex flex-col items-center text-center"
+          >
+            <p className="text-[12px] font-medium tracking-[0.08em] uppercase text-[#7DA8FF] mb-5">
+              Zero Clone · Free to Explore
             </p>
-            <button
-              type="button"
-              data-cursor="cta"
-              onClick={() => {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                setTimeout(() => inputRef.current?.focus(), 350);
-              }}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-primary text-on-primary hover:bg-primary-hover hover:text-on-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors font-label cursor-pointer shadow-[0_8px_28px_-6px_rgba(139,92,246,0.55)]"
-            >
-              <span className="text-label-lg font-semibold">Explore Your First Repository</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
-          </ScrollReveal>
+            <h2 className="type-h2 text-ink max-w-[16ch]">
+              Ready to see your codebase{' '}
+              <span className="font-editorial text-signature-gradient text-[1.12em] inline-block pr-1.5 pb-1">
+                clearly?
+              </span>
+            </h2>
+            <p className="type-lead text-ink-secondary mt-5 max-w-[54ch]">
+              Paste a public GitHub URL and launch the Explorer in seconds.
+            </p>
+            <div className="mt-8 w-full flex justify-center">{renderRepoForm('-footer')}</div>
+
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13px] text-ink-secondary">
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#30D158]" aria-hidden="true" />
+                TypeScript AST
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#30D158]" aria-hidden="true" />
+                Reverse-BFS Impact
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#30D158]" aria-hidden="true" />
+                Grounded Groq AI
+              </span>
+              <button
+                type="button"
+                onClick={handleLaunchDemo}
+                className="inline-flex items-center gap-1 text-link hover:underline cursor-pointer font-medium"
+              >
+                <span>Or try the demo</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          </motion.div>
         </section>
       </main>
 
-      {/* I. FOOTER */}
-      <footer className="border-t border-outline bg-surface py-10 px-4 md:px-6">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-2.5">
-            <CodeVerseLogo size={20} />
-            <span className="font-title text-title-md text-on-surface">CodeVerse</span>
-            <span className="text-muted-text">·</span>
-            <span className="font-body text-body-sm text-on-surface-secondary">
-              3D AI-Powered Codebase Explorer
-            </span>
+      <footer className="border-t border-hairline py-10 px-5 md:px-8">
+        <div className="max-w-content mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-ink-secondary">
+          <div className="flex items-center gap-2">
+            <CodeVerseLogo size={18} />
+            <span className="text-ink font-medium">CodeVerse</span>
+            <span>· © 2026</span>
           </div>
           <div className="flex items-center gap-6">
-            <a
-              href="#how-it-works"
-              className="font-label text-label-md text-on-surface-secondary hover:text-on-surface"
-            >
-              How It Works
+            <a href="#story" className="hover:text-ink transition-colors duration-150">
+              Story
             </a>
-            <a
-              href="#features"
-              className="font-label text-label-md text-on-surface-secondary hover:text-on-surface"
-            >
-              Features
+            <a href="#product" className="hover:text-ink transition-colors duration-150">
+              Product
             </a>
-            <a
-              href="#architecture"
-              className="font-label text-label-md text-on-surface-secondary hover:text-on-surface"
-            >
-              Architecture
+            <a href="#insights" className="hover:text-ink transition-colors duration-150">
+              Insights
             </a>
             <button
               type="button"
               onClick={handleLaunchDemo}
-              className="font-label text-label-md text-on-surface-secondary hover:text-on-surface cursor-pointer"
+              className="hover:text-ink transition-colors duration-150 cursor-pointer"
             >
-              Demo Explorer
+              Demo
             </button>
           </div>
-          <p className="font-body text-body-sm text-muted-text">© 2026 CodeVerse</p>
         </div>
       </footer>
     </div>

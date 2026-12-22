@@ -62,7 +62,7 @@ export const ParticleEffects: React.FC<ParticleEffectsProps> = ({
           }}
         >
           <sphereGeometry args={[0.16, 10, 10]} />
-          <meshBasicMaterial color="#4CD7F6" />
+          <meshBasicMaterial color="#2997FF" />
         </mesh>
       ))}
     </group>

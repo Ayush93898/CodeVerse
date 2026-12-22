@@ -2,31 +2,28 @@ import React from 'react';
 
 interface CodeVerseLogoProps {
   size?: number;
+  variant?: 'dark' | 'light';
 }
 
-export const CodeVerseLogo: React.FC<CodeVerseLogoProps> = ({ size = 28 }) => (
-  <svg width={size} height={size} viewBox="0 0 28 28" fill="none" aria-hidden="true">
-    <circle cx="14" cy="14" r="12" stroke="#242B3B" strokeWidth="1.2" />
-    <path
-      d="M14 5L21.5 10.5L18.5 20H9.5L6.5 10.5L14 5Z"
-      stroke="#8B5CF6"
-      strokeWidth="1.4"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M14 14L21.5 10.5M14 14L9.5 20M14 14L6.5 10.5"
-      stroke="#4CD7F6"
-      strokeWidth="1.2"
-      strokeLinecap="round"
-    />
-    <circle cx="14" cy="14" r="2.6" fill="#4CD7F6" />
-    <circle cx="14" cy="5" r="2" fill="#8B5CF6" />
-    <circle cx="21.5" cy="10.5" r="1.8" fill="#4CD7F6" />
-    <circle cx="18.5" cy="20" r="1.8" fill="#8B5CF6" />
-    <circle cx="9.5" cy="20" r="1.8" fill="#36D399" />
-    <circle cx="6.5" cy="10.5" r="1.8" fill="#FBBF24" />
-  </svg>
-);
+export const CodeVerseLogo: React.FC<CodeVerseLogoProps> = ({
+  size = 26,
+  variant = 'dark',
+}) => {
+  const stroke = variant === 'light' ? '#151922' : '#F5F6F8';
+  const subtle = variant === 'light' ? 'rgba(21,25,34,0.16)' : 'rgba(245,246,248,0.20)';
+  return (
+    <svg width={size} height={size} viewBox="0 0 28 28" fill="none" aria-hidden="true">
+      <rect x="1.25" y="1.25" width="25.5" height="25.5" rx="7" stroke={subtle} strokeWidth="1.25" />
+      <path
+        d="M14 6.5L21 10.6V17.4L14 21.5L7 17.4V10.6L14 6.5Z"
+        stroke={stroke}
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+      />
+      <circle cx="14" cy="14" r="2.7" fill="#4169FF" />
+    </svg>
+  );
+};
 
 export const GitHubIcon: React.FC<{ size?: number; className?: string }> = ({
   size = 18,

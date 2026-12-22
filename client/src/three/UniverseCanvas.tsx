@@ -124,7 +124,7 @@ export const UniverseCanvas: React.FC<UniverseCanvasProps> = ({ graph }) => {
   const effectiveSelectedId =
     visualizationMode === 'flow' && activeFlow
       ? activeFlow.steps[Math.min(flowStepIndex, activeFlow.steps.length - 1)]?.nodeId ||
-        selectedNodeId
+      selectedNodeId
       : selectedNodeId;
 
   const neighborIds = useMemo(() => {
@@ -155,54 +155,54 @@ export const UniverseCanvas: React.FC<UniverseCanvasProps> = ({ graph }) => {
         onPointerMissed={() => selectNode(null, false)}
         className="w-full h-full cursor-grab active:cursor-grabbing"
       >
-      <color attach="background" args={['#080A12']} />
-      <fog attach="fog" args={['#080A12', 45, 130]} />
+      <color attach="background" args={['#000000']} />
+      <fog attach="fog" args={['#000000', 48, 130]} />
 
-      <ambientLight intensity={0.55} />
-      <directionalLight position={[18, 28, 16]} intensity={1.1} color="#F4F4FC" />
-      <pointLight position={[0, 0, 0]} intensity={1.8} distance={45} color="#8B5CF6" />
-      <pointLight position={[-15, 10, 15]} intensity={0.9} distance={45} color="#4CD7F6" />
+      <ambientLight intensity={0.6} />
+      <directionalLight position={[18, 28, 16]} intensity={1.1} color="#F5F5F7" />
+      <pointLight position={[0, 0, 0]} intensity={1.2} distance={48} color="#2997FF" />
+      <pointLight position={[-15, 10, 15]} intensity={0.6} distance={45} color="#A77BFF" />
 
-      <Stars radius={95} depth={55} count={480} factor={1.45} saturation={0.08} fade speed={0.18} />
-      <gridHelper args={[60, 20, '#242B3B', '#141926']} position={[0, -9, 0]} />
+      <Stars radius={95} depth={55} count={180} factor={1.0} saturation={0} fade speed={0} />
+      <gridHelper args={[60, 20, '#2A2A2D', '#161617']} position={[0, -9, 0]} />
 
-      <EdgeRenderer
-        edges={graph.edges}
-        positions={layout.positions}
-        visibleNodeIds={visibleNodeIds}
-        selectedNodeId={effectiveSelectedId}
-        flowEdgePairs={visualizationMode === 'impact' ? impactEdgePairs : flowEdgePairs}
-        showConnections={showConnections}
-        onBudgetInfo={setEdgeBudget}
-      />
+        <EdgeRenderer
+          edges={graph.edges}
+          positions={layout.positions}
+          visibleNodeIds={visibleNodeIds}
+          selectedNodeId={effectiveSelectedId}
+          flowEdgePairs={visualizationMode === 'impact' ? impactEdgePairs : flowEdgePairs}
+          showConnections={showConnections}
+          onBudgetInfo={setEdgeBudget}
+        />
 
-      <ParticleEffects
-        edges={graph.edges}
-        positions={layout.positions}
-        selectedNodeId={effectiveSelectedId}
-        flowEdgePairs={visualizationMode === 'impact' ? impactEdgePairs : flowEdgePairs}
-      />
+        <ParticleEffects
+          edges={graph.edges}
+          positions={layout.positions}
+          selectedNodeId={effectiveSelectedId}
+          flowEdgePairs={visualizationMode === 'impact' ? impactEdgePairs : flowEdgePairs}
+        />
 
-      <NodeRenderer
-        nodes={visibleNodes}
-        positions={layout.positions}
-        selectedNodeId={effectiveSelectedId}
-        hoveredNodeId={hoveredNodeId}
-        neighborIds={neighborIds}
-        flowNodeIds={flowNodeIds}
-        isolatedNodeIds={layout.isolatedNodeIds}
-        impactHopMap={impactHopMap}
-        showLabels={showLabels}
-        onSelect={(id) => selectNode(id, true)}
-        onHover={setHoveredNode}
-      />
+        <NodeRenderer
+          nodes={visibleNodes}
+          positions={layout.positions}
+          selectedNodeId={effectiveSelectedId}
+          hoveredNodeId={hoveredNodeId}
+          neighborIds={neighborIds}
+          flowNodeIds={flowNodeIds}
+          isolatedNodeIds={layout.isolatedNodeIds}
+          impactHopMap={impactHopMap}
+          showLabels={showLabels}
+          onSelect={(id) => selectNode(id, true)}
+          onHover={setHoveredNode}
+        />
 
-      <CameraController
-        targetPosition={targetPos}
-        focusTrigger={focusRequestCounter + (activeCluster ? 1 : 0) + (visualizationMode === 'flow' ? flowStepIndex + 1 : 0)}
-        resetTrigger={cameraResetCounter}
-        zoomDelta={cameraZoomDelta}
-      />
+        <CameraController
+          targetPosition={targetPos}
+          focusTrigger={focusRequestCounter + (activeCluster ? 1 : 0) + (visualizationMode === 'flow' ? flowStepIndex + 1 : 0)}
+          resetTrigger={cameraResetCounter}
+          zoomDelta={cameraZoomDelta}
+        />
       </Canvas>
       {edgeBudget.hidden > 0 && showConnections && (
         <div

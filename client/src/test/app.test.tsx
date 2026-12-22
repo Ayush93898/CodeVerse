@@ -25,12 +25,12 @@ describe('LandingPage', () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/Understand Before You Change\./i);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/See how your code connects\./i);
 
-    const input = screen.getByLabelText(/GitHub Repository URL/i);
+    const input = screen.getAllByLabelText(/GitHub Repository URL/i)[0];
     fireEvent.change(input, { target: { value: 'https://invalid-site.com/foo/bar' } });
 
-    const submitBtn = screen.getByRole('button', { name: /Launch Analysis/i });
+    const submitBtn = screen.getAllByRole('button', { name: /Launch Analysis/i })[0];
     fireEvent.click(submitBtn);
 
     expect(
@@ -395,7 +395,7 @@ describe('Phase 2 Onboarding, Architecture Tour, Impact Panel & Mobile Sheet', (
       outgoingDependencies: [],
     });
 
-    render(<MobileInspectorSheet onOpenAi={() => {}} />);
+    render(<MobileInspectorSheet onOpenAi={() => { }} />);
     fireEvent.click(screen.getByRole('tab', { name: /source/i }));
     expect(screen.getByText('export function loginUser() {}')).toBeInTheDocument();
 
@@ -423,7 +423,7 @@ describe('Phase 2 Onboarding, Architecture Tour, Impact Panel & Mobile Sheet', (
     expect(container.querySelector('strong')).toHaveTextContent('bold');
   });
 
-  it('dismisses mobile landing navigation drawer on backdrop click and Escape key', () => {
+  it('dismisses mobile landing navigation drawer on backdrop click and Escape key', async () => {
     render(
       <MemoryRouter>
         <LandingPage />
@@ -439,7 +439,9 @@ describe('Phase 2 Onboarding, Architecture Tour, Impact Panel & Mobile Sheet', (
 
     fireEvent.click(screen.getByTestId('mobile-nav-backdrop'));
     expect(toggleBtn).toHaveAttribute('aria-expanded', 'false');
-    expect(screen.queryByRole('dialog', { name: /Mobile navigation/i })).not.toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog', { name: /Mobile navigation/i })).not.toBeInTheDocument();
+    });
 
     fireEvent.click(toggleBtn);
     expect(screen.getByRole('dialog', { name: /Mobile navigation/i })).toBeInTheDocument();

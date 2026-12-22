@@ -126,12 +126,12 @@ export const EdgeRenderer: React.FC<EdgeRendererProps> = ({
         (edge.source === selectedNodeId || edge.target === selectedNodeId);
 
       const color = isFlowEdge
-        ? '#4CD7F6'
+        ? '#FF9F0A'
         : isRelated
-        ? '#8B5CF6'
+        ? '#2997FF'
         : edge.type === 'CONTAINS'
-        ? '#2F3A54'
-        : '#4A5678';
+        ? '#2A2A2E'
+        : '#3E424B';
 
       const lineWidth = isFlowEdge ? 2.4 : isRelated ? 1.8 : edge.type === 'CONTAINS' ? 0.7 : 1.0;
       const opacity = isFlowEdge

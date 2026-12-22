@@ -1,31 +1,50 @@
 :root {
-  /* Base surfaces */
-  --cv-bg: #080A12;
-  --cv-bg-elevated: #0D111B;
-  --cv-surface: #131927;
-  --cv-surface-elevated: #192132;
-  --cv-border: #242B3B;
-  --cv-border-muted: #1B2230;
+  /* Core Dark Palette (Default) */
+  --bg: #000000;
+  --surface: #161617;
+  --surface-raised: #1D1D1F;
+  --text: #F5F5F7;
+  --text-secondary: #A1A1A6;
+  --link: #2997FF;
+  --hairline: rgba(255, 255, 255, 0.12);
 
-  /* Typography */
-  --cv-text-primary: #F4F4FC;
-  --cv-text-secondary: #A0A6B8;
-  --cv-text-muted: #697287;
+  /* Light Section Palette */
+  --bg-light: #F5F5F7;
+  --surface-light: #FFFFFF;
+  --text-light: #1D1D1F;
+  --text-secondary-light: #6E6E73;
+  --link-light: #0066CC;
+  --hairline-light: rgba(0, 0, 0, 0.12);
 
-  /* Brand accents */
-  --cv-violet: #8B5CF6;
-  --cv-cyan: #4CD7F6;
+  /* Primary Action & Signature Gradient */
+  --primary: #0071E3;
+  --primary-hover: #0077ED;
+  --gradient-start: #2997FF;
+  --gradient-end: #A77BFF;
 
-  /* Semantic graph colors */
-  --cv-node-root: #8B5CF6;
-  --cv-node-frontend: #4CD7F6;
-  --cv-node-backend: #3B82F6;
-  --cv-node-model: #36D399;
-  --cv-node-route: #FBBF24;
-  --cv-node-utility: #9299AC;
+  /* Graph Semantics (never rely on colour alone) */
+  --graph-selected: #2997FF;
+  --graph-impacted: #FF9F0A;
+  --graph-success: #30D158;
+  --graph-error: #FF453A;
 
-  /* Glassmorphism */
-  --cv-glass-bg: rgba(13, 17, 27, 0.74);
-  --cv-glass-bg-elevated: rgba(19, 25, 39, 0.82);
-  --cv-glass-border: rgba(36, 43, 59, 0.85);
+  /* Glass (nav and floating graph panels ONLY) */
+  --glass-bg: rgba(22, 22, 23, 0.72);
+  --glass-blur: 20px;
+
+  /* Radii */
+  --radius-control: 8px;
+  --radius-panel: 12px;
+  --radius-card: 24px;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --ease-standard: ease-out;
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-panel: 250ms;
+  --duration-reveal: 800ms;
+
+  /* Layout */
+  --max-width: 1200px;
 }

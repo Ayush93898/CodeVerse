@@ -23,6 +23,14 @@ export const AnalysisPage: React.FC = () => {
   const [graphPreview, setGraphPreview] = useState<CodebaseGraph | null>(null);
   const [fetchError, setFetchError] = useState<string | null>(null);
   const [retrying, setRetrying] = useState(false);
+  const [serverWaking, setServerWaking] = useState(false);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      if (!statusData && !fetchError) setServerWaking(true);
+    }, 3000);
+    return () => window.clearTimeout(timer);
+  }, [statusData, fetchError]);
 
   useEffect(() => {
     if (!id) return;
@@ -91,10 +99,9 @@ export const AnalysisPage: React.FC = () => {
     statusData?.stages.filter((s) => s.status === 'done').length ?? 0;
 
   return (
-    <div className="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col relative overflow-x-hidden">
-      <div className="absolute inset-0 bg-mesh-hero opacity-65 pointer-events-none" aria-hidden="true" />
+    <div className="bg-bg text-ink font-sans antialiased min-h-screen flex flex-col relative overflow-x-hidden">
       {/* Compact Top Navigation */}
-      <header className="relative z-10 border-b border-outline glass-toolbar px-gutter-lg md:px-page-margin py-gutter-md">
+      <header className="relative z-10 border-b border-hairline cv-glass px-gutter-lg md:px-page-margin py-gutter-md">
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
           <Link to="/" className="inline-flex items-center gap-gutter-sm">
             <CodeVerseLogo size={24} />
@@ -114,7 +121,7 @@ export const AnalysisPage: React.FC = () => {
       <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-gutter-lg md:px-page-margin py-gutter-2xl">
         <div className="w-full max-w-4xl flex flex-col gap-gutter-xl">
           {/* Repository Header Card */}
-          <section className="glass-panel rounded-xl p-gutter-xl flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+          <section className="bg-surface-dark border border-hairline rounded-[12px] p-gutter-xl flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
             <div className="flex items-center gap-gutter-lg">
               <div className="w-12 h-12 rounded-lg bg-surface-container border border-outline flex items-center justify-center shrink-0">
                 <GitHubIcon size={24} className="text-on-surface" />
@@ -207,7 +214,16 @@ export const AnalysisPage: React.FC = () => {
 
           {/* Scanning State */}
           {!isFailed && !isComplete && (
-            <section className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+            <>
+              {serverWaking && !statusData && (
+                <div
+                  role="status"
+                  className="rounded-[12px] border border-hairline bg-surface-dark px-5 py-3 text-[13px] text-ink-secondary"
+                >
+                  The server is waking up — this can take a moment on free hosting.
+                </div>
+              )}
+              <section className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
               <div className="lg:col-span-5 bg-surface-container border border-outline rounded-lg p-gutter-xl flex flex-col items-center justify-between gap-gutter-lg">
                 <div className="w-full flex items-center justify-between">
                   <span className="font-mono text-mono-xs text-on-surface-secondary uppercase tracking-wider">
@@ -344,6 +360,7 @@ export const AnalysisPage: React.FC = () => {
                 )}
               </div>
             </section>
+            </>
           )}
 
           {/* Complete State */}

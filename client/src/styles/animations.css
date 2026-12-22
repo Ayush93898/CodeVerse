@@ -1,43 +1,7 @@
-@keyframes cv-marquee {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.cv-marquee-track {
-  display: flex;
-  width: max-content;
-  animation: cv-marquee 34s linear infinite;
-  will-change: transform;
-}
-
-.cv-marquee:hover .cv-marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes cv-pulse-ring {
-  0%,
-  100% {
-    opacity: 0.45;
-    transform: scale(0.98);
-  }
-  50% {
-    opacity: 0.9;
-    transform: scale(1.03);
-  }
-}
-
-.cv-pulse-ring {
-  animation: cv-pulse-ring 3.2s ease-in-out infinite;
-}
-
+/* Minimal motion helpers — transform and opacity only */
 @media (prefers-reduced-motion: reduce) {
-  .cv-marquee-track,
-  .cv-pulse-ring {
+  .animate-spin,
+  .animate-pulse {
     animation: none !important;
-    transform: none !important;
   }
 }

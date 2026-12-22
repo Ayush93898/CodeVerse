@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { Suspense, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   AlertCircle,
@@ -27,10 +27,13 @@ import { ArchitectureTourBar } from '../components/explorer/ArchitectureTourBar'
 import { MobileInspectorSheet } from '../components/explorer/MobileInspectorSheet';
 import { AiAssistantPanel } from '../components/assistant/AiAssistantPanel';
 import { ExecutionFlowBar } from '../components/explorer/ExecutionFlowBar';
-import { UniverseCanvas } from '../three/UniverseCanvas';
 import { useExplorerStore } from '../store/explorerStore';
 import { api, ApiClientError } from '../services/api';
 import { formatClassificationLabel } from '../utils/graphColors';
+
+const LazyUniverseCanvas = React.lazy(() =>
+  import('../three/UniverseCanvas').then((m) => ({ default: m.UniverseCanvas }))
+);
 
 export const ExplorerPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -66,6 +69,16 @@ export const ExplorerPage: React.FC = () => {
   } = useExplorerStore();
 
   const [loading, setLoading] = useState(true);
+  const [serverWaking, setServerWaking] = useState(false);
+
+  useEffect(() => {
+    if (!loading) {
+      setServerWaking(false);
+      return;
+    }
+    const timer = window.setTimeout(() => setServerWaking(true), 3000);
+    return () => window.clearTimeout(timer);
+  }, [loading]);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [mobileSheetOpen, setMobileSheetOpen] = useState(true);
   const [mobileAiDrawerOpen, setMobileAiDrawerOpen] = useState(false);
@@ -182,11 +195,14 @@ export const ExplorerPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="bg-surface text-on-surface min-h-screen flex flex-col items-center justify-center gap-gutter-md p-gutter-lg">
-        <CodeVerseLogo size={36} />
-        <p className="font-mono text-mono-md text-secondary animate-pulse">
-          Initializing 3D Code Universe...
-        </p>
+      <div className="bg-bg text-ink min-h-screen flex flex-col items-center justify-center gap-3 p-gutter-lg text-center">
+        <CodeVerseLogo size={32} />
+        <p className="text-[15px] font-medium text-ink">Loading repository graph…</p>
+        {serverWaking && (
+          <p role="status" className="text-[13px] text-ink-secondary max-w-[40ch]">
+            The server is waking up — this can take a moment on free hosting.
+          </p>
+        )}
       </div>
     );
   }
@@ -263,16 +279,14 @@ export const ExplorerPage: React.FC = () => {
           </span>
           <span
             role="status"
-            className={`inline-flex items-center gap-gutter-xs px-gutter-md py-1 rounded-full border font-mono text-mono-xs ${
-              graph.statistics.isPartial
-                ? 'bg-warning-container text-on-warning-container border-warning/30'
-                : 'bg-success-container text-on-success-container border-success/30'
-            }`}
+            className={`inline-flex items-center gap-gutter-xs px-gutter-md py-1 rounded-full border font-mono text-mono-xs ${graph.statistics.isPartial
+              ? 'bg-warning-container text-on-warning-container border-warning/30'
+              : 'bg-success-container text-on-success-container border-success/30'
+              }`}
           >
             <span
-              className={`w-1.5 h-1.5 rounded-full ${
-                graph.statistics.isPartial ? 'bg-warning' : 'bg-success'
-              }`}
+              className={`w-1.5 h-1.5 rounded-full ${graph.statistics.isPartial ? 'bg-warning' : 'bg-success'
+                }`}
               aria-hidden="true"
             />
             <span>
@@ -294,11 +308,10 @@ export const ExplorerPage: React.FC = () => {
             aria-label="Toggle Explorer sidebar"
             aria-expanded={leftSidebarOpen}
             title="Toggle Explorer"
-            className={`hidden md:inline-flex items-center justify-center w-9 h-9 rounded border transition-colors cursor-pointer ${
-              leftSidebarOpen
-                ? 'bg-surface-container border-secondary/50 text-secondary'
-                : 'bg-surface-container border-outline text-on-surface-secondary hover:text-on-surface hover:border-secondary'
-            }`}
+            className={`hidden md:inline-flex items-center justify-center w-9 h-9 rounded border transition-colors cursor-pointer ${leftSidebarOpen
+              ? 'bg-surface-container border-secondary/50 text-secondary'
+              : 'bg-surface-container border-outline text-on-surface-secondary hover:text-on-surface hover:border-secondary'
+              }`}
           >
             <PanelLeft className="w-4 h-4" />
           </button>
@@ -313,11 +326,10 @@ export const ExplorerPage: React.FC = () => {
             }}
             aria-label="Toggle Node Inspector"
             title="Toggle Inspector"
-            className={`hidden md:inline-flex items-center justify-center w-9 h-9 rounded border transition-colors cursor-pointer ${
-              rightPanelOpen && rightPanelTab === 'inspector'
-                ? 'bg-surface-container border-secondary/50 text-secondary'
-                : 'bg-surface-container border-outline text-on-surface-secondary hover:text-on-surface hover:border-secondary'
-            }`}
+            className={`hidden md:inline-flex items-center justify-center w-9 h-9 rounded border transition-colors cursor-pointer ${rightPanelOpen && rightPanelTab === 'inspector'
+              ? 'bg-surface-container border-secondary/50 text-secondary'
+              : 'bg-surface-container border-outline text-on-surface-secondary hover:text-on-surface hover:border-secondary'
+              }`}
           >
             <Info className="w-4 h-4" />
           </button>
@@ -340,11 +352,10 @@ export const ExplorerPage: React.FC = () => {
             onClick={toggleConnections}
             aria-label="Toggle dependency connections"
             title="Toggle Connections"
-            className={`hidden sm:inline-flex items-center justify-center w-9 h-9 rounded border transition-colors cursor-pointer ${
-              showConnections
-                ? 'bg-surface-container border-secondary/50 text-secondary'
-                : 'bg-surface-container border-outline text-on-surface-secondary'
-            }`}
+            className={`hidden sm:inline-flex items-center justify-center w-9 h-9 rounded border transition-colors cursor-pointer ${showConnections
+              ? 'bg-surface-container border-secondary/50 text-secondary'
+              : 'bg-surface-container border-outline text-on-surface-secondary'
+              }`}
           >
             <Network className="w-4 h-4" />
           </button>
@@ -354,11 +365,10 @@ export const ExplorerPage: React.FC = () => {
             onClick={toggleLabels}
             aria-label="Toggle node labels"
             title="Toggle Labels"
-            className={`hidden sm:inline-flex items-center justify-center w-9 h-9 rounded border transition-colors cursor-pointer ${
-              showLabels
-                ? 'bg-surface-container border-secondary/50 text-secondary'
-                : 'bg-surface-container border-outline text-on-surface-secondary'
-            }`}
+            className={`hidden sm:inline-flex items-center justify-center w-9 h-9 rounded border transition-colors cursor-pointer ${showLabels
+              ? 'bg-surface-container border-secondary/50 text-secondary'
+              : 'bg-surface-container border-outline text-on-surface-secondary'
+              }`}
           >
             <Tag className="w-4 h-4" />
           </button>
@@ -371,9 +381,9 @@ export const ExplorerPage: React.FC = () => {
               if (window.innerWidth < 1024) setLeftSidebarOpen(false);
               setMobileAiDrawerOpen(true);
             }}
-            className="hidden md:inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded bg-primary text-on-primary hover:bg-primary-hover hover:text-on-primary-hover font-label text-label-md font-semibold transition-colors cursor-pointer"
+            className="hidden md:inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-[8px] bg-[#0071E3] text-white hover:bg-[#0077ED] font-label text-label-md font-medium transition-colors cursor-pointer"
           >
-            <Sparkles className="w-4 h-4" aria-hidden="true" />
+            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
             <span>CodeVerse AI</span>
           </button>
 
@@ -393,25 +403,31 @@ export const ExplorerPage: React.FC = () => {
         {/* Desktop (>= lg) Smooth Docked Left Sidebar, Tablet (< lg) Smooth Overlay Drawer */}
         <div
           onClick={() => setLeftSidebarOpen(false)}
-          className={`hidden md:block lg:hidden fixed inset-0 top-14 bg-surface/60 backdrop-blur-[1px] z-20 transition-opacity duration-300 ease-out ${
-            leftSidebarOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
-          }`}
+          className={`hidden md:block lg:hidden fixed inset-0 top-14 bg-surface/60 backdrop-blur-[1px] z-20 transition-opacity duration-300 ease-out ${leftSidebarOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+            }`}
           aria-hidden="true"
         />
         <div
           aria-hidden={!leftSidebarOpen}
-          className={`hidden md:flex h-full lg:static fixed inset-y-0 top-14 left-0 z-30 lg:z-20 overflow-hidden shrink-0 shadow-2xl lg:shadow-none transition-[width,transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            leftSidebarOpen
-              ? 'w-72 lg:w-72 translate-x-0 opacity-100 pointer-events-auto'
-              : 'w-72 lg:w-0 -translate-x-full lg:translate-x-0 opacity-0 pointer-events-none'
-          }`}
+          className={`hidden md:flex h-full lg:static fixed inset-y-0 top-14 left-0 z-30 lg:z-20 overflow-hidden shrink-0 shadow-2xl lg:shadow-none transition-[width,transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${leftSidebarOpen
+            ? 'w-72 lg:w-72 translate-x-0 opacity-100 pointer-events-auto'
+            : 'w-72 lg:w-0 -translate-x-full lg:translate-x-0 opacity-0 pointer-events-none'
+            }`}
         >
           <LeftExplorerSidebar graph={graph} searchInputRef={searchInputRef} />
         </div>
 
-        {/* Central 3D Universe Canvas */}
+        {/* Central 3D Universe Canvas (lazy-loaded so Three.js splits out of initial bundle) */}
         <main className="relative flex-1 bg-surface overflow-hidden flex flex-col">
-          <UniverseCanvas graph={graph} />
+          <Suspense
+            fallback={
+              <div className="w-full h-full flex items-center justify-center bg-bg text-[14px] text-ink-secondary">
+                Loading dependency graph…
+              </div>
+            }
+          >
+            <LazyUniverseCanvas graph={graph} />
+          </Suspense>
 
           {/* Desktop Camera Hint */}
           <div className="hidden md:flex absolute top-gutter-lg left-gutter-lg pointer-events-none items-center gap-gutter-sm">
@@ -423,41 +439,40 @@ export const ExplorerPage: React.FC = () => {
           {/* Mobile Floating Search & Filter Pills (hidden during Flow mode so 3D graph has maximum space) */}
           {visualizationMode !== 'flow' && (
             <div className="md:hidden absolute top-gutter-md left-gutter-md right-gutter-md flex flex-col gap-gutter-sm z-20">
-            <div className="relative flex items-center">
-              <label htmlFor="mobile-explorer-search" className="sr-only">
-                Search files or modules
-              </label>
-              <Search
-                className="w-4 h-4 absolute left-gutter-md text-muted-text pointer-events-none"
-                aria-hidden="true"
-              />
-              <input
-                id="mobile-explorer-search"
-                name="mobile-search"
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search files or modules..."
-                className="w-full rounded-full bg-surface-secondary/90 backdrop-blur-md border border-outline pl-10 pr-gutter-lg py-gutter-sm font-body text-body-sm text-on-surface placeholder:text-on-surface-secondary focus:border-secondary focus:outline-none"
-              />
-            </div>
-            <div className="flex items-center gap-gutter-xs overflow-x-auto pb-1">
-              {(['all', 'component', 'route', 'service', 'model'] as const).map((f) => (
-                <button
-                  key={f}
-                  type="button"
-                  onClick={() => setActiveFilter(f)}
-                  className={`px-gutter-md py-1 rounded-full font-label text-label-sm whitespace-nowrap border ${
-                    activeFilter === f
+              <div className="relative flex items-center">
+                <label htmlFor="mobile-explorer-search" className="sr-only">
+                  Search files or modules
+                </label>
+                <Search
+                  className="w-4 h-4 absolute left-gutter-md text-muted-text pointer-events-none"
+                  aria-hidden="true"
+                />
+                <input
+                  id="mobile-explorer-search"
+                  name="mobile-search"
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search files or modules..."
+                  className="w-full rounded-full bg-surface-secondary/90 backdrop-blur-md border border-outline pl-10 pr-gutter-lg py-gutter-sm font-body text-body-sm text-on-surface placeholder:text-on-surface-secondary focus:border-secondary focus:outline-none"
+                />
+              </div>
+              <div className="flex items-center gap-gutter-xs overflow-x-auto pb-1">
+                {(['all', 'component', 'route', 'service', 'model'] as const).map((f) => (
+                  <button
+                    key={f}
+                    type="button"
+                    onClick={() => setActiveFilter(f)}
+                    className={`px-gutter-md py-1 rounded-full font-label text-label-sm whitespace-nowrap border ${activeFilter === f
                       ? 'bg-primary-container text-on-primary-container border-primary/40'
                       : 'bg-surface-secondary/90 text-on-surface-secondary border-outline'
-                  }`}
-                >
-                  {f === 'all' ? 'All Nodes' : `${formatClassificationLabel(f)}s`}
-                </button>
-              ))}
+                      }`}
+                  >
+                    {f === 'all' ? 'All Nodes' : `${formatClassificationLabel(f)}s`}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
           )}
 
           {/* Hover Tooltip (Desktop) */}
@@ -535,19 +550,19 @@ export const ExplorerPage: React.FC = () => {
               </span>
               <div className="grid grid-cols-2 gap-x-gutter-lg gap-y-1 font-mono text-mono-xs text-on-surface-secondary">
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#8B5CF6]" />
+                  <span className="w-2 h-2 rounded-full bg-[#2997FF]" />
                   Origin
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#4CD7F6]" />
+                  <span className="w-2 h-2 rounded-full bg-[#FF9F0A]" />
                   Hop 1 Direct
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#FBBF24]" />
+                  <span className="w-2 h-2 rounded-full bg-[#FF9F0A]" />
                   Hop 2 Indirect
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#A78BFA]" />
+                  <span className="w-2 h-2 rounded-full bg-[#A77BFF]" />
                   Hop 3+
                 </span>
               </div>
@@ -568,11 +583,10 @@ export const ExplorerPage: React.FC = () => {
                 aria-selected={visualizationMode === 'universe'}
                 type="button"
                 onClick={() => setVisualizationMode('universe')}
-                className={`px-gutter-md py-1.5 rounded-full font-label text-label-md cursor-pointer ${
-                  visualizationMode === 'universe'
-                    ? 'bg-surface-container border border-outline text-on-surface'
-                    : 'text-on-surface-secondary hover:text-on-surface'
-                }`}
+                className={`px-gutter-md py-1.5 rounded-full font-label text-label-md cursor-pointer ${visualizationMode === 'universe'
+                  ? 'bg-surface-container border border-outline text-on-surface'
+                  : 'text-on-surface-secondary hover:text-on-surface'
+                  }`}
               >
                 3D Universe
               </button>
@@ -581,11 +595,10 @@ export const ExplorerPage: React.FC = () => {
                 aria-selected={visualizationMode === 'flow'}
                 type="button"
                 onClick={() => setVisualizationMode('flow')}
-                className={`px-gutter-md py-1.5 rounded-full font-label text-label-md cursor-pointer ${
-                  visualizationMode === 'flow'
-                    ? 'bg-primary text-on-primary font-semibold'
-                    : 'text-on-surface-secondary hover:text-on-surface'
-                }`}
+                className={`px-gutter-md py-1.5 rounded-full font-label text-label-md cursor-pointer ${visualizationMode === 'flow'
+                  ? 'bg-primary text-on-primary font-semibold'
+                  : 'text-on-surface-secondary hover:text-on-surface'
+                  }`}
               >
                 Execution Flow
               </button>
@@ -597,11 +610,10 @@ export const ExplorerPage: React.FC = () => {
                   setVisualizationMode('impact');
                   setRightPanelTab('impact');
                 }}
-                className={`px-gutter-md py-1.5 rounded-full font-label text-label-md cursor-pointer ${
-                  visualizationMode === 'impact'
-                    ? 'bg-secondary text-on-secondary font-semibold'
-                    : 'text-on-surface-secondary hover:text-on-surface'
-                }`}
+                className={`px-gutter-md py-1.5 rounded-full font-label text-label-md cursor-pointer ${visualizationMode === 'impact'
+                  ? 'bg-secondary text-on-secondary font-semibold'
+                  : 'text-on-surface-secondary hover:text-on-surface'
+                  }`}
               >
                 Impact
               </button>
@@ -645,18 +657,16 @@ export const ExplorerPage: React.FC = () => {
         {/* Desktop (>= lg) Smooth Docked Right Panel, Tablet (< lg) Smooth Overlay Drawer */}
         <div
           onClick={() => setRightPanelOpen(false)}
-          className={`hidden md:block lg:hidden fixed inset-0 top-14 bg-surface/60 backdrop-blur-[1px] z-20 transition-opacity duration-300 ease-out ${
-            rightPanelOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
-          }`}
+          className={`hidden md:block lg:hidden fixed inset-0 top-14 bg-surface/60 backdrop-blur-[1px] z-20 transition-opacity duration-300 ease-out ${rightPanelOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+            }`}
           aria-hidden="true"
         />
         <div
           aria-hidden={!rightPanelOpen}
-          className={`hidden md:flex h-full lg:static fixed inset-y-0 top-14 right-0 z-30 lg:z-20 overflow-hidden shrink-0 shadow-2xl lg:shadow-none transition-[width,transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            rightPanelOpen
-              ? 'w-80 xl:w-96 translate-x-0 opacity-100 pointer-events-auto'
-              : 'w-80 lg:w-0 translate-x-full lg:translate-x-0 opacity-0 pointer-events-none'
-          }`}
+          className={`hidden md:flex h-full lg:static fixed inset-y-0 top-14 right-0 z-30 lg:z-20 overflow-hidden shrink-0 shadow-2xl lg:shadow-none transition-[width,transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${rightPanelOpen
+            ? 'w-80 xl:w-96 translate-x-0 opacity-100 pointer-events-auto'
+            : 'w-80 lg:w-0 translate-x-full lg:translate-x-0 opacity-0 pointer-events-none'
+            }`}
         >
           <aside className="w-80 xl:w-96 bg-surface-secondary border-l border-outline flex flex-col shrink-0 h-full overflow-hidden">
             <div className="p-gutter-sm border-b border-outline flex items-center justify-between gap-gutter-xs shrink-0">
@@ -666,11 +676,10 @@ export const ExplorerPage: React.FC = () => {
                   aria-selected={rightPanelTab === 'overview'}
                   type="button"
                   onClick={() => setRightPanelTab('overview')}
-                  className={`inline-flex items-center gap-1 px-gutter-sm py-1 rounded-sm font-label text-[12px] cursor-pointer ${
-                    rightPanelTab === 'overview'
-                      ? 'bg-surface-container text-on-surface'
-                      : 'text-on-surface-secondary hover:text-on-surface'
-                  }`}
+                  className={`inline-flex items-center gap-1 px-gutter-sm py-1 rounded-sm font-label text-[12px] cursor-pointer ${rightPanelTab === 'overview'
+                    ? 'bg-surface-container text-on-surface'
+                    : 'text-on-surface-secondary hover:text-on-surface'
+                    }`}
                 >
                   <Compass className="w-3.5 h-3.5 text-secondary" aria-hidden="true" />
                   <span>Overview</span>
@@ -680,11 +689,10 @@ export const ExplorerPage: React.FC = () => {
                   aria-selected={rightPanelTab === 'inspector'}
                   type="button"
                   onClick={() => setRightPanelTab('inspector')}
-                  className={`inline-flex items-center gap-1 px-gutter-sm py-1 rounded-sm font-label text-[12px] cursor-pointer ${
-                    rightPanelTab === 'inspector'
-                      ? 'bg-surface-container text-on-surface'
-                      : 'text-on-surface-secondary hover:text-on-surface'
-                  }`}
+                  className={`inline-flex items-center gap-1 px-gutter-sm py-1 rounded-sm font-label text-[12px] cursor-pointer ${rightPanelTab === 'inspector'
+                    ? 'bg-surface-container text-on-surface'
+                    : 'text-on-surface-secondary hover:text-on-surface'
+                    }`}
                 >
                   <Info className="w-3.5 h-3.5 text-secondary" aria-hidden="true" />
                   <span>Inspect</span>
@@ -694,11 +702,10 @@ export const ExplorerPage: React.FC = () => {
                   aria-selected={rightPanelTab === 'impact'}
                   type="button"
                   onClick={() => setRightPanelTab('impact')}
-                  className={`inline-flex items-center gap-1 px-gutter-sm py-1 rounded-sm font-label text-[12px] cursor-pointer ${
-                    rightPanelTab === 'impact'
-                      ? 'bg-surface-container text-on-surface'
-                      : 'text-on-surface-secondary hover:text-on-surface'
-                  }`}
+                  className={`inline-flex items-center gap-1 px-gutter-sm py-1 rounded-sm font-label text-[12px] cursor-pointer ${rightPanelTab === 'impact'
+                    ? 'bg-surface-container text-on-surface'
+                    : 'text-on-surface-secondary hover:text-on-surface'
+                    }`}
                 >
                   <GitFork className="w-3.5 h-3.5 text-warning" aria-hidden="true" />
                   <span>Impact</span>
@@ -708,11 +715,10 @@ export const ExplorerPage: React.FC = () => {
                   aria-selected={rightPanelTab === 'ai'}
                   type="button"
                   onClick={() => setRightPanelTab('ai')}
-                  className={`inline-flex items-center gap-1 px-gutter-sm py-1 rounded-sm font-label text-[12px] cursor-pointer ${
-                    rightPanelTab === 'ai'
-                      ? 'bg-surface-container text-on-surface'
-                      : 'text-on-surface-secondary hover:text-on-surface'
-                  }`}
+                  className={`inline-flex items-center gap-1 px-gutter-sm py-1 rounded-sm font-label text-[12px] cursor-pointer ${rightPanelTab === 'ai'
+                    ? 'bg-surface-container text-on-surface'
+                    : 'text-on-surface-secondary hover:text-on-surface'
+                    }`}
                 >
                   <Sparkles className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
                   <span>AI</span>
@@ -781,11 +787,10 @@ export const ExplorerPage: React.FC = () => {
             setMobileAiDrawerOpen(false);
             setMobileSheetOpen(false);
           }}
-          className={`flex flex-col items-center justify-center gap-0.5 min-w-[64px] py-1 cursor-pointer ${
-            !mobileAiDrawerOpen && !mobileSheetOpen
-              ? 'text-secondary'
-              : 'text-on-surface-secondary'
-          }`}
+          className={`flex flex-col items-center justify-center gap-0.5 min-w-[64px] py-1 cursor-pointer ${!mobileAiDrawerOpen && !mobileSheetOpen
+            ? 'text-secondary'
+            : 'text-on-surface-secondary'
+            }`}
         >
           <Box className="w-5 h-5" aria-hidden="true" />
           <span className="font-label text-label-sm">Universe</span>
@@ -799,11 +804,10 @@ export const ExplorerPage: React.FC = () => {
               selectNode(graph.nodes[0].id, false);
             }
           }}
-          className={`flex flex-col items-center justify-center gap-0.5 min-w-[64px] py-1 cursor-pointer ${
-            mobileSheetOpen && !mobileAiDrawerOpen
-              ? 'text-secondary'
-              : 'text-on-surface-secondary'
-          }`}
+          className={`flex flex-col items-center justify-center gap-0.5 min-w-[64px] py-1 cursor-pointer ${mobileSheetOpen && !mobileAiDrawerOpen
+            ? 'text-secondary'
+            : 'text-on-surface-secondary'
+            }`}
         >
           <Info className="w-5 h-5" aria-hidden="true" />
           <span className="font-label text-label-sm">Inspector</span>
@@ -811,9 +815,8 @@ export const ExplorerPage: React.FC = () => {
         <button
           type="button"
           onClick={() => setMobileAiDrawerOpen(true)}
-          className={`flex flex-col items-center justify-center gap-0.5 min-w-[64px] py-1 cursor-pointer ${
-            mobileAiDrawerOpen ? 'text-secondary' : 'text-on-surface-secondary'
-          }`}
+          className={`flex flex-col items-center justify-center gap-0.5 min-w-[64px] py-1 cursor-pointer ${mobileAiDrawerOpen ? 'text-secondary' : 'text-on-surface-secondary'
+            }`}
         >
           <Sparkles className="w-5 h-5" aria-hidden="true" />
           <span className="font-label text-label-sm">AI Guide</span>
