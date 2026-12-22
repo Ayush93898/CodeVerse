@@ -743,7 +743,7 @@ export const LandingPage: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.8, ease: EASE_APPLE }}
-                className="md:col-span-7 rounded-[24px] bg-surface-light border border-hairline-light p-8 md:p-10 flex flex-col justify-between gap-7 shadow-[0_12px_40px_-28px_rgba(0,0,0,0.18)]"
+                className="md:col-span-7 rounded-[24px] bg-surface-light border border-hairline-light p-8 md:p-10 flex flex-col gap-6 shadow-[0_12px_40px_-28px_rgba(0,0,0,0.18)]"
               >
                 <div>
                   <div className="inline-flex items-center gap-2.5 mb-5">
@@ -763,8 +763,29 @@ export const LandingPage: React.FC = () => {
                   </p>
                 </div>
 
+                {/* Compact retrieval pipeline filling the middle purposefully */}
+                <div className="grid grid-cols-3 gap-3 py-4 border-y border-hairline-light">
+                  {[
+                    { step: '01', label: 'Entry points', sub: 'package.json & root' },
+                    { step: '02', label: 'Graph context', sub: 'Hubs & direct deps' },
+                    { step: '03', label: 'Cited reply', sub: 'Validated nodes' },
+                  ].map((s) => (
+                    <div key={s.step} className="flex flex-col gap-0.5">
+                      <span className="font-mono text-[11px] font-medium text-[#0066CC]">
+                        {s.step}
+                      </span>
+                      <span className="text-[13px] font-semibold text-ink-light">
+                        {s.label}
+                      </span>
+                      <span className="text-[12px] text-ink-secondary-light">
+                        {s.sub}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
                 {/* Interactive sample prompt switcher + live grounded answer card */}
-                <div className="flex flex-col gap-3">
+                <div className="flex-1 flex flex-col gap-3">
                   <div className="flex flex-wrap gap-2" role="tablist" aria-label="Sample AI questions">
                     {[
                       'Where does login enter?',
