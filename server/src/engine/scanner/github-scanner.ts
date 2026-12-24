@@ -62,7 +62,7 @@ function buildGitHubHeaders(): Record<string, string> {
   return headers;
 }
 
-async function fetchGitHubJson<T>(endpoint: string): Promise<T> {
+async function fetchGitHubJson<T>(endpoint: string, attempt = 0): Promise<T> {
   const url = `${GITHUB_API_BASE}${endpoint}`;
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 15_000);
@@ -110,8 +110,16 @@ async function fetchGitHubJson<T>(endpoint: string): Promise<T> {
     if (err instanceof NotFoundError || err instanceof GitHubError) {
       throw err;
     }
+    if (attempt < 1) {
+      await new Promise((r) => setTimeout(r, 600));
+      return fetchGitHubJson<T>(endpoint, attempt + 1);
+    }
+    const isTimeout = err instanceof Error && err.name === 'AbortError';
+    const detail = err instanceof Error && err.message ? ` (${err.message})` : '';
     throw new GitHubError(
-      'Failed to reach GitHub API. Check network connectivity and try again.',
+      isTimeout
+        ? 'GitHub API request timed out. Please try again.'
+        : `Failed to reach GitHub API. Check network connectivity and try again.${detail}`,
       502,
       'GITHUB_NETWORK_ERROR'
     );
