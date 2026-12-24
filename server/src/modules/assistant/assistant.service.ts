@@ -269,7 +269,7 @@ export async function getOrGenerateOverview(analysisId: string): Promise<{
       { role: 'system', content: CODEVERSE_SYSTEM_PROMPT },
       {
         role: 'user',
-        content: `${contextBlock}\n\nProvide a concise 3-4 sentence architectural overview explaining: (1) what the project does, (2) its main architectural components (covering both frontend and backend if both are present in the context), (3) how they connect, and (4) key entry points. Only mention layers and files directly evidenced above.`,
+        content: `${contextBlock}\n\nProvide a concise, scannable bullet-point overview (4–5 short bullets, NO paragraph walls). Use the exact format:\n- **Purpose:** one short sentence explaining what the project does.\n- **Backend:** entry point and key routes/services (omit if not present).\n- **Frontend:** root component and key state/core modules (omit if not present).\n- **How it connects:** one short sentence explaining the main flow.\n- **Start exploring:** 1–2 key entry-point file paths.\nOnly mention layers and files directly evidenced above.`,
       },
     ]);
     job.aiOverview = overview;

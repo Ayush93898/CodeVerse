@@ -36,7 +36,7 @@ function renderInline(line: string, keyPrefix: string): React.ReactNode[] {
   return parts.map((part, idx) => {
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
       return (
-        <strong key={`${keyPrefix}-b-${idx}`} className="font-semibold text-on-surface break-all">
+        <strong key={`${keyPrefix}-b-${idx}`} className="font-semibold text-on-surface break-words">
           {part.slice(2, -2)}
         </strong>
       );
@@ -52,7 +52,7 @@ function renderInline(line: string, keyPrefix: string): React.ReactNode[] {
       return (
         <code
           key={`${keyPrefix}-c-${idx}`}
-          className="px-1 py-0.5 rounded bg-surface-secondary border border-outline font-mono text-[11px] text-secondary break-all"
+          className="px-1.5 py-0.5 rounded bg-surface-secondary border border-outline font-mono text-[11px] text-secondary break-words [overflow-wrap:anywhere]"
         >
           {part.slice(1, -1)}
         </code>
@@ -236,15 +236,15 @@ export const MarkdownText: React.FC<MarkdownTextProps> = ({ text, className = ''
           return (
             <div
               key={`tbl-${idx}`}
-              className="my-1 w-full overflow-x-auto rounded-md border border-outline bg-surface"
+              className="my-2 w-full overflow-x-auto rounded-lg border border-outline bg-surface"
             >
-              <table className="w-full text-left border-collapse text-[12px]">
+              <table className="w-full min-w-[440px] text-left border-collapse text-[12px]">
                 <thead className="bg-surface-secondary border-b border-outline">
                   <tr>
                     {block.headers.map((h, hi) => (
                       <th
                         key={`th-${idx}-${hi}`}
-                        className="px-gutter-sm py-1.5 font-title text-[11px] font-semibold text-on-surface whitespace-nowrap"
+                        className="px-3 py-2 font-title text-[11px] font-semibold text-on-surface whitespace-nowrap"
                       >
                         {renderInline(h, `th-${idx}-${hi}`)}
                       </th>
@@ -257,7 +257,9 @@ export const MarkdownText: React.FC<MarkdownTextProps> = ({ text, className = ''
                       {block.headers.map((_, ci) => (
                         <td
                           key={`td-${idx}-${ri}-${ci}`}
-                          className="px-gutter-sm py-1.5 text-on-surface-secondary"
+                          className={`px-3 py-2 text-on-surface-secondary leading-relaxed ${
+                            ci === 0 ? 'whitespace-nowrap font-medium text-on-surface' : ''
+                          }`}
                         >
                           {renderCellContent(row[ci] || '', `td-${idx}-${ri}-${ci}`)}
                         </td>
@@ -280,9 +282,9 @@ export const MarkdownText: React.FC<MarkdownTextProps> = ({ text, className = ''
 
         if (block.type === 'ul') {
           return (
-            <div key={`ul-${idx}`} className="flex items-start gap-2 pl-1">
-              <span className="text-secondary mt-1 text-[10px]">•</span>
-              <span className="flex-1 min-w-0">{renderInline(block.text, `ul-${idx}`)}</span>
+            <div key={`ul-${idx}`} className="flex items-start gap-2.5 pl-0.5 py-0.5 leading-relaxed">
+              <span className="text-secondary mt-1.5 w-1.5 h-1.5 rounded-full bg-secondary shrink-0" aria-hidden="true" />
+              <span className="flex-1 min-w-0 break-words">{renderInline(block.text, `ul-${idx}`)}</span>
             </div>
           );
         }
